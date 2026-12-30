@@ -3,7 +3,6 @@ set -euo pipefail
 
 repo_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 upstream="${1:-https://github.com/pingdotgg/t3code.git}"
-baseline=b5cff56b142c293773c1f131d432457871703b21
 
 if [[ "$(node --version)" != v26.15.1 ]]; then
   printf 'Use Node 26.15.1, the version pinned by this T3 Code build.\n' >&2
@@ -16,10 +15,7 @@ mkdir -p "$repo_dir/dist"
 scratch_dir="$(mktemp -d "$repo_dir/dist/.frontend-build.XXXXXX")"
 trap 'rm -rf "$scratch_dir"' EXIT
 checkout="$scratch_dir/t3code"
-git init --quiet "$checkout"
-git -C "$checkout" fetch --quiet --depth=1 "$upstream" "$baseline"
-git -C "$checkout" checkout --quiet --detach "$baseline"
-git -C "$checkout" apply --whitespace=error-all "$repo_dir/patches/power-toys.patch"
+bash "$repo_dir/scripts/prepare-frontend.sh" "$checkout" "$upstream"
 cp -R "$repo_dir/src/." "$checkout"
 
 (
