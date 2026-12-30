@@ -1,0 +1,1782 @@
+diff --git a/apps/mobile/src/i18n/translations/de.json b/apps/mobile/src/i18n/translations/de.json
+index f3bdd781f9ca4e959c6bac994abada7cdf18299b..7b6ae6d499cf181c37dee71dd720d0b11c5f7904 100644
+--- a/apps/mobile/src/i18n/translations/de.json
++++ b/apps/mobile/src/i18n/translations/de.json
+@@ -8726,4 +8726,16 @@
+   "e16b34af251301d1": "Ein anderes Design hat diesen Namen.",
+   "b1735c6043d3add0": ["Gib eine Farbe ein, zum Beispiel ", ["example"], "."],
+   "3bc863e1b606f92e": "JSON einfügen"
++,
++  "6aaea26660ea5541": "PR-Prüfung",
++  "89864bb11ef102d4": "Sidebar nach Projekt gruppieren, Working-Bereich und proaktive Panels aktiviert lassen.",
++  "a5670b8af1812e4c": "Tiefenfokus",
++  "f880363d57f77031": "Chat in voller Breite, Hintergrundaktualisierungen einklappen, keine Panel-Animationen.",
++  "5be5f1172554f1a5": "Pair / Stream",
++  "66d0ef1c29306891": "Broadcast-Modus mit Schwärzung aktivieren, HTML-Vorschauen verbreitern und Störmeldungen einklappen.",
++  "b298fd7bd6af2f19": "Aktuellen PR auf Fehler, Typen und Client-Parität prüfen",
++  "63cc60b776ce6fb8": "Änderungen des aktuellen Branches knapp zusammenfassen",
++  "042b62ecd2a8ab47": "Ausgewählten Codeausschnitt verständlich erklären",
++  "db5c0956e33c0305": "Layout anpassen",
++  "5a6f0afcd5363fed": "Standards wiederherstellen"
+ }
+diff --git a/apps/mobile/src/i18n/translations/en.json b/apps/mobile/src/i18n/translations/en.json
+index c7af63d99fa3d5c71bf14a9e0b042deeb2929579..a70c1f3251af3268c19c89c8b3ff89f2ddaa16de 100644
+--- a/apps/mobile/src/i18n/translations/en.json
++++ b/apps/mobile/src/i18n/translations/en.json
+@@ -8074,4 +8074,16 @@
+   "e16b34af251301d1": "Another theme has this name.",
+   "b1735c6043d3add0": ["Enter a color such as ", ["example"], "."],
+   "3bc863e1b606f92e": "Paste JSON"
++,
++  "6aaea26660ea5541": "PR Review",
++  "89864bb11ef102d4": "Group sidebar by project, keep Working shelf and proactive panels on.",
++  "a5670b8af1812e4c": "Deep Focus",
++  "f880363d57f77031": "Full-width chat, fold background updates, zero panel animations.",
++  "5be5f1172554f1a5": "Pair / Stream",
++  "66d0ef1c29306891": "Enable Broadcast Mode redaction, widen HTML previews, fold noise.",
++  "b298fd7bd6af2f19": "Review current PR for bugs, types, and client parity",
++  "63cc60b776ce6fb8": "Summarize current branch changes concisely",
++  "042b62ecd2a8ab47": "Explain the selected snippet clearly",
++  "db5c0956e33c0305": "Layout tweak",
++  "5a6f0afcd5363fed": "Reset defaults"
+ }
+diff --git a/apps/mobile/src/i18n/translations/es.json b/apps/mobile/src/i18n/translations/es.json
+index b305c5f92013aea5ec07bc8e5babc78fc66deada..82a2d5a8622e85536aef9de0f5170221c129459b 100644
+--- a/apps/mobile/src/i18n/translations/es.json
++++ b/apps/mobile/src/i18n/translations/es.json
+@@ -8566,4 +8566,16 @@
+   "e16b34af251301d1": "Otro tema ya tiene este nombre.",
+   "b1735c6043d3add0": ["Introduce un color como ", ["example"], "."],
+   "3bc863e1b606f92e": "Pegar JSON"
++,
++  "6aaea26660ea5541": "Revisión de PR",
++  "89864bb11ef102d4": "Agrupa la barra lateral por proyecto y mantén activadas la sección Working y los paneles proactivos.",
++  "a5670b8af1812e4c": "Enfoque profundo",
++  "f880363d57f77031": "Chat a ancho completo, actualizaciones en segundo plano plegadas y sin animaciones de paneles.",
++  "5be5f1172554f1a5": "Pair / Stream",
++  "66d0ef1c29306891": "Activa la redacción del modo Broadcast, amplía las vistas previas HTML y pliega el ruido.",
++  "b298fd7bd6af2f19": "Revisa el PR actual en busca de errores, tipos y paridad entre clientes",
++  "63cc60b776ce6fb8": "Resume brevemente los cambios de la rama actual",
++  "042b62ecd2a8ab47": "Explica claramente el fragmento seleccionado",
++  "db5c0956e33c0305": "Ajuste de diseño",
++  "5a6f0afcd5363fed": "Restablecer valores predeterminados"
+ }
+diff --git a/apps/mobile/src/i18n/translations/fr.json b/apps/mobile/src/i18n/translations/fr.json
+index f3667f0c5d4926e2efce3977c1e15d2af3c2847b..3a73d86574a8fe4d08694a8136a15b4e7d908710 100644
+--- a/apps/mobile/src/i18n/translations/fr.json
++++ b/apps/mobile/src/i18n/translations/fr.json
+@@ -8586,4 +8586,16 @@
+   "e16b34af251301d1": "Un autre thème porte déjà ce nom.",
+   "b1735c6043d3add0": ["Saisissez une couleur, par exemple ", ["example"], "."],
+   "3bc863e1b606f92e": "Coller le JSON"
++,
++  "6aaea26660ea5541": "Revue de PR",
++  "89864bb11ef102d4": "Regrouper la barre latérale par projet et garder les sections Working et les panneaux proactifs activés.",
++  "a5670b8af1812e4c": "Concentration",
++  "f880363d57f77031": "Chat en pleine largeur, mises à jour en arrière-plan repliées et aucune animation des panneaux.",
++  "5be5f1172554f1a5": "Pair / Stream",
++  "66d0ef1c29306891": "Activer le masquage du mode Broadcast, élargir les aperçus HTML et replier le bruit.",
++  "b298fd7bd6af2f19": "Examiner la PR actuelle pour repérer les bugs, vérifier les types et la parité des clients",
++  "63cc60b776ce6fb8": "Résumer brièvement les changements de la branche actuelle",
++  "042b62ecd2a8ab47": "Expliquer clairement l’extrait sélectionné",
++  "db5c0956e33c0305": "Ajustement de la disposition",
++  "5a6f0afcd5363fed": "Rétablir les valeurs par défaut"
+ }
+diff --git a/apps/mobile/src/i18n/translations/ja.json b/apps/mobile/src/i18n/translations/ja.json
+index 0fb0866a4ce5c075693e219bed8cd52ca4941095..1429d08da7eaaca4f7815030437d3371f273b68c 100644
+--- a/apps/mobile/src/i18n/translations/ja.json
++++ b/apps/mobile/src/i18n/translations/ja.json
+@@ -8582,4 +8582,16 @@
+   "e16b34af251301d1": "同じ名前のテーマがすでにあります。",
+   "b1735c6043d3add0": ["色を入力してください (例: ", ["example"], ")。"],
+   "3bc863e1b606f92e": "JSON を貼り付け"
++,
++  "6aaea26660ea5541": "PRレビュー",
++  "89864bb11ef102d4": "サイドバーをプロジェクトごとにまとめ、Working セクションとプロアクティブパネルを有効にします。",
++  "a5670b8af1812e4c": "集中モード",
++  "f880363d57f77031": "チャットを全幅にし、バックグラウンド更新を折りたたみ、パネルのアニメーションを無効にします。",
++  "5be5f1172554f1a5": "Pair / Stream",
++  "66d0ef1c29306891": "Broadcast モードのマスキングを有効にし、HTML プレビューを広げ、不要な更新を折りたたみます。",
++  "b298fd7bd6af2f19": "現在の PR のバグ、型、安全性、クライアント間の整合性を確認",
++  "63cc60b776ce6fb8": "現在のブランチの変更を簡潔に要約",
++  "042b62ecd2a8ab47": "選択したコードをわかりやすく説明",
++  "db5c0956e33c0305": "レイアウト調整",
++  "5a6f0afcd5363fed": "既定値に戻す"
+ }
+diff --git a/apps/mobile/src/i18n/translations/ko.json b/apps/mobile/src/i18n/translations/ko.json
+index 611c9238c649a0c3339fe3381693953be9b23d69..c3d7f3683c67d7bf3e81cc053f46b7dd4559cb78 100644
+--- a/apps/mobile/src/i18n/translations/ko.json
++++ b/apps/mobile/src/i18n/translations/ko.json
+@@ -7846,4 +7846,16 @@
+   "e16b34af251301d1": "이 이름을 쓰는 다른 테마가 있습니다.",
+   "b1735c6043d3add0": ["색상을 입력하세요. 예: ", ["example"]],
+   "3bc863e1b606f92e": "JSON 붙여넣기"
++,
++  "6aaea26660ea5541": "PR 검토",
++  "89864bb11ef102d4": "사이드바를 프로젝트별로 그룹화하고 Working 섹션과 프로액티브 패널을 켭니다.",
++  "a5670b8af1812e4c": "집중 모드",
++  "f880363d57f77031": "채팅을 전체 너비로 표시하고 백그라운드 업데이트를 접으며 패널 애니메이션을 끕니다.",
++  "5be5f1172554f1a5": "Pair / Stream",
++  "66d0ef1c29306891": "Broadcast 모드의 가림 처리를 켜고 HTML 미리보기를 넓히며 불필요한 업데이트를 접습니다.",
++  "b298fd7bd6af2f19": "현재 PR의 버그와 타입, 클라이언트 간 일관성을 검토합니다",
++  "63cc60b776ce6fb8": "현재 브랜치의 변경 사항을 간결하게 요약합니다",
++  "042b62ecd2a8ab47": "선택한 코드 조각을 명확하게 설명합니다",
++  "db5c0956e33c0305": "레이아웃 조정",
++  "5a6f0afcd5363fed": "기본값으로 초기화"
+ }
+diff --git a/apps/mobile/src/i18n/translations/pl.json b/apps/mobile/src/i18n/translations/pl.json
+index 6666856cf28d6076f6234d8c53899ce32e525f1d..4e978b404139843cbf4fe54cc956a525f26b0329 100644
+--- a/apps/mobile/src/i18n/translations/pl.json
++++ b/apps/mobile/src/i18n/translations/pl.json
+@@ -9208,4 +9208,16 @@
+   "e16b34af251301d1": "Inny motyw ma już tę nazwę.",
+   "b1735c6043d3add0": ["Wpisz kolor, na przykład ", ["example"], "."],
+   "3bc863e1b606f92e": "Wklej JSON"
++,
++  "6aaea26660ea5541": "Przegląd PR",
++  "89864bb11ef102d4": "Grupuj pasek boczny według projektu i pozostaw włączone sekcję Working oraz panele proaktywne.",
++  "a5670b8af1812e4c": "Głębokie skupienie",
++  "f880363d57f77031": "Pełna szerokość czatu, zwinięte aktualizacje w tle i wyłączone animacje paneli.",
++  "5be5f1172554f1a5": "Pair / Stream",
++  "66d0ef1c29306891": "Włącz maskowanie trybu Broadcast, poszerz podglądy HTML i zwiń zbędne aktualizacje.",
++  "b298fd7bd6af2f19": "Sprawdź bieżący PR pod kątem błędów, typów i zgodności klientów",
++  "63cc60b776ce6fb8": "Zwięźle podsumuj zmiany w bieżącej gałęzi",
++  "042b62ecd2a8ab47": "Jasno wyjaśnij zaznaczony fragment kodu",
++  "db5c0956e33c0305": "Zmiana układu",
++  "5a6f0afcd5363fed": "Przywróć wartości domyślne"
+ }
+diff --git a/apps/mobile/src/i18n/translations/pt-BR.json b/apps/mobile/src/i18n/translations/pt-BR.json
+index 6e7d408030a578b740413fc549da67f95a70c867..c57b38898a95b5b10b792cb887bd4afe28a5e859 100644
+--- a/apps/mobile/src/i18n/translations/pt-BR.json
++++ b/apps/mobile/src/i18n/translations/pt-BR.json
+@@ -8530,4 +8530,16 @@
+   "e16b34af251301d1": "Outro tema já tem este nome.",
+   "b1735c6043d3add0": ["Insira uma cor, como ", ["example"], "."],
+   "3bc863e1b606f92e": "Colar JSON"
++,
++  "6aaea26660ea5541": "Revisão de PR",
++  "89864bb11ef102d4": "Agrupar a barra lateral por projeto e manter a seção Working e os painéis proativos ativados.",
++  "a5670b8af1812e4c": "Foco profundo",
++  "f880363d57f77031": "Chat em largura total, atualizações em segundo plano recolhidas e sem animações nos painéis.",
++  "5be5f1172554f1a5": "Pair / Stream",
++  "66d0ef1c29306891": "Ativar a ocultação do modo Broadcast, ampliar as prévias HTML e recolher notificações secundárias.",
++  "b298fd7bd6af2f19": "Revisar o PR atual em busca de bugs, tipos e consistência entre clientes",
++  "63cc60b776ce6fb8": "Resumir de forma concisa as alterações da branch atual",
++  "042b62ecd2a8ab47": "Explicar claramente o trecho selecionado",
++  "db5c0956e33c0305": "Ajuste de layout",
++  "5a6f0afcd5363fed": "Restaurar padrões"
+ }
+diff --git a/apps/mobile/src/i18n/translations/ru.json b/apps/mobile/src/i18n/translations/ru.json
+index de71149d88c5aca45ce73ba2876fe29cf86bf749..9e0f20d29fef6ed8c2aedf82a480c6ed613972ce 100644
+--- a/apps/mobile/src/i18n/translations/ru.json
++++ b/apps/mobile/src/i18n/translations/ru.json
+@@ -9028,4 +9028,16 @@
+   "e16b34af251301d1": "Это название уже занято другой темой.",
+   "b1735c6043d3add0": ["Введите цвет, например ", ["example"], "."],
+   "3bc863e1b606f92e": "Вставить JSON"
++,
++  "6aaea26660ea5541": "Проверка PR",
++  "89864bb11ef102d4": "Группировать боковую панель по проектам, оставив включёнными раздел Working и проактивные панели.",
++  "a5670b8af1812e4c": "Глубокая концентрация",
++  "f880363d57f77031": "Полная ширина чата, свёрнутые фоновые обновления и отключённые анимации панелей.",
++  "5be5f1172554f1a5": "Pair / Stream",
++  "66d0ef1c29306891": "Включить скрытие данных в режиме Broadcast, расширить HTML-предпросмотры и свернуть шум.",
++  "b298fd7bd6af2f19": "Проверить текущий PR на ошибки, типы и согласованность клиентов",
++  "63cc60b776ce6fb8": "Кратко описать изменения текущей ветки",
++  "042b62ecd2a8ab47": "Понятно объяснить выделенный фрагмент кода",
++  "db5c0956e33c0305": "Настройка раскладки",
++  "5a6f0afcd5363fed": "Сбросить настройки"
+ }
+diff --git a/apps/mobile/src/i18n/translations/sv.json b/apps/mobile/src/i18n/translations/sv.json
+index f140b67e6f1ce0c99a562c036eb68c8155e6fd37..e83cde9108a7c017c6c964f24dfc1d1b4e83d4ff 100644
+--- a/apps/mobile/src/i18n/translations/sv.json
++++ b/apps/mobile/src/i18n/translations/sv.json
+@@ -8326,4 +8326,16 @@
+   "e16b34af251301d1": "Ett annat tema har redan det namnet.",
+   "b1735c6043d3add0": ["Ange en färg, till exempel ", ["example"], "."],
+   "3bc863e1b606f92e": "Klistra in JSON"
++,
++  "6aaea26660ea5541": "PR-granskning",
++  "89864bb11ef102d4": "Gruppera sidofältet efter projekt och låt avsnittet Working och proaktiva paneler vara aktiverade.",
++  "a5670b8af1812e4c": "Fokusera",
++  "f880363d57f77031": "Chatt i full bredd, vik ihop bakgrundsuppdateringar och stäng av panelanimationer.",
++  "5be5f1172554f1a5": "Pair / Stream",
++  "66d0ef1c29306891": "Aktivera maskering i Broadcast-läget, bredda HTML-förhandsvisningar och vik ihop brus.",
++  "b298fd7bd6af2f19": "Granska aktuell PR efter buggar, typer och klientparitet",
++  "63cc60b776ce6fb8": "Sammanfatta ändringarna i aktuell gren kortfattat",
++  "042b62ecd2a8ab47": "Förklara det markerade kodavsnittet tydligt",
++  "db5c0956e33c0305": "Justera layout",
++  "5a6f0afcd5363fed": "Återställ standardvärden"
+ }
+diff --git a/apps/mobile/src/i18n/translations/zh.json b/apps/mobile/src/i18n/translations/zh.json
+index a9351b4666d99fb56cec91841a29b09280b333ee..f475f88fbdb677be38ad6738502b68cf06225770 100644
+--- a/apps/mobile/src/i18n/translations/zh.json
++++ b/apps/mobile/src/i18n/translations/zh.json
+@@ -7625,4 +7625,16 @@
+   "e16b34af251301d1": "已有其他主题使用此名称。",
+   "b1735c6043d3add0": ["请输入颜色，例如 ", ["example"], "。"],
+   "3bc863e1b606f92e": "粘贴 JSON"
++,
++  "6aaea26660ea5541": "PR 审查",
++  "89864bb11ef102d4": "按项目分组侧边栏，并保持 Working 区域和主动面板开启。",
++  "a5670b8af1812e4c": "专注模式",
++  "f880363d57f77031": "聊天使用全宽，折叠后台更新，并关闭面板动画。",
++  "5be5f1172554f1a5": "Pair / Stream",
++  "66d0ef1c29306891": "启用 Broadcast 模式脱敏、加宽 HTML 预览并折叠干扰信息。",
++  "b298fd7bd6af2f19": "检查当前 PR 中的错误、类型问题和客户端一致性",
++  "63cc60b776ce6fb8": "简要总结当前分支的更改",
++  "042b62ecd2a8ab47": "清晰解释选中的代码片段",
++  "db5c0956e33c0305": "调整布局",
++  "5a6f0afcd5363fed": "恢复默认设置"
+ }
+diff --git a/apps/web/src/components/ChatView.tsx b/apps/web/src/components/ChatView.tsx
+index c627914154344ddcb71fd6ba46f4f00477f176ba..932e68ec6bc666d02606d2d50068a575dfc0afbe 100644
+--- a/apps/web/src/components/ChatView.tsx
++++ b/apps/web/src/components/ChatView.tsx
+@@ -162,6 +162,7 @@ import {
+ } from "@t3tools/client-runtime/state/thread-workflows";
+ import { canContinueConversation, resolvePendingHandoff } from "@t3tools/client-runtime/handoff";
+ import { PendingMergeBackRow } from "./chat/V2LifecycleRow";
++import { PowerToysHost } from "./powerToys/PowerToysHost";
+ import {
+   codexFeedbackMessage,
+   isCompleteTurnItemRow,
+@@ -4551,6 +4552,19 @@ export default function ChatView(props: ChatViewProps) {
+                                 }
+                               />
+                             ) : null}
++                            <PowerToysHost
++                              onInsertTemplate={(text) => {
++                                setComposerDraftPrompt(composerDraftTarget, text);
++                                promptRef.current = text;
++                                composerRef.current?.resetCursorState({ prompt: text });
++                              }}
++                              context={{
++                                ...(activeThreadBranch ? { branch: activeThreadBranch } : {}),
++                                ...(linkedThreadPullRequest
++                                  ? { pr: `#${linkedThreadPullRequest.number}` }
++                                  : {}),
++                              }}
++                            />
+                             {!composerMounted ? null : (
+                               <ChatComposer
+                                 embedded={embedded}
+diff --git a/apps/web/src/components/chat/ChatComposer.tsx b/apps/web/src/components/chat/ChatComposer.tsx
+index 65126d6f51cfe030ac3ac88d65f966224ab52bb7..f41c29c2071c9a28f0fae52a770ca4a8ee3669c5 100644
+--- a/apps/web/src/components/chat/ChatComposer.tsx
++++ b/apps/web/src/components/chat/ChatComposer.tsx
+@@ -368,6 +368,7 @@ import {
+   usePendingKeys,
+ } from "./pendingKeys";
+ import { PastedSecretChips } from "./PastedSecretChips";
++import { togglePowerToysPanel } from "../powerToys/powerToysStore";
+ import { AddSecretDialog } from "./AddSecretDialog";
+ import { useAtomValue } from "@effect/atom-react";
+ import { serverEnvironment } from "../../state/server";
+@@ -2760,6 +2761,17 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
+         }
+         return;
+       }
++      if (item.command === "power-toys") {
++        const applied = applyPromptReplacement(trigger.rangeStart, trigger.rangeEnd, "", {
++          expectedText: snapshot.value.slice(trigger.rangeStart, trigger.rangeEnd),
++          focusEditorAfterReplace: false,
++        });
++        if (applied) {
++          setComposerHighlightedItemId(null);
++          togglePowerToysPanel();
++        }
++        return;
++      }
+       if (item.command === "secret") {
+         const applied = applyPromptReplacement(trigger.rangeStart, trigger.rangeEnd, "", {
+           expectedText: snapshot.value.slice(trigger.rangeStart, trigger.rangeEnd),
+@@ -3601,6 +3613,7 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
+       incomingPendingUserInputs.length === 0 &&
+       !composerDraftHasNonPromptContent(composerDraft),
+     freshSession: props.onFreshSession !== undefined,
++    powerToys: true,
+   });
+   // `/feedback` runs with a pending reply too, which then stays in the bar.
+   const feedbackRunsLocally =
+diff --git a/apps/web/src/components/chat/useComposerMenuItems.ts b/apps/web/src/components/chat/useComposerMenuItems.ts
+index c5ed19bce0f0c20dfd506c2cfc9f68d2f7cb2b54..e244e045d56ddb888c81770cb772cfa07ef7c639 100644
+--- a/apps/web/src/components/chat/useComposerMenuItems.ts
++++ b/apps/web/src/components/chat/useComposerMenuItems.ts
+@@ -68,6 +68,9 @@ const BTW_COMMAND_DESCRIPTION = msg("Same as /side");
+ const FORK_COMMAND_DESCRIPTION = msg("Fork from the last response");
+ const CLEAR_COMMAND_DESCRIPTION = msg("Start a fresh session; earlier messages stay visible");
+ const WRAPPED_COMMAND_DESCRIPTION = msg("Open your T3 Code Wrapped 2026");
++const POWER_TOYS_COMMAND_DESCRIPTION = msg(
++  "Open Power Toys presets, layout toggles, and templates",
++);
+ const EMPTY_PULL_REQUEST_LIST_TARGETS: ReadonlyArray<EnvironmentQueryTarget<PullRequestListInput>> =
+   [];
+ 
+@@ -297,6 +300,13 @@ export function useComposerMenuItems({
+           label: "/wrapped",
+           description: messages(WRAPPED_COMMAND_DESCRIPTION),
+         },
++        {
++          id: "slash:power-toys",
++          type: "slash-command",
++          command: "power-toys",
++          label: "/power-toys",
++          description: messages(POWER_TOYS_COMMAND_DESCRIPTION),
++        },
+         ...(secretAvailable
+           ? ([
+               {
+diff --git a/apps/web/src/components/chat/useComposerSend.ts b/apps/web/src/components/chat/useComposerSend.ts
+index df0bdf8a542391e3958a43938a2de5e8b65becbf..531e4a7244e8b3d7216edda9967297f2147c6621 100644
+--- a/apps/web/src/components/chat/useComposerSend.ts
++++ b/apps/web/src/components/chat/useComposerSend.ts
+@@ -24,6 +24,9 @@ import {
+   withMessageContext,
+   makeThreadErrorSetter,
+ } from "../ChatView.logic";
++import { parsePowerToysCommand } from "@t3tools/client-runtime/power-toys";
++import { getClientSettings, updateClientSettings } from "../../hooks/useSettings";
++import { dispatchPowerToysCommand } from "../powerToys/powerToysStore";
+ import { isUsageLimitsCommand } from "@t3tools/shared/usageLimits";
+ import { skillReloadRefresh } from "@t3tools/client-runtime/providerSkills";
+ import { AuthOrchestrationOperateScope } from "@t3tools/contracts/auth";
+@@ -493,6 +496,21 @@ export function useComposerSend(input: ComposerSendInput) {
+     // decline approvals for a draft that changed meanwhile.
+     let promptAtSend = detachedOverride ? detachedOverride.prompt : promptRef.current;
+     const isCurrentRouteThread = () => currentRouteThreadKeyRef.current === routeThreadKey;
++    const powerToysCommand = parsePowerToysCommand(promptAtSend);
++    if (
++      powerToysCommand !== null &&
++      !directAnnotation &&
++      !draftHasNonPromptContent(composerDraftTarget) &&
++      countPreparingComposerImages(composerTargetKey(composerDraftTarget)) === 0
++    ) {
++      setComposerDraftPrompt(composerDraftTarget, "");
++      if (isCurrentRouteThread()) {
++        promptRef.current = "";
++        composerRef.current?.resetCursorState();
++      }
++      void dispatchPowerToysCommand(powerToysCommand, getClientSettings(), updateClientSettings);
++      return;
++    }
+     const fork =
+       !queuedRunEdit.isEditing &&
+       !activePendingUserInput &&
+diff --git a/apps/web/src/components/powerToys/PowerToysHost.tsx b/apps/web/src/components/powerToys/PowerToysHost.tsx
+new file mode 100644
+index 0000000000000000000000000000000000000000..67fbbea3669cecb5cbcd64b01bd37576915699b1
+--- /dev/null
++++ b/apps/web/src/components/powerToys/PowerToysHost.tsx
+@@ -0,0 +1,38 @@
++import type {
++  PowerToysSettingsPatch,
++  PowerToysTemplateContext,
++} from "@t3tools/client-runtime/power-toys";
++import { updateClientSettings, useClientSettings } from "../../hooks/useSettings";
++import { PowerToysPanel } from "./PowerToysPanel";
++import { usePowerToysState } from "./powerToysStore";
++
++export interface PowerToysHostProps {
++  readonly onInsertTemplate: (prompt: string) => void;
++  readonly context?: PowerToysTemplateContext;
++}
++
++function updatePowerToysSettings(patch: PowerToysSettingsPatch): Promise<void> {
++  return updateClientSettings(patch);
++}
++
++function PowerToysPanelConnected(props: PowerToysHostProps) {
++  const settings = useClientSettings();
++  return (
++    <PowerToysPanel
++      settings={settings}
++      updateSettings={updatePowerToysSettings}
++      onInsertTemplate={props.onInsertTemplate}
++      {...(props.context ? { context: props.context } : {})}
++    />
++  );
++}
++
++/**
++ * Only subscribes to client settings while `/power-toys` is open so ChatView
++ * incurs zero extra re-renders during normal thread usage.
++ */
++export function PowerToysHost(props: PowerToysHostProps) {
++  const state = usePowerToysState();
++  if (!state.open) return null;
++  return <PowerToysPanelConnected {...props} />;
++}
+diff --git a/apps/web/src/components/powerToys/PowerToysPanel.tsx b/apps/web/src/components/powerToys/PowerToysPanel.tsx
+new file mode 100644
+index 0000000000000000000000000000000000000000..46509c73cd07428bc60720ed08fd5325e9f89760
+--- /dev/null
++++ b/apps/web/src/components/powerToys/PowerToysPanel.tsx
+@@ -0,0 +1,268 @@
++import { useEffect } from "react";
++import { msg, T, useGT, useMessages, type Msg } from "gt-react";
++import {
++  BUILT_IN_POWER_TOYS_PRESETS,
++  BUILT_IN_POWER_TOYS_TEMPLATES,
++  resolvePowerToysTemplate,
++  type PowerToysSettings,
++  type PowerToysSettingsPatch,
++  type PowerToysTab,
++  type PowerToysTemplateContext,
++} from "@t3tools/client-runtime/power-toys";
++
++import {
++  closePowerToysPanel,
++  runPowerToysPatch,
++  runPowerToysPreset,
++  runPowerToysReset,
++  runPowerToysUndo,
++  selectPowerToysTab,
++  usePowerToysState,
++} from "./powerToysStore";
++
++export interface PowerToysPanelProps {
++  readonly settings: PowerToysSettings;
++  readonly updateSettings: (patch: PowerToysSettingsPatch) => Promise<void> | void;
++  readonly onInsertTemplate: (prompt: string) => void;
++  readonly context?: PowerToysTemplateContext;
++}
++
++const TABS: ReadonlyArray<{ readonly id: PowerToysTab; readonly label: string | Msg }> = [
++  { id: "presets", label: msg("Presets") },
++  { id: "layout", label: msg("Layout") },
++  { id: "templates", label: msg("Templates") },
++];
++
++const BOOLEAN_TOGGLES: ReadonlyArray<{
++  readonly key: keyof Pick<
++    PowerToysSettings,
++    | "boringSidebarEnabled"
++    | "sidebarWorkingShelfEnabled"
++    | "proactivePanelsEnabled"
++    | "foldBackgroundUpdates"
++    | "broadcastMode"
++    | "wordWrap"
++  >;
++  readonly label: string | Msg;
++}> = [
++  { key: "boringSidebarEnabled", label: msg("Group sidebar by project") },
++  { key: "sidebarWorkingShelfEnabled", label: msg("Working section") },
++  { key: "proactivePanelsEnabled", label: msg("Proactive panels") },
++  { key: "foldBackgroundUpdates", label: msg("Fold background updates") },
++  { key: "broadcastMode", label: msg("Broadcast mode") },
++  { key: "wordWrap", label: msg("Word wrap") },
++];
++
++/**
++ * Docked above-composer panel rendered when the user invokes `/power-toys`.
++ * Returns `null` while closed so there is zero idle render or listener cost.
++ */
++export function PowerToysPanel(props: PowerToysPanelProps) {
++  const state = usePowerToysState();
++  const gt = useGT();
++  const messages = useMessages();
++
++  // Escape is an external keyboard event, so register it only while the panel is visible.
++  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- synchronizes Escape key handling with panel visibility
++  useEffect(() => {
++    if (!state.open) return;
++    const onKeyDown = (event: KeyboardEvent) => {
++      if (event.key !== "Escape") return;
++      event.preventDefault();
++      closePowerToysPanel();
++    };
++    window.addEventListener("keydown", onKeyDown);
++    return () => window.removeEventListener("keydown", onKeyDown);
++  }, [state.open]);
++
++  if (!state.open) return null;
++
++  const canUndo = state.undoStack.length > 0;
++
++  return (
++    <section
++      aria-label={gt`Power Toys`}
++      data-slot="power-toys-panel"
++      className="mx-auto mb-2 w-full max-w-3xl rounded-xl border border-border bg-card p-3 text-card-foreground shadow-sm"
++    >
++      <header className="mb-2 flex flex-wrap items-center justify-between gap-2">
++        <div className="flex items-center gap-2">
++          <span className="font-mono text-xs font-semibold">/power-toys</span>
++          <span className="rounded-full border border-border bg-muted px-2 py-0.5 text-3xs font-medium text-muted-foreground">
++            <T>Local only · 0 tokens</T>
++          </span>
++          {state.activePresetId ? (
++            <span className="font-mono text-3xs text-muted-foreground">{state.activePresetId}</span>
++          ) : null}
++        </div>
++        <div className="flex items-center gap-1.5">
++          <button
++            type="button"
++            disabled={!canUndo}
++            onClick={() => void runPowerToysUndo(props.updateSettings)}
++            className="rounded-md border border-dashed border-border bg-muted px-2 py-0.5 text-2xs font-medium disabled:opacity-40"
++          >
++            <T>Undo</T>
++          </button>
++          <button
++            type="button"
++            onClick={() => void runPowerToysReset(props.settings, props.updateSettings)}
++            className="rounded-md border border-border bg-muted px-2 py-0.5 text-2xs font-medium"
++          >
++            <T>Reset</T>
++          </button>
++          <button
++            type="button"
++            aria-label={gt`Close Power Toys`}
++            onClick={closePowerToysPanel}
++            className="rounded-md border border-border bg-muted px-2 py-0.5 text-2xs font-medium"
++          >
++            <T>Esc</T>
++          </button>
++        </div>
++      </header>
++
++      <div
++        role="tablist"
++        aria-label={gt`Power Toys sections`}
++        className="mb-2.5 flex gap-1 border-b border-border pb-2"
++      >
++        {TABS.map((tab) => {
++          const active = state.tab === tab.id;
++          return (
++            <button
++              key={tab.id}
++              type="button"
++              role="tab"
++              aria-selected={active}
++              onClick={() => selectPowerToysTab(tab.id)}
++              className={
++                active
++                  ? "rounded-md border border-border bg-muted px-2.5 py-1 text-xs font-semibold text-foreground"
++                  : "rounded-md border border-transparent px-2.5 py-1 text-xs font-medium text-muted-foreground hover:text-foreground"
++              }
++            >
++              {messages(tab.label)}
++            </button>
++          );
++        })}
++      </div>
++
++      {state.tab === "presets" ? (
++        <div className="grid gap-2 sm:grid-cols-3">
++          {BUILT_IN_POWER_TOYS_PRESETS.map((preset) => {
++            const active = state.activePresetId === preset.id;
++            return (
++              <button
++                key={preset.id}
++                type="button"
++                aria-pressed={active}
++                onClick={() =>
++                  void runPowerToysPreset(preset.id, props.settings, props.updateSettings)
++                }
++                className={
++                  active
++                    ? "flex flex-col gap-0.5 rounded-lg border border-ring bg-muted p-2.5 text-left"
++                    : "flex flex-col gap-0.5 rounded-lg border border-border bg-muted/50 p-2.5 text-left hover:bg-muted"
++                }
++              >
++                <span className="text-xs font-semibold">{messages(preset.name)}</span>
++                <span className="text-2xs leading-snug text-muted-foreground">
++                  {messages(preset.description)}
++                </span>
++              </button>
++            );
++          })}
++        </div>
++      ) : null}
++
++      {state.tab === "layout" ? (
++        <div className="flex flex-col gap-2">
++          <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-border bg-muted/50 px-2.5 py-1.5 text-xs">
++            <span>
++              <T>Chat width</T>
++            </span>
++            <div className="flex gap-1">
++              {(["comfortable", "wide", "full"] as const).map((width) => (
++                <button
++                  key={width}
++                  type="button"
++                  aria-pressed={props.settings.chatWidth === width}
++                  onClick={() =>
++                    void runPowerToysPatch(
++                      { chatWidth: width },
++                      props.settings,
++                      props.updateSettings,
++                      gt`Chat width: ${{ width }}`,
++                    )
++                  }
++                  className={
++                    props.settings.chatWidth === width
++                      ? "rounded border border-ring bg-card px-2 py-0.5 font-mono text-3xs font-semibold"
++                      : "rounded border border-border bg-card/60 px-2 py-0.5 font-mono text-3xs text-muted-foreground"
++                  }
++                >
++                  {width}
++                </button>
++              ))}
++            </div>
++          </div>
++
++          <div className="grid gap-1.5 sm:grid-cols-2">
++            {BOOLEAN_TOGGLES.map((toggle) => {
++              const checked = props.settings[toggle.key];
++              return (
++                <button
++                  key={toggle.key}
++                  type="button"
++                  aria-pressed={checked}
++                  onClick={() =>
++                    void runPowerToysPatch(
++                      { [toggle.key]: !checked },
++                      props.settings,
++                      props.updateSettings,
++                      messages(toggle.label),
++                    )
++                  }
++                  className="flex items-center justify-between gap-2 rounded-md border border-border bg-muted/50 px-2.5 py-1.5 text-left text-xs hover:bg-muted"
++                >
++                  <span>{messages(toggle.label)}</span>
++                  <span
++                    className={
++                      checked
++                        ? "font-mono text-3xs font-semibold text-foreground"
++                        : "font-mono text-3xs text-muted-foreground"
++                    }
++                  >
++                    {checked ? "ON" : "OFF"}
++                  </span>
++                </button>
++              );
++            })}
++          </div>
++        </div>
++      ) : null}
++
++      {state.tab === "templates" ? (
++        <div className="flex flex-col gap-1.5">
++          {BUILT_IN_POWER_TOYS_TEMPLATES.map((template) => (
++            <button
++              key={template.id}
++              type="button"
++              onClick={() => {
++                props.onInsertTemplate(resolvePowerToysTemplate(template, props.context ?? {}));
++                closePowerToysPanel();
++              }}
++              className="flex items-center justify-between gap-3 rounded-md border border-border bg-muted/50 px-2.5 py-2 text-left hover:bg-muted"
++            >
++              <span className="font-mono text-xs font-semibold">{template.command}</span>
++              <span className="text-2xs text-muted-foreground">
++                {messages(template.description)}
++              </span>
++            </button>
++          ))}
++        </div>
++      ) : null}
++    </section>
++  );
++}
+diff --git a/apps/web/src/components/powerToys/powerToysStore.ts b/apps/web/src/components/powerToys/powerToysStore.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..95767fb378bde7dec327cff41b6ddcb875abd6b4
+--- /dev/null
++++ b/apps/web/src/components/powerToys/powerToysStore.ts
+@@ -0,0 +1,129 @@
++import { useSyncExternalStore } from "react";
++
++import {
++  applyPowerToysPatch,
++  applyPowerToysPreset,
++  closePowerToys,
++  createInitialPowerToysState,
++  openPowerToys,
++  resetPowerToysSettings,
++  setPowerToysTab,
++  togglePowerToys,
++  undoPowerToys,
++  type PowerToysCommand,
++  type PowerToysPresetId,
++  type PowerToysSettings,
++  type PowerToysSettingsPatch,
++  type PowerToysState,
++  type PowerToysTab,
++} from "@t3tools/client-runtime/power-toys";
++
++/**
++ * Ephemeral client-only store for `/power-toys`.
++ * Never persisted into thread messages, search, exports, or provider context.
++ */
++let currentState: PowerToysState = createInitialPowerToysState();
++const listeners = new Set<() => void>();
++
++function setState(next: PowerToysState): void {
++  if (next === currentState) return;
++  currentState = next;
++  for (const listener of listeners) listener();
++}
++
++export function getPowerToysState(): PowerToysState {
++  return currentState;
++}
++
++export function subscribePowerToys(listener: () => void): () => void {
++  listeners.add(listener);
++  return () => {
++    listeners.delete(listener);
++  };
++}
++
++export function usePowerToysState(): PowerToysState {
++  return useSyncExternalStore(subscribePowerToys, getPowerToysState, getPowerToysState);
++}
++
++export function openPowerToysPanel(tab?: PowerToysTab): void {
++  setState(openPowerToys(currentState, tab));
++}
++
++export function closePowerToysPanel(): void {
++  setState(closePowerToys(currentState));
++}
++
++export function togglePowerToysPanel(): void {
++  setState(togglePowerToys(currentState));
++}
++
++export function selectPowerToysTab(tab: PowerToysTab): void {
++  setState(setPowerToysTab(currentState, tab));
++}
++
++export async function runPowerToysPreset(
++  presetId: PowerToysPresetId,
++  currentSettings: PowerToysSettings,
++  updateSettings: (patch: PowerToysSettingsPatch) => Promise<void> | void,
++): Promise<void> {
++  const result = applyPowerToysPreset(currentState, currentSettings, presetId);
++  setState(result.state);
++  if (Object.keys(result.patch).length > 0) await updateSettings(result.patch);
++}
++
++export async function runPowerToysPatch(
++  patch: PowerToysSettingsPatch,
++  currentSettings: PowerToysSettings,
++  updateSettings: (patch: PowerToysSettingsPatch) => Promise<void> | void,
++  label?: string,
++): Promise<void> {
++  const result = applyPowerToysPatch(currentState, currentSettings, patch, label);
++  setState(result.state);
++  if (Object.keys(result.patch).length > 0) await updateSettings(result.patch);
++}
++
++export async function runPowerToysReset(
++  currentSettings: PowerToysSettings,
++  updateSettings: (patch: PowerToysSettingsPatch) => Promise<void> | void,
++): Promise<void> {
++  const result = resetPowerToysSettings(currentState, currentSettings);
++  setState(result.state);
++  if (Object.keys(result.patch).length > 0) await updateSettings(result.patch);
++}
++
++export async function runPowerToysUndo(
++  updateSettings: (patch: PowerToysSettingsPatch) => Promise<void> | void,
++): Promise<void> {
++  const result = undoPowerToys(currentState);
++  setState(result.state);
++  if (Object.keys(result.patch).length > 0) await updateSettings(result.patch);
++}
++
++export async function dispatchPowerToysCommand(
++  command: PowerToysCommand,
++  currentSettings: PowerToysSettings,
++  updateSettings: (patch: PowerToysSettingsPatch) => Promise<void> | void,
++): Promise<void> {
++  switch (command.kind) {
++    case "toggle":
++      togglePowerToysPanel();
++      return;
++    case "close":
++      closePowerToysPanel();
++      return;
++    case "open":
++      openPowerToysPanel(command.tab);
++      return;
++    case "preset":
++      openPowerToysPanel("presets");
++      await runPowerToysPreset(command.presetId, currentSettings, updateSettings);
++      return;
++    case "undo":
++      await runPowerToysUndo(updateSettings);
++      return;
++    case "reset":
++      await runPowerToysReset(currentSettings, updateSettings);
++      return;
++  }
++}
+diff --git a/apps/web/src/composer-logic.ts b/apps/web/src/composer-logic.ts
+index 272f08dbd6b9a3c916ee1851eaafcad5d3dd5443..9f57a20457af984d0be4a7c5c6e75535a4d7d931 100644
+--- a/apps/web/src/composer-logic.ts
++++ b/apps/web/src/composer-logic.ts
+@@ -34,7 +34,8 @@ export type ComposerSlashCommand =
+   | "btw"
+   | "clear"
+   | "fork"
+-  | "wrapped";
++  | "wrapped"
++  | "power-toys";
+ export type ComposerSubmissionIntent = "foreground" | "background" | "next" | "alternate";
+ 
+ /** Past a space, an `@` search that no name fits may be prose, so it shows no menu and owns no keys. */
+diff --git a/apps/web/src/i18n/translations/de.json b/apps/web/src/i18n/translations/de.json
+index 4aeefbc61085c55560e958746bf76ed095ebfe56..52b551564028723e5fe41e549b622c282059093f 100644
+--- a/apps/web/src/i18n/translations/de.json
++++ b/apps/web/src/i18n/translations/de.json
+@@ -13525,4 +13525,30 @@
+   "48f84d1e9a268072": ["Gemischt · angemeldet auf ", ["count"], " von ", ["total"]],
+   "e093287cf174e3bb": "Keine Berechtigung zum Ändern",
+   "2b2a670d42a82cb0": "Ausgeschaltet"
++,
++  "6aaea26660ea5541": "PR-Prüfung",
++  "89864bb11ef102d4": "Sidebar nach Projekt gruppieren, Working-Bereich und proaktive Panels aktiviert lassen.",
++  "a5670b8af1812e4c": "Tiefenfokus",
++  "f880363d57f77031": "Chat in voller Breite, Hintergrundaktualisierungen einklappen, keine Panel-Animationen.",
++  "5be5f1172554f1a5": "Pair / Stream",
++  "66d0ef1c29306891": "Broadcast-Modus mit Schwärzung aktivieren, HTML-Vorschauen verbreitern und Störmeldungen einklappen.",
++  "b298fd7bd6af2f19": "Aktuellen PR auf Fehler, Typen und Client-Parität prüfen",
++  "63cc60b776ce6fb8": "Änderungen des aktuellen Branches knapp zusammenfassen",
++  "042b62ecd2a8ab47": "Ausgewählten Codeausschnitt verständlich erklären",
++  "db5c0956e33c0305": "Layout anpassen",
++  "5a6f0afcd5363fed": "Standards wiederherstellen",
++  "0d1872759e70aa98": "Voreinstellungen",
++  "c68cec0232ee1b47": "Layout",
++  "26f70f659dfdc490": "Vorlagen",
++  "028c62670c744515": "Sidebar nach Projekt gruppieren",
++  "7ed676410bd57c0e": "Proaktive Panels",
++  "c583d37bca13e140": "Power Toys",
++  "590be5c0cfe99731": "Power Toys schließen",
++  "718813522f22f575": "Power-Toys-Bereiche",
++  "d0dbc6830881073b": ["Chatbreite: ",["width"]],
++  "c10a31b21c243a8e": "Nur lokal · 0 Tokens",
++  "f510356291976f4f": "Rückgängig",
++  "5827c98e1702a6f8": "Esc",
++  "b22124750f30d5f7": "Chatbreite",
++  "89042485f92d2769": "Power-Toys-Voreinstellungen, Layout-Schalter und Vorlagen öffnen"
+ }
+diff --git a/apps/web/src/i18n/translations/en.json b/apps/web/src/i18n/translations/en.json
+index 7a3ccfb1c31786785addc1204349ad02a0d4855d..75b9a56d6cbf5c5d0b64c46d2fd0dc2349853485 100644
+--- a/apps/web/src/i18n/translations/en.json
++++ b/apps/web/src/i18n/translations/en.json
+@@ -12737,4 +12737,30 @@
+   "48f84d1e9a268072": ["Mixed · signed in on ", ["count"], " of ", ["total"]],
+   "e093287cf174e3bb": "No permission to change it",
+   "2b2a670d42a82cb0": "Turned off"
++,
++  "6aaea26660ea5541": "PR Review",
++  "89864bb11ef102d4": "Group sidebar by project, keep Working shelf and proactive panels on.",
++  "a5670b8af1812e4c": "Deep Focus",
++  "f880363d57f77031": "Full-width chat, fold background updates, zero panel animations.",
++  "5be5f1172554f1a5": "Pair / Stream",
++  "66d0ef1c29306891": "Enable Broadcast Mode redaction, widen HTML previews, fold noise.",
++  "b298fd7bd6af2f19": "Review current PR for bugs, types, and client parity",
++  "63cc60b776ce6fb8": "Summarize current branch changes concisely",
++  "042b62ecd2a8ab47": "Explain the selected snippet clearly",
++  "db5c0956e33c0305": "Layout tweak",
++  "5a6f0afcd5363fed": "Reset defaults",
++  "0d1872759e70aa98": "Presets",
++  "c68cec0232ee1b47": "Layout",
++  "26f70f659dfdc490": "Templates",
++  "028c62670c744515": "Group sidebar by project",
++  "7ed676410bd57c0e": "Proactive panels",
++  "c583d37bca13e140": "Power Toys",
++  "590be5c0cfe99731": "Close Power Toys",
++  "718813522f22f575": "Power Toys sections",
++  "d0dbc6830881073b": ["Chat width: ",["width"]],
++  "c10a31b21c243a8e": "Local only · 0 tokens",
++  "f510356291976f4f": "Undo",
++  "5827c98e1702a6f8": "Esc",
++  "b22124750f30d5f7": "Chat width",
++  "89042485f92d2769": "Open Power Toys presets, layout toggles, and templates"
+ }
+diff --git a/apps/web/src/i18n/translations/es.json b/apps/web/src/i18n/translations/es.json
+index b52e44f79600a54c7a20826b74fbd3e71a227ab7..929cb50f556c75c9149a497afd00b84218f74f70 100644
+--- a/apps/web/src/i18n/translations/es.json
++++ b/apps/web/src/i18n/translations/es.json
+@@ -13277,4 +13277,30 @@
+   "48f84d1e9a268072": ["Mixto · sesión iniciada en ", ["count"], " de ", ["total"]],
+   "e093287cf174e3bb": "Sin permiso para cambiarlo",
+   "2b2a670d42a82cb0": "Desactivado"
++,
++  "6aaea26660ea5541": "Revisión de PR",
++  "89864bb11ef102d4": "Agrupa la barra lateral por proyecto y mantén activadas la sección Working y los paneles proactivos.",
++  "a5670b8af1812e4c": "Enfoque profundo",
++  "f880363d57f77031": "Chat a ancho completo, actualizaciones en segundo plano plegadas y sin animaciones de paneles.",
++  "5be5f1172554f1a5": "Pair / Stream",
++  "66d0ef1c29306891": "Activa la redacción del modo Broadcast, amplía las vistas previas HTML y pliega el ruido.",
++  "b298fd7bd6af2f19": "Revisa el PR actual en busca de errores, tipos y paridad entre clientes",
++  "63cc60b776ce6fb8": "Resume brevemente los cambios de la rama actual",
++  "042b62ecd2a8ab47": "Explica claramente el fragmento seleccionado",
++  "db5c0956e33c0305": "Ajuste de diseño",
++  "5a6f0afcd5363fed": "Restablecer valores predeterminados",
++  "0d1872759e70aa98": "Preajustes",
++  "c68cec0232ee1b47": "Diseño",
++  "26f70f659dfdc490": "Plantillas",
++  "028c62670c744515": "Agrupar la barra lateral por proyecto",
++  "7ed676410bd57c0e": "Paneles proactivos",
++  "c583d37bca13e140": "Power Toys",
++  "590be5c0cfe99731": "Cerrar Power Toys",
++  "718813522f22f575": "Secciones de Power Toys",
++  "d0dbc6830881073b": ["Ancho del chat: ",["width"]],
++  "c10a31b21c243a8e": "Solo local · 0 tokens",
++  "f510356291976f4f": "Deshacer",
++  "5827c98e1702a6f8": "Esc",
++  "b22124750f30d5f7": "Ancho del chat",
++  "89042485f92d2769": "Abrir los preajustes, controles de diseño y plantillas de Power Toys"
+ }
+diff --git a/apps/web/src/i18n/translations/fr.json b/apps/web/src/i18n/translations/fr.json
+index aa4abd628053858ed485d70c51afc03857133340..52cc2188963ae12d60782677c06260aa67c144cd 100644
+--- a/apps/web/src/i18n/translations/fr.json
++++ b/apps/web/src/i18n/translations/fr.json
+@@ -13330,4 +13330,30 @@
+   "48f84d1e9a268072": ["Mixte · connecté sur ", ["count"], " sur ", ["total"]],
+   "e093287cf174e3bb": "Pas d'autorisation de le modifier",
+   "2b2a670d42a82cb0": "Désactivé"
++,
++  "6aaea26660ea5541": "Revue de PR",
++  "89864bb11ef102d4": "Regrouper la barre latérale par projet et garder les sections Working et les panneaux proactifs activés.",
++  "a5670b8af1812e4c": "Concentration",
++  "f880363d57f77031": "Chat en pleine largeur, mises à jour en arrière-plan repliées et aucune animation des panneaux.",
++  "5be5f1172554f1a5": "Pair / Stream",
++  "66d0ef1c29306891": "Activer le masquage du mode Broadcast, élargir les aperçus HTML et replier le bruit.",
++  "b298fd7bd6af2f19": "Examiner la PR actuelle pour repérer les bugs, vérifier les types et la parité des clients",
++  "63cc60b776ce6fb8": "Résumer brièvement les changements de la branche actuelle",
++  "042b62ecd2a8ab47": "Expliquer clairement l’extrait sélectionné",
++  "db5c0956e33c0305": "Ajustement de la disposition",
++  "5a6f0afcd5363fed": "Rétablir les valeurs par défaut",
++  "0d1872759e70aa98": "Préréglages",
++  "c68cec0232ee1b47": "Disposition",
++  "26f70f659dfdc490": "Modèles",
++  "028c62670c744515": "Regrouper la barre latérale par projet",
++  "7ed676410bd57c0e": "Panneaux proactifs",
++  "c583d37bca13e140": "Power Toys",
++  "590be5c0cfe99731": "Fermer Power Toys",
++  "718813522f22f575": "Sections Power Toys",
++  "d0dbc6830881073b": ["Largeur du chat : ",["width"]],
++  "c10a31b21c243a8e": "Local uniquement · 0 jeton",
++  "f510356291976f4f": "Annuler",
++  "5827c98e1702a6f8": "Échap",
++  "b22124750f30d5f7": "Largeur du chat",
++  "89042485f92d2769": "Ouvrir les préréglages, options de disposition et modèles Power Toys"
+ }
+diff --git a/apps/web/src/i18n/translations/ja.json b/apps/web/src/i18n/translations/ja.json
+index 249999a35502a8038e275309ef55582c818b4e56..a20c45f7d8f11e2c18a4f6432015178a5d8da2bb 100644
+--- a/apps/web/src/i18n/translations/ja.json
++++ b/apps/web/src/i18n/translations/ja.json
+@@ -13353,4 +13353,30 @@
+   "48f84d1e9a268072": ["混在 · サインイン済み ", ["count"], " / ", ["total"]],
+   "e093287cf174e3bb": "変更する権限がありません",
+   "2b2a670d42a82cb0": "オフ"
++,
++  "6aaea26660ea5541": "PRレビュー",
++  "89864bb11ef102d4": "サイドバーをプロジェクトごとにまとめ、Working セクションとプロアクティブパネルを有効にします。",
++  "a5670b8af1812e4c": "集中モード",
++  "f880363d57f77031": "チャットを全幅にし、バックグラウンド更新を折りたたみ、パネルのアニメーションを無効にします。",
++  "5be5f1172554f1a5": "Pair / Stream",
++  "66d0ef1c29306891": "Broadcast モードのマスキングを有効にし、HTML プレビューを広げ、不要な更新を折りたたみます。",
++  "b298fd7bd6af2f19": "現在の PR のバグ、型、安全性、クライアント間の整合性を確認",
++  "63cc60b776ce6fb8": "現在のブランチの変更を簡潔に要約",
++  "042b62ecd2a8ab47": "選択したコードをわかりやすく説明",
++  "db5c0956e33c0305": "レイアウト調整",
++  "5a6f0afcd5363fed": "既定値に戻す",
++  "0d1872759e70aa98": "プリセット",
++  "c68cec0232ee1b47": "レイアウト",
++  "26f70f659dfdc490": "テンプレート",
++  "028c62670c744515": "サイドバーをプロジェクトごとにまとめる",
++  "7ed676410bd57c0e": "プロアクティブパネル",
++  "c583d37bca13e140": "Power Toys",
++  "590be5c0cfe99731": "Power Toys を閉じる",
++  "718813522f22f575": "Power Toys のセクション",
++  "d0dbc6830881073b": ["チャット幅: ",["width"]],
++  "c10a31b21c243a8e": "ローカルのみ · 0 トークン",
++  "f510356291976f4f": "元に戻す",
++  "5827c98e1702a6f8": "Esc",
++  "b22124750f30d5f7": "チャット幅",
++  "89042485f92d2769": "Power Toys のプリセット、レイアウト切り替え、テンプレートを開く"
+ }
+diff --git a/apps/web/src/i18n/translations/ko.json b/apps/web/src/i18n/translations/ko.json
+index 43c5fa43d522cd59b35736fcc8034ffc39a67361..f7742ade58d7af17811d6c5ada7ec95f5f2c7dc9 100644
+--- a/apps/web/src/i18n/translations/ko.json
++++ b/apps/web/src/i18n/translations/ko.json
+@@ -12511,4 +12511,30 @@
+   "48f84d1e9a268072": ["혼합 · 로그인됨 ", ["count"], " / ", ["total"]],
+   "e093287cf174e3bb": "변경 권한 없음",
+   "2b2a670d42a82cb0": "꺼짐"
++,
++  "6aaea26660ea5541": "PR 검토",
++  "89864bb11ef102d4": "사이드바를 프로젝트별로 그룹화하고 Working 섹션과 프로액티브 패널을 켭니다.",
++  "a5670b8af1812e4c": "집중 모드",
++  "f880363d57f77031": "채팅을 전체 너비로 표시하고 백그라운드 업데이트를 접으며 패널 애니메이션을 끕니다.",
++  "5be5f1172554f1a5": "Pair / Stream",
++  "66d0ef1c29306891": "Broadcast 모드의 가림 처리를 켜고 HTML 미리보기를 넓히며 불필요한 업데이트를 접습니다.",
++  "b298fd7bd6af2f19": "현재 PR의 버그와 타입, 클라이언트 간 일관성을 검토합니다",
++  "63cc60b776ce6fb8": "현재 브랜치의 변경 사항을 간결하게 요약합니다",
++  "042b62ecd2a8ab47": "선택한 코드 조각을 명확하게 설명합니다",
++  "db5c0956e33c0305": "레이아웃 조정",
++  "5a6f0afcd5363fed": "기본값으로 초기화",
++  "0d1872759e70aa98": "프리셋",
++  "c68cec0232ee1b47": "레이아웃",
++  "26f70f659dfdc490": "템플릿",
++  "028c62670c744515": "사이드바를 프로젝트별로 그룹화",
++  "7ed676410bd57c0e": "프로액티브 패널",
++  "c583d37bca13e140": "Power Toys",
++  "590be5c0cfe99731": "Power Toys 닫기",
++  "718813522f22f575": "Power Toys 섹션",
++  "d0dbc6830881073b": ["채팅 너비: ",["width"]],
++  "c10a31b21c243a8e": "로컬 전용 · 0 토큰",
++  "f510356291976f4f": "실행 취소",
++  "5827c98e1702a6f8": "Esc",
++  "b22124750f30d5f7": "채팅 너비",
++  "89042485f92d2769": "Power Toys 프리셋, 레이아웃 전환 및 템플릿 열기"
+ }
+diff --git a/apps/web/src/i18n/translations/pl.json b/apps/web/src/i18n/translations/pl.json
+index dfc0d950ad0165c4a9f8df2e1fbbb993f6a4aba2..624deaba4d6ecfa645ef3adfbb1b4119f2aeb0b3 100644
+--- a/apps/web/src/i18n/translations/pl.json
++++ b/apps/web/src/i18n/translations/pl.json
+@@ -14144,4 +14144,30 @@
+   "48f84d1e9a268072": ["Różnie · zalogowano na ", ["count"], " z ", ["total"]],
+   "e093287cf174e3bb": "Brak uprawnień do zmiany",
+   "2b2a670d42a82cb0": "Wyłączone"
++,
++  "6aaea26660ea5541": "Przegląd PR",
++  "89864bb11ef102d4": "Grupuj pasek boczny według projektu i pozostaw włączone sekcję Working oraz panele proaktywne.",
++  "a5670b8af1812e4c": "Głębokie skupienie",
++  "f880363d57f77031": "Pełna szerokość czatu, zwinięte aktualizacje w tle i wyłączone animacje paneli.",
++  "5be5f1172554f1a5": "Pair / Stream",
++  "66d0ef1c29306891": "Włącz maskowanie trybu Broadcast, poszerz podglądy HTML i zwiń zbędne aktualizacje.",
++  "b298fd7bd6af2f19": "Sprawdź bieżący PR pod kątem błędów, typów i zgodności klientów",
++  "63cc60b776ce6fb8": "Zwięźle podsumuj zmiany w bieżącej gałęzi",
++  "042b62ecd2a8ab47": "Jasno wyjaśnij zaznaczony fragment kodu",
++  "db5c0956e33c0305": "Zmiana układu",
++  "5a6f0afcd5363fed": "Przywróć wartości domyślne",
++  "0d1872759e70aa98": "Presety",
++  "c68cec0232ee1b47": "Układ",
++  "26f70f659dfdc490": "Szablony",
++  "028c62670c744515": "Grupuj pasek boczny według projektu",
++  "7ed676410bd57c0e": "Panele proaktywne",
++  "c583d37bca13e140": "Power Toys",
++  "590be5c0cfe99731": "Zamknij Power Toys",
++  "718813522f22f575": "Sekcje Power Toys",
++  "d0dbc6830881073b": ["Szerokość czatu: ",["width"]],
++  "c10a31b21c243a8e": "Tylko lokalnie · 0 tokenów",
++  "f510356291976f4f": "Cofnij",
++  "5827c98e1702a6f8": "Esc",
++  "b22124750f30d5f7": "Szerokość czatu",
++  "89042485f92d2769": "Otwórz presety Power Toys, przełączniki układu i szablony"
+ }
+diff --git a/apps/web/src/i18n/translations/pt-BR.json b/apps/web/src/i18n/translations/pt-BR.json
+index a54c0be6a6bd7c9b1813f103cc4b6081071ac803..178c225eb732fc6246b73f4730fa1fb02302abf3 100644
+--- a/apps/web/src/i18n/translations/pt-BR.json
++++ b/apps/web/src/i18n/translations/pt-BR.json
+@@ -13231,4 +13231,30 @@
+   "48f84d1e9a268072": ["Misto · conectado em ", ["count"], " de ", ["total"]],
+   "e093287cf174e3bb": "Sem permissão para alterar",
+   "2b2a670d42a82cb0": "Desativado"
++,
++  "6aaea26660ea5541": "Revisão de PR",
++  "89864bb11ef102d4": "Agrupar a barra lateral por projeto e manter a seção Working e os painéis proativos ativados.",
++  "a5670b8af1812e4c": "Foco profundo",
++  "f880363d57f77031": "Chat em largura total, atualizações em segundo plano recolhidas e sem animações nos painéis.",
++  "5be5f1172554f1a5": "Pair / Stream",
++  "66d0ef1c29306891": "Ativar a ocultação do modo Broadcast, ampliar as prévias HTML e recolher notificações secundárias.",
++  "b298fd7bd6af2f19": "Revisar o PR atual em busca de bugs, tipos e consistência entre clientes",
++  "63cc60b776ce6fb8": "Resumir de forma concisa as alterações da branch atual",
++  "042b62ecd2a8ab47": "Explicar claramente o trecho selecionado",
++  "db5c0956e33c0305": "Ajuste de layout",
++  "5a6f0afcd5363fed": "Restaurar padrões",
++  "0d1872759e70aa98": "Predefinições",
++  "c68cec0232ee1b47": "Layout",
++  "26f70f659dfdc490": "Modelos",
++  "028c62670c744515": "Agrupar a barra lateral por projeto",
++  "7ed676410bd57c0e": "Painéis proativos",
++  "c583d37bca13e140": "Power Toys",
++  "590be5c0cfe99731": "Fechar Power Toys",
++  "718813522f22f575": "Seções do Power Toys",
++  "d0dbc6830881073b": ["Largura do chat: ",["width"]],
++  "c10a31b21c243a8e": "Somente local · 0 tokens",
++  "f510356291976f4f": "Desfazer",
++  "5827c98e1702a6f8": "Esc",
++  "b22124750f30d5f7": "Largura do chat",
++  "89042485f92d2769": "Abrir predefinições, controles de layout e modelos do Power Toys"
+ }
+diff --git a/apps/web/src/i18n/translations/ru.json b/apps/web/src/i18n/translations/ru.json
+index 083f147a981389a5e3250e3836c2a7cd59158f6c..f679aacd107088864cb9161fba36383588cd40b3 100644
+--- a/apps/web/src/i18n/translations/ru.json
++++ b/apps/web/src/i18n/translations/ru.json
+@@ -14026,4 +14026,30 @@
+   "48f84d1e9a268072": ["Различается · вход выполнен на ", ["count"], " из ", ["total"]],
+   "e093287cf174e3bb": "Нет прав на изменение",
+   "2b2a670d42a82cb0": "Выключен"
++,
++  "6aaea26660ea5541": "Проверка PR",
++  "89864bb11ef102d4": "Группировать боковую панель по проектам, оставив включёнными раздел Working и проактивные панели.",
++  "a5670b8af1812e4c": "Глубокая концентрация",
++  "f880363d57f77031": "Полная ширина чата, свёрнутые фоновые обновления и отключённые анимации панелей.",
++  "5be5f1172554f1a5": "Pair / Stream",
++  "66d0ef1c29306891": "Включить скрытие данных в режиме Broadcast, расширить HTML-предпросмотры и свернуть шум.",
++  "b298fd7bd6af2f19": "Проверить текущий PR на ошибки, типы и согласованность клиентов",
++  "63cc60b776ce6fb8": "Кратко описать изменения текущей ветки",
++  "042b62ecd2a8ab47": "Понятно объяснить выделенный фрагмент кода",
++  "db5c0956e33c0305": "Настройка раскладки",
++  "5a6f0afcd5363fed": "Сбросить настройки",
++  "0d1872759e70aa98": "Пресеты",
++  "c68cec0232ee1b47": "Раскладка",
++  "26f70f659dfdc490": "Шаблоны",
++  "028c62670c744515": "Группировать боковую панель по проектам",
++  "7ed676410bd57c0e": "Проактивные панели",
++  "c583d37bca13e140": "Power Toys",
++  "590be5c0cfe99731": "Закрыть Power Toys",
++  "718813522f22f575": "Разделы Power Toys",
++  "d0dbc6830881073b": ["Ширина чата: ",["width"]],
++  "c10a31b21c243a8e": "Только локально · 0 токенов",
++  "f510356291976f4f": "Отменить",
++  "5827c98e1702a6f8": "Esc",
++  "b22124750f30d5f7": "Ширина чата",
++  "89042485f92d2769": "Открыть пресеты, настройки раскладки и шаблоны Power Toys"
+ }
+diff --git a/apps/web/src/i18n/translations/sv.json b/apps/web/src/i18n/translations/sv.json
+index f17041c25a8fa709f5a9ca03e669356343e38cae..ccc0a7888620d43afcfca091aa9c76bddee095dd 100644
+--- a/apps/web/src/i18n/translations/sv.json
++++ b/apps/web/src/i18n/translations/sv.json
+@@ -13011,4 +13011,30 @@
+   "48f84d1e9a268072": ["Blandat · inloggad på ", ["count"], " av ", ["total"]],
+   "e093287cf174e3bb": "Ingen behörighet att ändra",
+   "2b2a670d42a82cb0": "Avstängd"
++,
++  "6aaea26660ea5541": "PR-granskning",
++  "89864bb11ef102d4": "Gruppera sidofältet efter projekt och låt avsnittet Working och proaktiva paneler vara aktiverade.",
++  "a5670b8af1812e4c": "Fokusera",
++  "f880363d57f77031": "Chatt i full bredd, vik ihop bakgrundsuppdateringar och stäng av panelanimationer.",
++  "5be5f1172554f1a5": "Pair / Stream",
++  "66d0ef1c29306891": "Aktivera maskering i Broadcast-läget, bredda HTML-förhandsvisningar och vik ihop brus.",
++  "b298fd7bd6af2f19": "Granska aktuell PR efter buggar, typer och klientparitet",
++  "63cc60b776ce6fb8": "Sammanfatta ändringarna i aktuell gren kortfattat",
++  "042b62ecd2a8ab47": "Förklara det markerade kodavsnittet tydligt",
++  "db5c0956e33c0305": "Justera layout",
++  "5a6f0afcd5363fed": "Återställ standardvärden",
++  "0d1872759e70aa98": "Förinställningar",
++  "c68cec0232ee1b47": "Layout",
++  "26f70f659dfdc490": "Mallar",
++  "028c62670c744515": "Gruppera sidofältet efter projekt",
++  "7ed676410bd57c0e": "Proaktiva paneler",
++  "c583d37bca13e140": "Power Toys",
++  "590be5c0cfe99731": "Stäng Power Toys",
++  "718813522f22f575": "Power Toys-avsnitt",
++  "d0dbc6830881073b": ["Chattbredd: ",["width"]],
++  "c10a31b21c243a8e": "Endast lokalt · 0 token",
++  "f510356291976f4f": "Ångra",
++  "5827c98e1702a6f8": "Esc",
++  "b22124750f30d5f7": "Chattbredd",
++  "89042485f92d2769": "Öppna Power Toys-förinställningar, layoutreglage och mallar"
+ }
+diff --git a/apps/web/src/i18n/translations/zh.json b/apps/web/src/i18n/translations/zh.json
+index f5fa110f6881576c6475dc63a1bba23e7aaf3478..25e5cb64e23e304b89eb09e90ef8cea374f1f4a7 100644
+--- a/apps/web/src/i18n/translations/zh.json
++++ b/apps/web/src/i18n/translations/zh.json
+@@ -12298,4 +12298,30 @@
+   "48f84d1e9a268072": ["不一致 · 已登录 ", ["count"], " / ", ["total"]],
+   "e093287cf174e3bb": "无权更改",
+   "2b2a670d42a82cb0": "已关闭"
++,
++  "6aaea26660ea5541": "PR 审查",
++  "89864bb11ef102d4": "按项目分组侧边栏，并保持 Working 区域和主动面板开启。",
++  "a5670b8af1812e4c": "专注模式",
++  "f880363d57f77031": "聊天使用全宽，折叠后台更新，并关闭面板动画。",
++  "5be5f1172554f1a5": "Pair / Stream",
++  "66d0ef1c29306891": "启用 Broadcast 模式脱敏、加宽 HTML 预览并折叠干扰信息。",
++  "b298fd7bd6af2f19": "检查当前 PR 中的错误、类型问题和客户端一致性",
++  "63cc60b776ce6fb8": "简要总结当前分支的更改",
++  "042b62ecd2a8ab47": "清晰解释选中的代码片段",
++  "db5c0956e33c0305": "调整布局",
++  "5a6f0afcd5363fed": "恢复默认设置",
++  "0d1872759e70aa98": "预设",
++  "c68cec0232ee1b47": "布局",
++  "26f70f659dfdc490": "模板",
++  "028c62670c744515": "按项目分组侧边栏",
++  "7ed676410bd57c0e": "主动面板",
++  "c583d37bca13e140": "Power Toys",
++  "590be5c0cfe99731": "关闭 Power Toys",
++  "718813522f22f575": "Power Toys 分区",
++  "d0dbc6830881073b": ["聊天宽度：",["width"]],
++  "c10a31b21c243a8e": "仅本地 · 0 个令牌",
++  "f510356291976f4f": "撤销",
++  "5827c98e1702a6f8": "Esc",
++  "b22124750f30d5f7": "聊天宽度",
++  "89042485f92d2769": "打开 Power Toys 预设、布局开关和模板"
+ }
+diff --git a/packages/client-runtime/package.json b/packages/client-runtime/package.json
+index 546d8fac5c0aa338ca038c4d66fdb4d8961153fc..3ca39e28eac314535d5771277eca6c8cf62b9898 100644
+--- a/packages/client-runtime/package.json
++++ b/packages/client-runtime/package.json
+@@ -43,6 +43,7 @@
+     "./thread-row-layout": "./src/threadRowLayout.ts",
+     "./thread-row-preview-threads": "./src/threadRowPreviewThreads.ts",
+     "./saved-views": "./src/savedViews.ts",
++    "./power-toys": "./src/powerToys.ts",
+     "./composerThreadItems": "./src/composerThreadItems.ts",
+     "./keybinding-issues": "./src/keybindingIssues.ts",
+     "./keybinding-when": "./src/keybindingWhen.ts",
+diff --git a/packages/client-runtime/src/powerToys.test.ts b/packages/client-runtime/src/powerToys.test.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..176e3487670ca9b81af82cc070631e5f4b028e7b
+--- /dev/null
++++ b/packages/client-runtime/src/powerToys.test.ts
+@@ -0,0 +1,124 @@
++import { describe, expect, it } from "vite-plus/test";
++
++import {
++  BUILT_IN_POWER_TOYS_TEMPLATES,
++  DEFAULT_POWER_TOYS_SETTINGS,
++  MAX_POWER_TOYS_UNDO_STACK,
++  applyPowerToysPatch,
++  applyPowerToysPreset,
++  computeSettingsDiff,
++  createInitialPowerToysState,
++  parsePowerToysCommand,
++  resetPowerToysSettings,
++  resolvePowerToysTemplate,
++  undoPowerToys,
++  type PowerToysSettings,
++} from "./powerToys.ts";
++
++describe("parsePowerToysCommand", () => {
++  it("ignores normal messages and unrelated slash commands", () => {
++    expect(parsePowerToysCommand("fix the bug")).toBeNull();
++    expect(parsePowerToysCommand("/side why?")).toBeNull();
++    expect(parsePowerToysCommand("/power-tools")).toBeNull();
++  });
++
++  it("parses bare command, tabs, presets, aliases, undo, reset, and close", () => {
++    expect(parsePowerToysCommand("/power-toys")).toEqual({ kind: "toggle" });
++    expect(parsePowerToysCommand("  /POWER-TOYS  ")).toEqual({ kind: "toggle" });
++    expect(parsePowerToysCommand("/power-toys layout")).toEqual({ kind: "open", tab: "layout" });
++    expect(parsePowerToysCommand("/power-toys templates")).toEqual({
++      kind: "open",
++      tab: "templates",
++    });
++    expect(parsePowerToysCommand("/power-toys focus")).toEqual({
++      kind: "preset",
++      presetId: "focus",
++    });
++    expect(parsePowerToysCommand("/power-toys pr")).toEqual({
++      kind: "preset",
++      presetId: "review",
++    });
++    expect(parsePowerToysCommand("/power-toys broadcast")).toEqual({
++      kind: "preset",
++      presetId: "stream",
++    });
++    expect(parsePowerToysCommand("/power-toys undo")).toEqual({ kind: "undo" });
++    expect(parsePowerToysCommand("/power-toys reset")).toEqual({ kind: "reset" });
++    expect(parsePowerToysCommand("/power-toys close")).toEqual({ kind: "close" });
++  });
++
++  it("falls back to opening presets for unknown subcommands", () => {
++    expect(parsePowerToysCommand("/power-toys unknown")).toEqual({
++      kind: "open",
++      tab: "presets",
++    });
++  });
++});
++
++describe("computeSettingsDiff & undo stack", () => {
++  it("diffs only keys that actually change", () => {
++    const diff = computeSettingsDiff(DEFAULT_POWER_TOYS_SETTINGS, {
++      chatWidth: "comfortable",
++      broadcastMode: true,
++    });
++    expect(diff.apply).toEqual({ broadcastMode: true });
++    expect(diff.previous).toEqual({ broadcastMode: false });
++  });
++
++  it("applies preset, suppresses no-op re-apply, and reverts only touched keys", () => {
++    const s0 = createInitialPowerToysState();
++    const applied = applyPowerToysPreset(s0, DEFAULT_POWER_TOYS_SETTINGS, "stream");
++    expect(applied.state.activePresetId).toBe("stream");
++    expect(applied.state.undoStack).toHaveLength(1);
++    expect(applied.patch.broadcastMode).toBe(true);
++
++    const settingsAfterStream: PowerToysSettings = {
++      ...DEFAULT_POWER_TOYS_SETTINGS,
++      ...applied.patch,
++    };
++
++    // Re-applying the same preset does not create a duplicate undo entry.
++    const noop = applyPowerToysPreset(applied.state, settingsAfterStream, "stream");
++    expect(noop.patch).toEqual({});
++    expect(noop.state.undoStack).toHaveLength(1);
++
++    // User manually changes an unrelated key; undo must not revert wordWrap.
++    const reverted = undoPowerToys(noop.state);
++    expect(reverted.state.activePresetId).toBeNull();
++    expect(reverted.state.undoStack).toHaveLength(0);
++    expect(reverted.patch.broadcastMode).toBe(false);
++    expect("wordWrap" in reverted.patch).toBe(false);
++  });
++
++  it("marks manual layout tweaks as custom and bounds the undo stack", () => {
++    let state = createInitialPowerToysState();
++    let settings: PowerToysSettings = { ...DEFAULT_POWER_TOYS_SETTINGS };
++
++    for (let i = 0; i < MAX_POWER_TOYS_UNDO_STACK + 5; i += 1) {
++      const next = applyPowerToysPatch(state, settings, {
++        panelAnimationDurationMs: i * 10,
++      });
++      state = next.state;
++      Object.assign(settings, next.patch);
++    }
++
++    expect(state.activePresetId).toBe("custom");
++    expect(state.undoStack).toHaveLength(MAX_POWER_TOYS_UNDO_STACK);
++
++    const reset = resetPowerToysSettings(state, settings);
++    expect(reset.state.activePresetId).toBeNull();
++    expect(reset.patch.panelAnimationDurationMs).toBe(0);
++  });
++});
++
++describe("resolvePowerToysTemplate", () => {
++  it("expands allowlisted placeholders safely and leaves missing ones blank", () => {
++    const review = BUILT_IN_POWER_TOYS_TEMPLATES.find((t) => t.id === "review-pr")!;
++    expect(resolvePowerToysTemplate(review, { branch: "feat/auth", pr: "#482" })).toBe(
++      "Review #482 on feat/auth for edge cases, type safety, and client parity.",
++    );
++    expect(resolvePowerToysTemplate(review, {})).toBe(
++      "Review on for edge cases, type safety, and client parity.",
++    );
++  });
++});
+diff --git a/packages/client-runtime/src/powerToys.ts b/packages/client-runtime/src/powerToys.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..ab82de5db291fef6d464b24759a9a730fbede0e4
+--- /dev/null
++++ b/packages/client-runtime/src/powerToys.ts
+@@ -0,0 +1,368 @@
++import { msg, type Msg } from "gt-i18n";
++import type { ClientSettings } from "@t3tools/contracts/settings";
++
++/**
++ * Framework-free core for the in-thread `/power-toys` MVP.
++ *
++ * All settings keys mirror existing `ClientSettings` fields from
++ * `packages/contracts/src/settings.ts` so v1 requires zero server or RPC changes.
++ */
++
++export type PowerToysChatWidth = ClientSettings["chatWidth"];
++export type PowerToysHtmlPreviewWidth = ClientSettings["htmlPreviewWidth"];
++export type PowerToysEffortDisplay = ClientSettings["effortDisplay"];
++
++export type PowerToysSettings = Pick<
++  ClientSettings,
++  | "chatWidth"
++  | "htmlPreviewWidth"
++  | "boringSidebarEnabled"
++  | "sidebarWorkingShelfEnabled"
++  | "proactivePanelsEnabled"
++  | "foldBackgroundUpdates"
++  | "broadcastMode"
++  | "effortDisplay"
++  | "panelAnimationDurationMs"
++  | "wordWrap"
++>;
++
++export type PowerToysSettingsPatch = Partial<PowerToysSettings>;
++export type PowerToysTab = "presets" | "layout" | "templates";
++export type PowerToysPresetId = "review" | "focus" | "stream";
++
++export interface PowerToysPreset {
++  readonly id: PowerToysPresetId;
++  readonly name: string | Msg;
++  readonly description: string | Msg;
++  readonly aliases: ReadonlyArray<string>;
++  readonly patch: PowerToysSettingsPatch;
++}
++
++export interface PowerToysTemplate {
++  readonly id: string;
++  readonly command: string;
++  readonly description: string | Msg;
++  readonly prompt: string;
++}
++
++export interface PowerToysTemplateContext {
++  readonly branch?: string;
++  readonly pr?: string;
++  readonly selection?: string;
++}
++
++export interface PowerToysSnapshot {
++  readonly label: string | Msg;
++  readonly previous: PowerToysSettingsPatch;
++  readonly previousPresetId: PowerToysPresetId | "custom" | null;
++}
++
++export interface PowerToysState {
++  readonly open: boolean;
++  readonly tab: PowerToysTab;
++  readonly activePresetId: PowerToysPresetId | "custom" | null;
++  readonly undoStack: ReadonlyArray<PowerToysSnapshot>;
++}
++
++export type PowerToysCommand =
++  | { readonly kind: "toggle" }
++  | { readonly kind: "close" }
++  | { readonly kind: "open"; readonly tab: PowerToysTab }
++  | { readonly kind: "preset"; readonly presetId: PowerToysPresetId }
++  | { readonly kind: "undo" }
++  | { readonly kind: "reset" };
++
++export const MAX_POWER_TOYS_UNDO_STACK = 20;
++
++export const DEFAULT_POWER_TOYS_SETTINGS: PowerToysSettings = {
++  chatWidth: "comfortable",
++  htmlPreviewWidth: "chat",
++  boringSidebarEnabled: false,
++  sidebarWorkingShelfEnabled: true,
++  proactivePanelsEnabled: false,
++  foldBackgroundUpdates: false,
++  broadcastMode: false,
++  effortDisplay: "label",
++  panelAnimationDurationMs: 0,
++  wordWrap: true,
++};
++
++export const BUILT_IN_POWER_TOYS_PRESETS: ReadonlyArray<PowerToysPreset> = [
++  {
++    id: "review",
++    name: msg("PR Review"),
++    description: msg("Group sidebar by project, keep Working shelf and proactive panels on."),
++    aliases: ["pr", "pr-review"],
++    patch: {
++      chatWidth: "comfortable",
++      boringSidebarEnabled: true,
++      sidebarWorkingShelfEnabled: true,
++      proactivePanelsEnabled: true,
++      broadcastMode: false,
++    },
++  },
++  {
++    id: "focus",
++    name: msg("Deep Focus"),
++    description: msg("Full-width chat, fold background updates, zero panel animations."),
++    aliases: ["deep-focus", "minimal"],
++    patch: {
++      chatWidth: "full",
++      sidebarWorkingShelfEnabled: false,
++      proactivePanelsEnabled: false,
++      foldBackgroundUpdates: true,
++      effortDisplay: "bars",
++      panelAnimationDurationMs: 0,
++      broadcastMode: false,
++    },
++  },
++  {
++    id: "stream",
++    name: msg("Pair / Stream"),
++    description: msg("Enable Broadcast Mode redaction, widen HTML previews, fold noise."),
++    aliases: ["pair", "broadcast", "share"],
++    patch: {
++      chatWidth: "comfortable",
++      htmlPreviewWidth: "wide",
++      foldBackgroundUpdates: true,
++      broadcastMode: true,
++    },
++  },
++];
++
++export const BUILT_IN_POWER_TOYS_TEMPLATES: ReadonlyArray<PowerToysTemplate> = [
++  {
++    id: "review-pr",
++    command: "/review-pr",
++    description: msg("Review current PR for bugs, types, and client parity"),
++    prompt: "Review {{pr}} on {{branch}} for edge cases, type safety, and client parity.",
++  },
++  {
++    id: "diff-summary",
++    command: "/diff-summary",
++    description: msg("Summarize current branch changes concisely"),
++    prompt: "Summarize the changes on {{branch}} in 5 crisp bullets and flag any risky edits.",
++  },
++  {
++    id: "explain-selection",
++    command: "/explain-selection",
++    description: msg("Explain the selected snippet clearly"),
++    prompt: "Explain what this does and point out subtle gotchas:\n\n{{selection}}",
++  },
++];
++
++export function createInitialPowerToysState(): PowerToysState {
++  return {
++    open: false,
++    tab: "presets",
++    activePresetId: null,
++    undoStack: [],
++  };
++}
++
++export function findPowerToysPreset(idOrAlias: string): PowerToysPreset | undefined {
++  const normalized = idOrAlias.trim().toLowerCase();
++  return BUILT_IN_POWER_TOYS_PRESETS.find(
++    (preset) => preset.id === normalized || preset.aliases.includes(normalized),
++  );
++}
++
++/**
++ * Parse a local `/power-toys [arg]` composer command.
++ * Returns `null` when the text is not a Power Toys command so normal messages pass through.
++ */
++export function parsePowerToysCommand(text: string): PowerToysCommand | null {
++  const trimmed = text.trim();
++  const match = /^\/power-toys(?:\s+(\S+))?\s*$/i.exec(trimmed);
++  if (!match) return null;
++
++  const arg = match[1]?.toLowerCase();
++  if (!arg) return { kind: "toggle" };
++  if (arg === "close" || arg === "hide") return { kind: "close" };
++  if (arg === "undo" || arg === "revert") return { kind: "undo" };
++  if (arg === "reset" || arg === "default") return { kind: "reset" };
++  if (arg === "presets" || arg === "layout" || arg === "templates") {
++    return { kind: "open", tab: arg };
++  }
++
++  const preset = findPowerToysPreset(arg);
++  if (preset) return { kind: "preset", presetId: preset.id };
++
++  // Unknown subcommand still opens the panel locally instead of leaking to the agent.
++  return { kind: "open", tab: "presets" };
++}
++
++/**
++ * Compute the minimal patch to apply and the exact prior values needed to revert only changed keys.
++ */
++export function computeSettingsDiff(
++  current: PowerToysSettings,
++  desired: PowerToysSettingsPatch,
++): { readonly apply: PowerToysSettingsPatch; readonly previous: PowerToysSettingsPatch } {
++  const apply: Record<string, unknown> = {};
++  const previous: Record<string, unknown> = {};
++
++  for (const key of Object.keys(desired) as Array<keyof PowerToysSettings>) {
++    const nextValue = desired[key];
++    if (nextValue === undefined) continue;
++    if (!Object.is(current[key], nextValue)) {
++      apply[key] = nextValue;
++      previous[key] = current[key];
++    }
++  }
++
++  return {
++    apply: apply as PowerToysSettingsPatch,
++    previous: previous as PowerToysSettingsPatch,
++  };
++}
++
++export function isEmptyPatch(patch: PowerToysSettingsPatch): boolean {
++  return Object.keys(patch).length === 0;
++}
++
++function pushSnapshot(
++  stack: ReadonlyArray<PowerToysSnapshot>,
++  snapshot: PowerToysSnapshot,
++): ReadonlyArray<PowerToysSnapshot> {
++  const next = [...stack, snapshot];
++  return next.length > MAX_POWER_TOYS_UNDO_STACK
++    ? next.slice(next.length - MAX_POWER_TOYS_UNDO_STACK)
++    : next;
++}
++
++export function openPowerToys(state: PowerToysState, tab?: PowerToysTab): PowerToysState {
++  return {
++    ...state,
++    open: true,
++    tab: tab ?? state.tab,
++  };
++}
++
++export function closePowerToys(state: PowerToysState): PowerToysState {
++  return { ...state, open: false };
++}
++
++export function togglePowerToys(state: PowerToysState): PowerToysState {
++  return { ...state, open: !state.open };
++}
++
++export function setPowerToysTab(state: PowerToysState, tab: PowerToysTab): PowerToysState {
++  return { ...state, tab };
++}
++
++export interface PowerToysApplyResult {
++  readonly state: PowerToysState;
++  readonly patch: PowerToysSettingsPatch;
++}
++
++export function applyPowerToysPreset(
++  state: PowerToysState,
++  currentSettings: PowerToysSettings,
++  presetId: PowerToysPresetId,
++): PowerToysApplyResult {
++  const preset = findPowerToysPreset(presetId);
++  if (!preset) return { state, patch: {} };
++
++  const diff = computeSettingsDiff(currentSettings, preset.patch);
++  if (isEmptyPatch(diff.apply)) {
++    return {
++      state: { ...state, activePresetId: preset.id },
++      patch: {},
++    };
++  }
++
++  return {
++    state: {
++      ...state,
++      activePresetId: preset.id,
++      undoStack: pushSnapshot(state.undoStack, {
++        label: preset.name,
++        previous: diff.previous,
++        previousPresetId: state.activePresetId,
++      }),
++    },
++    patch: diff.apply,
++  };
++}
++
++export function applyPowerToysPatch(
++  state: PowerToysState,
++  currentSettings: PowerToysSettings,
++  desired: PowerToysSettingsPatch,
++  label: string | Msg = msg("Layout tweak"),
++): PowerToysApplyResult {
++  const diff = computeSettingsDiff(currentSettings, desired);
++  if (isEmptyPatch(diff.apply)) return { state, patch: {} };
++
++  return {
++    state: {
++      ...state,
++      activePresetId: "custom",
++      undoStack: pushSnapshot(state.undoStack, {
++        label,
++        previous: diff.previous,
++        previousPresetId: state.activePresetId,
++      }),
++    },
++    patch: diff.apply,
++  };
++}
++
++export function resetPowerToysSettings(
++  state: PowerToysState,
++  currentSettings: PowerToysSettings,
++): PowerToysApplyResult {
++  const diff = computeSettingsDiff(currentSettings, DEFAULT_POWER_TOYS_SETTINGS);
++  if (isEmptyPatch(diff.apply)) {
++    return {
++      state: { ...state, activePresetId: null },
++      patch: {},
++    };
++  }
++
++  return {
++    state: {
++      ...state,
++      activePresetId: null,
++      undoStack: pushSnapshot(state.undoStack, {
++        label: msg("Reset defaults"),
++        previous: diff.previous,
++        previousPresetId: state.activePresetId,
++      }),
++    },
++    patch: diff.apply,
++  };
++}
++
++export function undoPowerToys(state: PowerToysState): PowerToysApplyResult {
++  if (state.undoStack.length === 0) return { state, patch: {} };
++  const last = state.undoStack[state.undoStack.length - 1]!;
++  return {
++    state: {
++      ...state,
++      activePresetId: last.previousPresetId,
++      undoStack: state.undoStack.slice(0, -1),
++    },
++    patch: last.previous,
++  };
++}
++
++/**
++ * Safe plain-text template expansion. Only allowlisted placeholders are replaced;
++ * missing values render empty and no code is ever evaluated.
++ */
++export function resolvePowerToysTemplate(
++  template: Pick<PowerToysTemplate, "prompt">,
++  context: PowerToysTemplateContext,
++): string {
++  const values: Readonly<Record<string, string>> = {
++    branch: context.branch ?? "",
++    pr: context.pr ?? "",
++    selection: context.selection ?? "",
++  };
++  return template.prompt
++    .replaceAll(/\{\{(branch|pr|selection)\}\}/g, (_match, key: string) => values[key] ?? "")
++    .replaceAll(/[ \t]{2,}/g, " ")
++    .trim();
++}
+diff --git a/packages/client-runtime/src/state/composerDispatch.test.ts b/packages/client-runtime/src/state/composerDispatch.test.ts
+index 959bcee9b71ae2eb5053fb7fddc07d977d7644df..3e1a2c460209e52903f18bfa364af6e37db220ba 100644
+--- a/packages/client-runtime/src/state/composerDispatch.test.ts
++++ b/packages/client-runtime/src/state/composerDispatch.test.ts
+@@ -72,4 +72,17 @@ it("treats only the commands the composer runs itself as local", () => {
+   expect(composerRunsDraftLocally({ ...all, text: "fix the bug" })).toBe(false);
+   expect(composerRunsDraftLocally({ ...all, holdsOnlyText: false, text: "/clear" })).toBe(false);
+   expect(composerRunsDraftLocally({ ...all, holdsOnlyText: false, text: "/side why?" })).toBe(true);
++  expect(composerRunsDraftLocally({ ...all, text: "/power-toys" })).toBe(false);
++  expect(composerRunsDraftLocally({ ...all, powerToys: true, text: "/power-toys" })).toBe(true);
++  expect(composerRunsDraftLocally({ ...all, powerToys: true, text: "/power-toys focus" })).toBe(
++    true,
++  );
++  expect(
++    composerRunsDraftLocally({
++      ...all,
++      powerToys: true,
++      holdsOnlyText: false,
++      text: "/power-toys",
++    }),
++  ).toBe(false);
+ });
+diff --git a/packages/client-runtime/src/state/composerDispatch.ts b/packages/client-runtime/src/state/composerDispatch.ts
+index 33fdeb705d9c29b8d7f3633236f1bf05367bb04c..62ca2ecdd2bc0b4382be415cc89d6ad3274ba055 100644
+--- a/packages/client-runtime/src/state/composerDispatch.ts
++++ b/packages/client-runtime/src/state/composerDispatch.ts
+@@ -6,6 +6,7 @@ import {
+ import { isUsageLimitsCommand } from "@t3tools/shared/usageLimits";
+ import { msg } from "gt-i18n";
+ 
++import { parsePowerToysCommand } from "../powerToys.ts";
+ import { parseCodexFeedbackCommand } from "./threadFeedback.ts";
+ 
+ export const FORK_UNAVAILABLE = msg("Cannot fork from the last response.");
+@@ -76,12 +77,14 @@ export function composerRunsDraftLocally(input: {
+   readonly codexFeedback: boolean;
+   readonly freshSession: boolean;
+   readonly fork: boolean;
++  readonly powerToys?: boolean;
+ }): boolean {
+   if (input.sideChat && parseSideChatCommand(input.text) !== null) return true;
+   if (!input.holdsOnlyText) return false;
+   const commandText = input.commandText ?? input.text;
+   return (
+     (input.usageLimits && isUsageLimitsCommand(input.text)) ||
++    (input.powerToys === true && parsePowerToysCommand(commandText) !== null) ||
+     (input.codexFeedback && parseCodexFeedbackCommand(commandText) !== null) ||
+     (input.fork && isForkComposerCommand(commandText)) ||
+     (input.freshSession && isClearComposerCommand(commandText))

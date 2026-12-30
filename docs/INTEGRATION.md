@@ -1,104 +1,48 @@
-# Integrating the Overlay into a Custom-Frontend Fork
+# Run the proof of concept
 
-This guide wires the `/power-toys` MVP into a forked checkout of the upstream source code with minimal rebase surface (5 small edits, all logic in isolated new files).
+## Apply the patch
 
-> **Important:** Per the upstream trademark policy, if you publish a fork or build, replace official branding/icons with your own and clearly state that the project is unofficial. Keep any fork-only branding edits in a single commit at the tip of your branch so you can drop it cleanly if upstreaming.
+Install Vite+ and use Node **26.15.1**, the runtime pinned by the upstream baseline. Clone the upstream source or use a clean checkout with the baseline commit available. From that checkout, create an integration branch and apply the patch.
 
-## 1. Create a fork branch matching your Desktop version
-
-```bash
-# In your forked checkout:
-git fetch upstream --tags
-git checkout -b power-toys v0.1.19-nightly.20261230.7019
-```
-
-## 2. Copy the isolated overlay files
-
-Copy `overlay/` from this repo into the root of your fork:
-
-- `overlay/packages/client-runtime/src/powerToys.ts` → `packages/client-runtime/src/powerToys.ts`
-- `overlay/packages/client-runtime/src/powerToys.test.ts` → `packages/client-runtime/src/powerToys.test.ts`
-- `overlay/apps/web/src/components/powerToys/powerToysStore.ts` → `apps/web/src/components/powerToys/powerToysStore.ts`
-- `overlay/apps/web/src/components/powerToys/PowerToysPanel.tsx` → `apps/web/src/components/powerToys/PowerToysPanel.tsx`
-
-## 3. Apply the 5 minimal hooks
-
-Line numbers match baseline commit `b5cff56b`.
-
-### Hook 1 — `packages/client-runtime/src/state/composerDispatch.ts` (~lines 69–89)
-Add `readonly powerToys?: boolean;` to `composerRunsDraftLocally` input and import `parsePowerToysCommand` from `../powerToys.ts`:
-
-```ts
-if (input.powerToys && parsePowerToysCommand(commandText) !== null) return true;
-```
-
-### Hook 2 — `apps/web/src/components/chat/useComposerMenuItems.ts` (~lines 285–300)
-Add `/power-toys` next to `/wrapped` in `builtInSlashCommandItems`:
-
-```ts
-{
-  id: "slash:power-toys",
-  type: "slash-command",
-  command: "power-toys",
-  label: "/power-toys",
-  description: "Open Power Toys presets, layout toggles, and templates",
-},
-```
-
-### Hook 3 — `apps/web/src/components/chat/ChatComposer.tsx` (~lines 2752–2762)
-Right next to `if (item.command === "wrapped")`:
-
-```ts
-if (item.command === "power-toys") {
-  const applied = applyPromptReplacement(trigger.rangeStart, trigger.rangeEnd, "", {
-    expectedText: snapshot.value.slice(trigger.rangeStart, trigger.rangeEnd),
-    focusEditorAfterReplace: false,
-  });
-  if (applied) {
-    setComposerHighlightedItemId(null);
-    togglePowerToys();
-  }
-  return;
-}
-```
-
-### Hook 4 — `apps/web/src/components/chat/ChatComposer.tsx` (~line 3590) & `useComposerSend.ts` (~lines 497–525)
-- Pass `powerToys: true` into `composerRunsDraftLocally({ ... })`.
-- In `useComposerSend.ts`, intercept `const ptCommand = parsePowerToysCommand(promptAtSend)` before sending: execute `dispatchPowerToysCommand(ptCommand, ...)`, clear the draft, and `return` early so nothing hits the agent.
-
-### Hook 5 — `apps/web/src/components/ChatView.tsx` (~line 4555)
-Render `<PowerToysPanel />` directly above `<ChatComposer />`:
-
-```tsx
-<PowerToysPanel
-  settings={clientSettings}
-  updateSettings={updateClientSettings}
-  onInsertTemplate={(text) => {
-    setComposerDraftPrompt(composerDraftTarget, text);
-    composerRef.current?.resetCursorState({ prompt: text });
-  }}
-  context={{
-    branch: currentBranch ?? undefined,
-    pr: linkedPullRequestNumber ? `#${linkedPullRequestNumber}` : undefined,
-  }}
-/>
-```
-
-## 4. Load it in Desktop
-
-```bash
+```sh
+git switch -c power-toys-poc b5cff56b142c293773c1f131d432457871703b21
+git apply --check --whitespace=error-all /path/to/power-toys/patches/power-toys.patch
+git apply --whitespace=error-all /path/to/power-toys/patches/power-toys.patch
 vp i
-cd apps/web && vp build --watch
 ```
 
-In Desktop: **View → Use Custom Frontend…** → select `apps/web/dist` → **Trust and Use**.  
-To recover at any time: **View → Restore Bundled Frontend**.
+The patch contains the integrated code and the composer hooks together. Keep the pinned baseline when evaluating this snapshot. To use a different upstream version, port the changes in that version's checkout and rerun verification.
 
-## 5. Rebasing on a new upstream release
+## Browser preview
 
-```bash
-git fetch upstream --tags
-git rebase <new-v-tag>
+From the patched checkout, run:
+
+```sh
+vp run dev --home-dir .t3/power-toys-dev --no-seed
 ```
 
-Because the logic and UI live in new files, rebase conflicts are limited to the ~5 tiny hooks above.
+Use the pairing URL printed by the dev runner. This launch uses a separate development database. The worktree preview was observed to load its HTML but return 502 for API requests when the backend crashed with `SyntaxError: Unexpected identifier 'input'` under Node 22. Check the Node version inherited by the dev runner if that symptom recurs.
+
+## Desktop custom frontend
+
+Build the patched web client:
+
+```sh
+(cd apps/web && vp build)
+```
+
+In a compatible Desktop version, go to **View → Use Custom Frontend…**, select the patched checkout's `apps/web/dist` directory, then choose **Trust and Use** if you trust the checkout. The installed app provides its own bridge and backend. To switch back, choose **View → Restore Bundled Frontend**.
+
+The custom frontend runs with the Desktop app's permissions. This repository distributes a source patch with upstream MIT attribution. Refer to `TRADEMARK.md` in the upstream checkout before distributing a branded build.
+
+## Verify
+
+```sh
+vp test run packages/client-runtime/src/powerToys.test.ts packages/client-runtime/src/state/composerDispatch.test.ts
+vp run i18n:check
+(cd apps/web && vp build)
+```
+
+For a browser smoke test, open a draft, run `/power-toys`, select **Deep Focus**, and check that **Undo** restores the prior layout settings. Close the panel with Escape and check that the command created no conversation message.
+
+The baseline patch was replayed against a clean Git index and produced the same source tree as the tested integration. Nine focused tests, the targeted lint and type check, translation consistency, and the web build passed. The browser smoke check covered opening the panel, applying Deep Focus, and using Undo. Loading the build into the installed Desktop app remains to be verified.

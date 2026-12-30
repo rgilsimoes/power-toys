@@ -1,98 +1,34 @@
-# Spec: In-Thread `/power-toys` MVP
+# Power Toys proof of concept
 
-Status: Draft v0.1 (off-repo MVP)  
-Target upstream baseline: `b5cff56b` (`v0.1.19-nightly.20261230.7019`)
+## Goal
 
-## 1. Problem & Goal
+Test whether an on-demand panel inside a T3 Code thread is a useful place for workflow controls. Develop it as a standalone source patch that can run as a Desktop custom frontend against the existing server. A later proposal can bring the feature into the native clients if upstream approves it.
 
-Power users have rich customization controls scattered across ~24 settings sections, keybindings JSON, theme files, and thread details menus. Adding a 25th settings section increases clutter and makes quick context switching (e.g., *PR Review* vs. *Deep Focus* vs. *Screen Share / Stream*) slow.
+## Implemented behavior
 
-**Goal:** Deliver a lightweight, zero-idle-chrome customization surface invoked right inside any thread via `/power-toys`, built completely client-side first so it can:
-1. Run off-repo in a desktop **Custom Frontend** fork without touching `apps/server/`.
-2. Stay cleanly isolated for painless rebases onto upstream releases.
-3. Graduate directly into native T3 Code (`packages/contracts`, `packages/client-runtime`, `apps/web`, `apps/mobile`, `apps/mobile-nitro`) if approved.
+- Type `/power-toys` and press Enter or select it from slash autocomplete. The panel appears above the composer in a new draft or existing thread. Escape closes it. The bare command toggles the panel.
+- The standalone command runs locally when the draft contains only the command. The direct-send handler checks for attachments and other draft content before intercepting it.
+- **Presets** applies PR Review, Deep Focus, or Pair / Stream immediately through the existing client settings API. **Layout** applies chat width and individual toggles immediately. These settings are client preferences and affect other threads using the same client.
+- **Undo** restores the previous values of the keys affected by the last Power Toys action. The prototype keeps up to 20 entries in client memory. **Reset** applies the prototype's own defaults for the fields it manages, with the same undo behavior.
+- **Templates** inserts sample text into the current draft and closes the panel. It substitutes the current branch and linked PR when available. Selecting a template replaces the draft text. The user must send the resulting draft separately.
 
-## 2. Non-Goals (MVP v1)
+| Command suffix | Action |
+| --- | --- |
+| `presets`, `layout`, `templates` | Open the specified tab |
+| `review`, `focus`, `stream` | Apply the corresponding preset |
+| `undo`, `reset`, `close` | Undo, reset, or dismiss |
 
-- No arbitrary JavaScript plugin runtime or remote code loading.
-- No new server RPCs, database migrations, or MCP server changes.
-- No automatic persistence into thread message history, search indexes, exports, or provider context.
-- No new Settings sidebar section.
-- No custom frontend branding assets or official trademark usage in forks.
+The shared parser and settings diff live in `packages/client-runtime/src/powerToys.ts`. The web composer routes the command before provider dispatch and mounts `PowerToysHost` above the composer. The patch also updates the mobile catalogs because they scan shared strings. The panel is implemented on web and in the web frontend used by Desktop. There are no server changes or new RPCs. The open panel, active preset indicator, and undo stack are stored in client memory and excluded from thread transcripts.
 
-## 3. User Experience
+## Findings from the prototype
 
-### Entry points
-- **Slash command (primary):** `/power-toys` in the composer (autocomplete entry + Enter interception).
-- **Direct subcommands:**
-  - `/power-toys` → toggle/open panel (defaults to `presets` tab)
-  - `/power-toys review` | `focus` | `stream` → apply preset immediately with undo snapshot
-  - `/power-toys layout` | `templates` | `presets` → open panel directly on that tab
-  - `/power-toys undo` → revert most recent Power Toys change
-  - `/power-toys reset` → restore default preset values (with undo snapshot)
-  - `/power-toys close` → dismiss panel
-- **Command palette (optional hook):** `Power Toys: Toggle` calling the same store action.
+- The preset cards apply settings on click. Selection feedback is subtle and there is no separate Apply or Save action. Most changes are preferences that are visible only in certain thread states. For instance, PR Review enables grouping by project and the Working section, but the upstream sidebar suppresses that section while grouping by project.
+- The sample Templates tab overlaps with Skills as a place to reuse prompt instructions. It demonstrated composer integration, and the next design should prioritize controls that act on the workspace.
 
-### Placement
-**Docked strip directly above `<ChatComposer />`:**
-- Stays visible while adjusting toggles so the user sees the thread width, redaction, and sidebar/panel changes live.
-- Renders `null` when closed (zero layout shift and zero idle listeners).
-- Dismisses on `Esc` or `×`.
-- Shows an explicit `local only · 0 tokens` badge so users immediately know nothing goes to the model.
+## Proposed follow-up
 
-### Tabs inside the panel
-1. **Presets** — One-click workflow bundles (`PR Review`, `Deep Focus`, `Pair / Stream`). Selecting a preset snapshots the prior values of only the keys it changes, applies the patch through `updateClientSettings`, and enables **Undo**.
-2. **Layout** — Live toggles over existing `ClientSettings` fields (`chatWidth`, `htmlPreviewWidth`, `boringSidebarEnabled`, `sidebarWorkingShelfEnabled`, `proactivePanelsEnabled`, `foldBackgroundUpdates`, `broadcastMode`, `effortDisplay`, `wordWrap`). Manual edits mark the active preset as `"custom"`.
-3. **Templates** — Clickable reusable prompt starters with safe variable interpolation (`{{branch}}`, `{{pr}}`, `{{selection}}`). Clicking inserts the expanded prompt into the composer draft and closes the panel (never auto-sends).
+Prototype **Arrange workspace** with one Review layout. Select **Review** inside `/power-toys`, then choose **Apply layout**. Keep the current conversation in view, collapse the sidebar, and open the current thread's Diff tab at a useful width. **Restore layout** should recover the previous sidebar and right-panel arrangement. Use existing shell and right-panel actions and keep the layout session scoped to the current workspace. Reserve **Save preset** for creating a reusable user-defined layout if that feature is added.
 
-## 4. Data Model & Verified `ClientSettings` Mapping
+Other ideas from the exploration include opening a second thread beside the current one, arranging composer controls, and inspecting theme selectors. These are candidates for evaluation after the Review flow.
 
-Every MVP setting maps directly to an existing key in `packages/contracts/src/settings.ts`:
-
-| Field | Existing type | Used by presets |
-| --- | --- | --- |
-| `chatWidth` | `"comfortable" \| "wide" \| "full"` | `focus` → `"full"`, others → `"comfortable"` |
-| `htmlPreviewWidth` | `"chat" \| "wide" \| "full"` | `stream` → `"wide"` |
-| `boringSidebarEnabled` | `boolean` | `review` → `true` |
-| `sidebarWorkingShelfEnabled` | `boolean` | `review` → `true`, `focus` → `false` |
-| `proactivePanelsEnabled` | `boolean` | `review` → `true`, `focus` → `false` |
-| `foldBackgroundUpdates` | `boolean` | `focus` → `true`, `stream` → `true` |
-| `broadcastMode` | `boolean` | `stream` → `true`, others → `false` |
-| `effortDisplay` | `"label" \| "bars"` | `focus` → `"bars"` |
-| `appearanceContrast` | `number` | `stream` → optional future bump |
-| `panelAnimationDurationMs` | `number` | `focus` → `0` |
-| `wordWrap` | `boolean` | user toggle |
-
-### Safety & rollback invariants
-- **Minimal snapshots:** Each undo entry stores *only the previous values of the keys actually modified* by the action (`computeSettingsDiff`). Unrelated settings the user edits later are never clobbered on Undo.
-- **No-op suppression:** Applying a preset that already matches current values does not push a duplicate undo entry.
-- **Bounded undo stack:** Capped at 20 entries in ephemeral client memory.
-- **Safe template expansion:** Plain string replacement for allowlisted variables (`branch`, `pr`, `selection`) — no `eval`, no arbitrary expressions, missing variables render empty.
-- **Context hygiene:** Panel state lives strictly in client memory (`powerToysStore.ts`), never in thread messages.
-
-## 5. Architecture
-
-```text
-User types /power-toys [arg]
-        │
-        ▼
-composerRunsDraftLocally()   ← never hits provider, works mid-turn
-        │
-        ▼
-parsePowerToysCommand()      ← overlay/packages/client-runtime/src/powerToys.ts
-        │
-        ├─ open/tab/close ──► powerToysStore (ephemeral UI state)
-        ├─ preset/reset ────► computeSettingsDiff() → pushUndo() → updateClientSettings()
-        ├─ undo ────────────► popUndo() → updateClientSettings(previousValues)
-        └─ template click ──► resolveTemplate() → insert into composer draft (no auto-send)
-```
-
-## 6. Upstreaming Checklist (Post-Approval)
-
-1. **Contracts:** Promote types in `powerToys.ts` to Effect Schemas in `packages/contracts/src/powerToys.ts` if packs become persisted/shared.
-2. **Client parity:** Reuse `packages/client-runtime/src/powerToys.ts` from `apps/mobile` and `apps/mobile-nitro` (render as a compact sheet/strip above the mobile composer).
-3. **i18n:** Wrap visible labels with `gt-react`, run `vp run i18n:generate` in affected apps and `vp run i18n:check` at root.
-4. **Tests:** Move `powerToys.test.ts` into `packages/client-runtime/src/` and add a focused browser check for `/power-toys` send interception + Escape dismiss.
-5. **Optional v2/v3:**
-   - **v2:** Command macros (chains of `STATIC_KEYBINDING_COMMANDS`), user-defined presets/templates persisted locally or in `~/.t3/userdata/power-toys/`.
-   - **v3:** Server-synced declarative packs, optional `t3.json` defaults, MCP authoring tool, default right-panel tabs per thread kind, and a visual `data-slot` inspector.
+Before a native upstream proposal, verify the web and Desktop paths, determine the equivalent mobile experience for both clients, and use the shared client runtime for behavior the clients have in common.
