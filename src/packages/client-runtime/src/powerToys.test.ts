@@ -97,7 +97,7 @@ describe("computeSettingsDiff & undo stack", () => {
 
   it("marks manual layout tweaks as custom and bounds the undo stack", () => {
     let state = createInitialPowerToysState();
-    let settings: PowerToysSettings = { ...DEFAULT_POWER_TOYS_SETTINGS };
+    const settings: PowerToysSettings = { ...DEFAULT_POWER_TOYS_SETTINGS };
 
     for (let i = 0; i < MAX_POWER_TOYS_UNDO_STACK + 5; i += 1) {
       const next = applyPowerToysPatch(state, settings, {

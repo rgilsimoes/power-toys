@@ -8,15 +8,22 @@ Run `/power-toys` in a thread composer to open a local panel above it. The proof
 
 Extract `power-toys-frontend.zip` and select the extracted folder in T3 Code Desktop under **View → Use Custom Frontend…**. The archive is ready to load and requires only a compatible Desktop app. [Installation and compatibility details](docs/INSTALL.md).
 
-## Build a distribution archive
+## Develop locally
 
-With Git, Node **26.15.1**, Vite+, and `zip` installed, run:
+With Git and Node **26.15.1** installed, run:
 
 ```sh
-./scripts/build-frontend.sh
+npm ci
+npm run dev
 ```
 
-Distribute `dist/power-toys-frontend.zip`. The build script fetches the pinned T3 Code source, integrates Power Toys in a temporary checkout, and packages the compiled frontend with the license, dependency notices, and installation guide.
+In T3 Code Desktop, open **View → Use Custom Frontend…** and enter `http://127.0.0.1:5733/` in **Load custom frontend**. The first run prepares the pinned upstream checkout and installs its dependencies. Changes in `src/` sync into the running Vite server.
+
+Use `npm run lint` and `npm test` for local checks. The [development guide](docs/INTEGRATION.md) covers browser tests, alternate ports, and reuse of a local T3 Code checkout.
+
+## Build a distribution archive
+
+After `npm ci`, run `npm run build` with `zip` installed. The build prepares a fresh copy of the pinned T3 Code source and packages the compiled frontend, license, dependency notices, and installation guide as `dist/power-toys-frontend.zip`.
 
 [`src/`](src/) contains the Power Toys web UI, shared command and preset logic, and focused tests. The [T3 Code integration patch](patches/power-toys.patch) updates the composer, package exports, and translation catalogs against upstream commit `b5cff56b142c293773c1f131d432457871703b21`.
 

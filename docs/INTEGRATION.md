@@ -1,52 +1,41 @@
 # Develop and verify Power Toys
 
-Use the [installation guide](INSTALL.md) to load a distribution archive. Build the archive with `./scripts/build-frontend.sh` from the Power Toys repo. You can pass the absolute path to a local T3 Code Git repo that contains the pinned commit to reuse its Git objects.
+## Run the frontend in T3 Code Desktop
 
-## Integrate with T3 Code
-
-Install Vite+ and use Node **26.15.1**, the runtime pinned by the upstream baseline. Clone the upstream source or use a clean checkout with the baseline commit available. From that checkout, create an integration branch, apply the patch, and copy the contents of the Power Toys `src/` directory into the checkout root. The source paths mirror the upstream directory structure.
+Install Git and Node **26.15.1**. With nvm, run `nvm install` and `nvm use` from the Power Toys repo to select the version in `.nvmrc`.
 
 ```sh
-git switch -c power-toys-poc b5cff56b142c293773c1f131d432457871703b21
-power_toys_dir=/path/to/power-toys
-git apply --check --whitespace=error-all "$power_toys_dir/patches/power-toys.patch"
-git apply --whitespace=error-all "$power_toys_dir/patches/power-toys.patch"
-cp -R "$power_toys_dir/src/." .
-vp i
+npm ci
+npm run dev
 ```
 
-Keep the pinned baseline when evaluating this snapshot. To use a different upstream version, port the changes in that version's checkout and rerun verification.
+Once Vite is ready, open **View → Use Custom Frontend…** in a compatible T3 Code Desktop version. In **Load custom frontend**, enter `http://127.0.0.1:5733/` and choose **Trust and Use** if you trust the checkout. The installed app provides its bridge and backend. Keep the dev server running while using this URL. To switch back, choose **View → Restore Bundled Frontend**.
 
-## Browser preview
+The dev server uses the pinned T3 Code Vite config and binds to loopback. If port 5733 is busy, run `npm run dev -- 5734` and use the resulting URL. Edit files under `src/` in Power Toys. The dev command syncs those edits into the checkout for Vite. Restart the dev command after editing the integration patch or branding script.
 
-From the patched checkout, run:
+`npm run setup` prepares the generated checkout under `.power-toys/` without starting Vite. The dev and test commands also perform setup automatically. To fetch from a local T3 Code Git repo that contains the pinned commit, set `POWER_TOYS_UPSTREAM` to its absolute path on first setup:
 
 ```sh
-vp run dev --home-dir .t3/power-toys-dev --no-seed
+POWER_TOYS_UPSTREAM=/path/to/t3code npm run setup
 ```
 
-Use the pairing URL printed by the dev runner. This launch uses a separate development database. The worktree preview was observed to load its HTML but return 502 for API requests when the backend crashed with `SyntaxError: Unexpected identifier 'input'` under Node 22. Check the Node version inherited by the dev runner if that symptom recurs.
-
-## Load a local development build in Desktop
-
-Build the patched web client:
-
-```sh
-(cd apps/web && vp build)
-```
-
-In a compatible Desktop version, go to **View → Use Custom Frontend…**, select the patched checkout's `apps/web/dist` directory, then choose **Trust and Use** if you trust the checkout. The installed app provides its own bridge and backend. To switch back, choose **View → Restore Bundled Frontend**.
-
-The custom frontend runs with the Desktop app's permissions. This repository distributes source files and an integration patch with upstream MIT attribution. Refer to `TRADEMARK.md` in the upstream checkout before distributing a branded build.
+For a standalone browser preview with a local backend, run `./node_modules/.bin/vp run dev --home-dir .t3/power-toys-dev --no-seed` from the generated checkout and use the pairing URL printed by the upstream runner.
 
 ## Verify
 
 ```sh
-vp test run packages/client-runtime/src/powerToys.test.ts packages/client-runtime/src/state/composerDispatch.test.ts
-vp run i18n:check
-(cd apps/web && vp build)
+npm run lint
+npm test
+npm run test:browser:install
+npm run test:browser
 ```
 
-For a browser smoke test, open a draft, run `/power-toys`, select **Deep Focus**, and check that **Undo** restores the prior layout settings. Close the panel with Escape and check that the command created no conversation message.
+ESLint checks Power Toys' source and tooling. The unit and browser commands run the Power Toys suites using upstream's Vitest projects. Playwright Chromium installation is only needed for browser tests.
 
-The original proof of concept passed focused tests, targeted lint and type checking, translation consistency, and the web build. The browser smoke check covered opening the panel, applying Deep Focus, and using Undo. Loading the build into the installed Desktop app remains to be verified.
+For a Desktop smoke test, open a draft, run `/power-toys`, select **Deep Focus**, and check that **Undo** restores the prior layout settings. Close the panel with Escape and check that the command created no conversation message.
+
+## Build the distribution archive
+
+With `zip` installed, run `npm run build`. To reuse a local T3 Code Git repo for the build, run `npm run build -- /path/to/t3code`. See the [installation guide](INSTALL.md) to load the resulting archive.
+
+The custom frontend runs with the Desktop app's permissions. This repository distributes source files and an integration patch with upstream MIT attribution. Refer to `TRADEMARK.md` in the upstream checkout before distributing a branded build.
