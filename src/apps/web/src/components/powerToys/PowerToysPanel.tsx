@@ -20,6 +20,8 @@ import {
   usePowerToysState,
 } from "./powerToysStore";
 
+import { MaintenanceDashboard } from "./MaintenanceDashboard";
+
 export interface PowerToysPanelProps {
   readonly settings: PowerToysSettings;
   readonly updateSettings: (patch: PowerToysSettingsPatch) => Promise<void> | void;
@@ -31,6 +33,7 @@ const TABS: ReadonlyArray<{ readonly id: PowerToysTab; readonly label: string | 
   { id: "presets", label: msg("Presets") },
   { id: "layout", label: msg("Layout") },
   { id: "templates", label: msg("Templates") },
+  { id: "maintenance", label: msg("Maintenance") },
 ];
 
 const BOOLEAN_TOGGLES: ReadonlyArray<{
@@ -89,7 +92,7 @@ export function PowerToysPanel(props: PowerToysPanelProps) {
         <div className="flex items-center gap-2">
           <span className="font-mono text-xs font-semibold">/power-toys</span>
           <span className="rounded-full border border-border bg-muted px-2 py-0.5 text-3xs font-medium text-muted-foreground">
-            <T>Local only · 0 tokens</T>
+            {state.tab === "maintenance" ? <T>0 tokens</T> : <T>Local only · 0 tokens</T>}
           </span>
           {state.activePresetId ? (
             <span className="font-mono text-3xs text-muted-foreground">{state.activePresetId}</span>
@@ -125,7 +128,7 @@ export function PowerToysPanel(props: PowerToysPanelProps) {
       <div
         role="tablist"
         aria-label={gt`Power Toys sections`}
-        className="mb-2.5 flex gap-1 border-b border-border pb-2"
+        className="mb-2.5 flex flex-wrap gap-1 border-b border-border pb-2"
       >
         {TABS.map((tab) => {
           const active = state.tab === tab.id;
@@ -147,6 +150,8 @@ export function PowerToysPanel(props: PowerToysPanelProps) {
           );
         })}
       </div>
+
+      {state.tab === "maintenance" ? <MaintenanceDashboard /> : null}
 
       {state.tab === "presets" ? (
         <div className="grid gap-2 sm:grid-cols-3">

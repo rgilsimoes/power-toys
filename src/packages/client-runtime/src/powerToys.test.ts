@@ -31,6 +31,10 @@ describe("parsePowerToysCommand", () => {
       kind: "open",
       tab: "templates",
     });
+    expect(parsePowerToysCommand("/power-toys maintenance")).toEqual({
+      kind: "open",
+      tab: "maintenance",
+    });
     expect(parsePowerToysCommand("/power-toys focus")).toEqual({
       kind: "preset",
       presetId: "focus",
