@@ -378,10 +378,10 @@ index 272f08dbd6b9a3c916ee1851eaafcad5d3dd5443..9f57a20457af984d0be4a7c5c6e75535
  
  /** Past a space, an `@` search that no name fits may be prose, so it shows no menu and owns no keys. */
 diff --git a/apps/web/src/i18n/translations/de.json b/apps/web/src/i18n/translations/de.json
-index 4aeefbc61085c55560e958746bf76ed095ebfe56..52b551564028723e5fe41e549b622c282059093f 100644
+index 4aeefbc61085c55560e958746bf76ed095ebfe56..0c4750509a539d40541f4ff71a27d324642cb96c 100644
 --- a/apps/web/src/i18n/translations/de.json
 +++ b/apps/web/src/i18n/translations/de.json
-@@ -13525,4 +13525,30 @@
+@@ -13525,4 +13525,58 @@
    "48f84d1e9a268072": ["Gemischt · angemeldet auf ", ["count"], " von ", ["total"]],
    "e093287cf174e3bb": "Keine Berechtigung zum Ändern",
    "2b2a670d42a82cb0": "Ausgeschaltet"
@@ -410,13 +410,41 @@ index 4aeefbc61085c55560e958746bf76ed095ebfe56..52b551564028723e5fe41e549b622c28
 +  "f510356291976f4f": "Rückgängig",
 +  "5827c98e1702a6f8": "Esc",
 +  "b22124750f30d5f7": "Chatbreite",
-+  "89042485f92d2769": "Power-Toys-Voreinstellungen, Layout-Schalter und Vorlagen öffnen"
++  "89042485f92d2769": "Power-Toys-Voreinstellungen, Layout-Schalter und Vorlagen öffnen",
++  "cc61c0e08d01bcfe": "All",
++  "497ad0f849ecc3b9": "Maintenance dashboard",
++  "ce96fc01807cae19": "Online",
++  "f13cb162e01a6509": "Reading storage…",
++  "4a9e45a2d7e44691": "Storage unavailable",
++  "e4afaced1829ae4a": "Review cleanup",
++  "1e0fd85b75cbb82f": "Status unknown",
++  "051c3afa287988b5": "No cleanup flags",
++  "fe5d9218bb6bc34b": "T3 Code reports low disk space.",
++  "36cf138a6c664ff4": "No cleanup report available.",
++  "49d2fb973ba81b46": "Service restart and host reboot status unknown.",
++  "79ce83fc5bf92cc0": "Could not run cleanup.",
++  "4e55ed5f6f81bb3a": "Running cleanup…",
++  "c3af7fc2b6ca652a": "Cleanup finished with failures.",
++  "4f1d4c3e3785fbde": "Cleanup finished.",
++  "48dc84e13278ba70": "Run cleanup",
++  "d537d16cdedc095c": "Run T3 cleanup",
++  "3770956c3b1b62ac": [["free"], " free / ", ["total"]],
++  "6d93d5e8f3282434": "T3 disk usage",
++  "925c1850ac053339": [["bytes"], " freed · ", ["time"]],
++  "c299982aab74e644": [["mount"], " · ", ["free"], " free of ", ["total"]],
++  "d709ac101f994236": [["removed"], " removed · ", ["kept"], " kept · ", ["failed"], " failed"],
++  "1fbcc29833315e21": [["bytes"], " reclaimable from the T3 database"],
++  "3983c4149aed911f": "Confirm T3 cleanup",
++  "4ca518f6fe322919": ["Run the configured cleanup rules on ", ["environment"], "? Eligible files may be deleted."],
++  "b8d5a41524be6957": "Maintenance",
++  "d7912039555f216c": "No environments match this filter.",
++  "b4ca50455b3e9beb": "0 tokens"
  }
 diff --git a/apps/web/src/i18n/translations/en.json b/apps/web/src/i18n/translations/en.json
-index 7a3ccfb1c31786785addc1204349ad02a0d4855d..75b9a56d6cbf5c5d0b64c46d2fd0dc2349853485 100644
+index 7a3ccfb1c31786785addc1204349ad02a0d4855d..d4b1e02d956f0151d577fc8a64a018b1d970b806 100644
 --- a/apps/web/src/i18n/translations/en.json
 +++ b/apps/web/src/i18n/translations/en.json
-@@ -12737,4 +12737,30 @@
+@@ -12737,4 +12737,58 @@
    "48f84d1e9a268072": ["Mixed · signed in on ", ["count"], " of ", ["total"]],
    "e093287cf174e3bb": "No permission to change it",
    "2b2a670d42a82cb0": "Turned off"
@@ -445,13 +473,41 @@ index 7a3ccfb1c31786785addc1204349ad02a0d4855d..75b9a56d6cbf5c5d0b64c46d2fd0dc23
 +  "f510356291976f4f": "Undo",
 +  "5827c98e1702a6f8": "Esc",
 +  "b22124750f30d5f7": "Chat width",
-+  "89042485f92d2769": "Open Power Toys presets, layout toggles, and templates"
++  "89042485f92d2769": "Open Power Toys presets, layout toggles, and templates",
++  "cc61c0e08d01bcfe": "All",
++  "497ad0f849ecc3b9": "Maintenance dashboard",
++  "ce96fc01807cae19": "Online",
++  "f13cb162e01a6509": "Reading storage…",
++  "4a9e45a2d7e44691": "Storage unavailable",
++  "e4afaced1829ae4a": "Review cleanup",
++  "1e0fd85b75cbb82f": "Status unknown",
++  "051c3afa287988b5": "No cleanup flags",
++  "fe5d9218bb6bc34b": "T3 Code reports low disk space.",
++  "36cf138a6c664ff4": "No cleanup report available.",
++  "49d2fb973ba81b46": "Service restart and host reboot status unknown.",
++  "79ce83fc5bf92cc0": "Could not run cleanup.",
++  "4e55ed5f6f81bb3a": "Running cleanup…",
++  "c3af7fc2b6ca652a": "Cleanup finished with failures.",
++  "4f1d4c3e3785fbde": "Cleanup finished.",
++  "48dc84e13278ba70": "Run cleanup",
++  "d537d16cdedc095c": "Run T3 cleanup",
++  "3770956c3b1b62ac": [["free"], " free / ", ["total"]],
++  "6d93d5e8f3282434": "T3 disk usage",
++  "925c1850ac053339": [["bytes"], " freed · ", ["time"]],
++  "c299982aab74e644": [["mount"], " · ", ["free"], " free of ", ["total"]],
++  "d709ac101f994236": [["removed"], " removed · ", ["kept"], " kept · ", ["failed"], " failed"],
++  "1fbcc29833315e21": [["bytes"], " reclaimable from the T3 database"],
++  "3983c4149aed911f": "Confirm T3 cleanup",
++  "4ca518f6fe322919": ["Run the configured cleanup rules on ", ["environment"], "? Eligible files may be deleted."],
++  "b8d5a41524be6957": "Maintenance",
++  "d7912039555f216c": "No environments match this filter.",
++  "b4ca50455b3e9beb": "0 tokens"
  }
 diff --git a/apps/web/src/i18n/translations/es.json b/apps/web/src/i18n/translations/es.json
-index b52e44f79600a54c7a20826b74fbd3e71a227ab7..929cb50f556c75c9149a497afd00b84218f74f70 100644
+index b52e44f79600a54c7a20826b74fbd3e71a227ab7..bc9bf136288cf3bc8c86cedd754f2928d8a11d8a 100644
 --- a/apps/web/src/i18n/translations/es.json
 +++ b/apps/web/src/i18n/translations/es.json
-@@ -13277,4 +13277,30 @@
+@@ -13277,4 +13277,58 @@
    "48f84d1e9a268072": ["Mixto · sesión iniciada en ", ["count"], " de ", ["total"]],
    "e093287cf174e3bb": "Sin permiso para cambiarlo",
    "2b2a670d42a82cb0": "Desactivado"
@@ -480,13 +536,41 @@ index b52e44f79600a54c7a20826b74fbd3e71a227ab7..929cb50f556c75c9149a497afd00b842
 +  "f510356291976f4f": "Deshacer",
 +  "5827c98e1702a6f8": "Esc",
 +  "b22124750f30d5f7": "Ancho del chat",
-+  "89042485f92d2769": "Abrir los preajustes, controles de diseño y plantillas de Power Toys"
++  "89042485f92d2769": "Abrir los preajustes, controles de diseño y plantillas de Power Toys",
++  "cc61c0e08d01bcfe": "All",
++  "497ad0f849ecc3b9": "Maintenance dashboard",
++  "ce96fc01807cae19": "Online",
++  "f13cb162e01a6509": "Reading storage…",
++  "4a9e45a2d7e44691": "Storage unavailable",
++  "e4afaced1829ae4a": "Review cleanup",
++  "1e0fd85b75cbb82f": "Status unknown",
++  "051c3afa287988b5": "No cleanup flags",
++  "fe5d9218bb6bc34b": "T3 Code reports low disk space.",
++  "36cf138a6c664ff4": "No cleanup report available.",
++  "49d2fb973ba81b46": "Service restart and host reboot status unknown.",
++  "79ce83fc5bf92cc0": "Could not run cleanup.",
++  "4e55ed5f6f81bb3a": "Running cleanup…",
++  "c3af7fc2b6ca652a": "Cleanup finished with failures.",
++  "4f1d4c3e3785fbde": "Cleanup finished.",
++  "48dc84e13278ba70": "Run cleanup",
++  "d537d16cdedc095c": "Run T3 cleanup",
++  "3770956c3b1b62ac": [["free"], " free / ", ["total"]],
++  "6d93d5e8f3282434": "T3 disk usage",
++  "925c1850ac053339": [["bytes"], " freed · ", ["time"]],
++  "c299982aab74e644": [["mount"], " · ", ["free"], " free of ", ["total"]],
++  "d709ac101f994236": [["removed"], " removed · ", ["kept"], " kept · ", ["failed"], " failed"],
++  "1fbcc29833315e21": [["bytes"], " reclaimable from the T3 database"],
++  "3983c4149aed911f": "Confirm T3 cleanup",
++  "4ca518f6fe322919": ["Run the configured cleanup rules on ", ["environment"], "? Eligible files may be deleted."],
++  "b8d5a41524be6957": "Maintenance",
++  "d7912039555f216c": "No environments match this filter.",
++  "b4ca50455b3e9beb": "0 tokens"
  }
 diff --git a/apps/web/src/i18n/translations/fr.json b/apps/web/src/i18n/translations/fr.json
-index aa4abd628053858ed485d70c51afc03857133340..52cc2188963ae12d60782677c06260aa67c144cd 100644
+index aa4abd628053858ed485d70c51afc03857133340..b48fd783bba7ff63b19b1c782149590db858b9b1 100644
 --- a/apps/web/src/i18n/translations/fr.json
 +++ b/apps/web/src/i18n/translations/fr.json
-@@ -13330,4 +13330,30 @@
+@@ -13330,4 +13330,58 @@
    "48f84d1e9a268072": ["Mixte · connecté sur ", ["count"], " sur ", ["total"]],
    "e093287cf174e3bb": "Pas d'autorisation de le modifier",
    "2b2a670d42a82cb0": "Désactivé"
@@ -515,13 +599,41 @@ index aa4abd628053858ed485d70c51afc03857133340..52cc2188963ae12d60782677c06260aa
 +  "f510356291976f4f": "Annuler",
 +  "5827c98e1702a6f8": "Échap",
 +  "b22124750f30d5f7": "Largeur du chat",
-+  "89042485f92d2769": "Ouvrir les préréglages, options de disposition et modèles Power Toys"
++  "89042485f92d2769": "Ouvrir les préréglages, options de disposition et modèles Power Toys",
++  "cc61c0e08d01bcfe": "All",
++  "497ad0f849ecc3b9": "Maintenance dashboard",
++  "ce96fc01807cae19": "Online",
++  "f13cb162e01a6509": "Reading storage…",
++  "4a9e45a2d7e44691": "Storage unavailable",
++  "e4afaced1829ae4a": "Review cleanup",
++  "1e0fd85b75cbb82f": "Status unknown",
++  "051c3afa287988b5": "No cleanup flags",
++  "fe5d9218bb6bc34b": "T3 Code reports low disk space.",
++  "36cf138a6c664ff4": "No cleanup report available.",
++  "49d2fb973ba81b46": "Service restart and host reboot status unknown.",
++  "79ce83fc5bf92cc0": "Could not run cleanup.",
++  "4e55ed5f6f81bb3a": "Running cleanup…",
++  "c3af7fc2b6ca652a": "Cleanup finished with failures.",
++  "4f1d4c3e3785fbde": "Cleanup finished.",
++  "48dc84e13278ba70": "Run cleanup",
++  "d537d16cdedc095c": "Run T3 cleanup",
++  "3770956c3b1b62ac": [["free"], " free / ", ["total"]],
++  "6d93d5e8f3282434": "T3 disk usage",
++  "925c1850ac053339": [["bytes"], " freed · ", ["time"]],
++  "c299982aab74e644": [["mount"], " · ", ["free"], " free of ", ["total"]],
++  "d709ac101f994236": [["removed"], " removed · ", ["kept"], " kept · ", ["failed"], " failed"],
++  "1fbcc29833315e21": [["bytes"], " reclaimable from the T3 database"],
++  "3983c4149aed911f": "Confirm T3 cleanup",
++  "4ca518f6fe322919": ["Run the configured cleanup rules on ", ["environment"], "? Eligible files may be deleted."],
++  "b8d5a41524be6957": "Maintenance",
++  "d7912039555f216c": "No environments match this filter.",
++  "b4ca50455b3e9beb": "0 tokens"
  }
 diff --git a/apps/web/src/i18n/translations/ja.json b/apps/web/src/i18n/translations/ja.json
-index 249999a35502a8038e275309ef55582c818b4e56..a20c45f7d8f11e2c18a4f6432015178a5d8da2bb 100644
+index 249999a35502a8038e275309ef55582c818b4e56..fff8f3ea58a1055baf3d092718a06123c7660ade 100644
 --- a/apps/web/src/i18n/translations/ja.json
 +++ b/apps/web/src/i18n/translations/ja.json
-@@ -13353,4 +13353,30 @@
+@@ -13353,4 +13353,58 @@
    "48f84d1e9a268072": ["混在 · サインイン済み ", ["count"], " / ", ["total"]],
    "e093287cf174e3bb": "変更する権限がありません",
    "2b2a670d42a82cb0": "オフ"
@@ -550,13 +662,41 @@ index 249999a35502a8038e275309ef55582c818b4e56..a20c45f7d8f11e2c18a4f6432015178a
 +  "f510356291976f4f": "元に戻す",
 +  "5827c98e1702a6f8": "Esc",
 +  "b22124750f30d5f7": "チャット幅",
-+  "89042485f92d2769": "Power Toys のプリセット、レイアウト切り替え、テンプレートを開く"
++  "89042485f92d2769": "Power Toys のプリセット、レイアウト切り替え、テンプレートを開く",
++  "cc61c0e08d01bcfe": "All",
++  "497ad0f849ecc3b9": "Maintenance dashboard",
++  "ce96fc01807cae19": "Online",
++  "f13cb162e01a6509": "Reading storage…",
++  "4a9e45a2d7e44691": "Storage unavailable",
++  "e4afaced1829ae4a": "Review cleanup",
++  "1e0fd85b75cbb82f": "Status unknown",
++  "051c3afa287988b5": "No cleanup flags",
++  "fe5d9218bb6bc34b": "T3 Code reports low disk space.",
++  "36cf138a6c664ff4": "No cleanup report available.",
++  "49d2fb973ba81b46": "Service restart and host reboot status unknown.",
++  "79ce83fc5bf92cc0": "Could not run cleanup.",
++  "4e55ed5f6f81bb3a": "Running cleanup…",
++  "c3af7fc2b6ca652a": "Cleanup finished with failures.",
++  "4f1d4c3e3785fbde": "Cleanup finished.",
++  "48dc84e13278ba70": "Run cleanup",
++  "d537d16cdedc095c": "Run T3 cleanup",
++  "3770956c3b1b62ac": [["free"], " free / ", ["total"]],
++  "6d93d5e8f3282434": "T3 disk usage",
++  "925c1850ac053339": [["bytes"], " freed · ", ["time"]],
++  "c299982aab74e644": [["mount"], " · ", ["free"], " free of ", ["total"]],
++  "d709ac101f994236": [["removed"], " removed · ", ["kept"], " kept · ", ["failed"], " failed"],
++  "1fbcc29833315e21": [["bytes"], " reclaimable from the T3 database"],
++  "3983c4149aed911f": "Confirm T3 cleanup",
++  "4ca518f6fe322919": ["Run the configured cleanup rules on ", ["environment"], "? Eligible files may be deleted."],
++  "b8d5a41524be6957": "Maintenance",
++  "d7912039555f216c": "No environments match this filter.",
++  "b4ca50455b3e9beb": "0 tokens"
  }
 diff --git a/apps/web/src/i18n/translations/ko.json b/apps/web/src/i18n/translations/ko.json
-index 43c5fa43d522cd59b35736fcc8034ffc39a67361..f7742ade58d7af17811d6c5ada7ec95f5f2c7dc9 100644
+index 43c5fa43d522cd59b35736fcc8034ffc39a67361..8cc3169dc03658cb653a0effcbdf075b8098c219 100644
 --- a/apps/web/src/i18n/translations/ko.json
 +++ b/apps/web/src/i18n/translations/ko.json
-@@ -12511,4 +12511,30 @@
+@@ -12511,4 +12511,58 @@
    "48f84d1e9a268072": ["혼합 · 로그인됨 ", ["count"], " / ", ["total"]],
    "e093287cf174e3bb": "변경 권한 없음",
    "2b2a670d42a82cb0": "꺼짐"
@@ -585,13 +725,41 @@ index 43c5fa43d522cd59b35736fcc8034ffc39a67361..f7742ade58d7af17811d6c5ada7ec95f
 +  "f510356291976f4f": "실행 취소",
 +  "5827c98e1702a6f8": "Esc",
 +  "b22124750f30d5f7": "채팅 너비",
-+  "89042485f92d2769": "Power Toys 프리셋, 레이아웃 전환 및 템플릿 열기"
++  "89042485f92d2769": "Power Toys 프리셋, 레이아웃 전환 및 템플릿 열기",
++  "cc61c0e08d01bcfe": "All",
++  "497ad0f849ecc3b9": "Maintenance dashboard",
++  "ce96fc01807cae19": "Online",
++  "f13cb162e01a6509": "Reading storage…",
++  "4a9e45a2d7e44691": "Storage unavailable",
++  "e4afaced1829ae4a": "Review cleanup",
++  "1e0fd85b75cbb82f": "Status unknown",
++  "051c3afa287988b5": "No cleanup flags",
++  "fe5d9218bb6bc34b": "T3 Code reports low disk space.",
++  "36cf138a6c664ff4": "No cleanup report available.",
++  "49d2fb973ba81b46": "Service restart and host reboot status unknown.",
++  "79ce83fc5bf92cc0": "Could not run cleanup.",
++  "4e55ed5f6f81bb3a": "Running cleanup…",
++  "c3af7fc2b6ca652a": "Cleanup finished with failures.",
++  "4f1d4c3e3785fbde": "Cleanup finished.",
++  "48dc84e13278ba70": "Run cleanup",
++  "d537d16cdedc095c": "Run T3 cleanup",
++  "3770956c3b1b62ac": [["free"], " free / ", ["total"]],
++  "6d93d5e8f3282434": "T3 disk usage",
++  "925c1850ac053339": [["bytes"], " freed · ", ["time"]],
++  "c299982aab74e644": [["mount"], " · ", ["free"], " free of ", ["total"]],
++  "d709ac101f994236": [["removed"], " removed · ", ["kept"], " kept · ", ["failed"], " failed"],
++  "1fbcc29833315e21": [["bytes"], " reclaimable from the T3 database"],
++  "3983c4149aed911f": "Confirm T3 cleanup",
++  "4ca518f6fe322919": ["Run the configured cleanup rules on ", ["environment"], "? Eligible files may be deleted."],
++  "b8d5a41524be6957": "Maintenance",
++  "d7912039555f216c": "No environments match this filter.",
++  "b4ca50455b3e9beb": "0 tokens"
  }
 diff --git a/apps/web/src/i18n/translations/pl.json b/apps/web/src/i18n/translations/pl.json
-index dfc0d950ad0165c4a9f8df2e1fbbb993f6a4aba2..624deaba4d6ecfa645ef3adfbb1b4119f2aeb0b3 100644
+index dfc0d950ad0165c4a9f8df2e1fbbb993f6a4aba2..670dd9ae47151f4b1eb0941fda6eefe26b658195 100644
 --- a/apps/web/src/i18n/translations/pl.json
 +++ b/apps/web/src/i18n/translations/pl.json
-@@ -14144,4 +14144,30 @@
+@@ -14144,4 +14144,58 @@
    "48f84d1e9a268072": ["Różnie · zalogowano na ", ["count"], " z ", ["total"]],
    "e093287cf174e3bb": "Brak uprawnień do zmiany",
    "2b2a670d42a82cb0": "Wyłączone"
@@ -620,13 +788,41 @@ index dfc0d950ad0165c4a9f8df2e1fbbb993f6a4aba2..624deaba4d6ecfa645ef3adfbb1b4119
 +  "f510356291976f4f": "Cofnij",
 +  "5827c98e1702a6f8": "Esc",
 +  "b22124750f30d5f7": "Szerokość czatu",
-+  "89042485f92d2769": "Otwórz presety Power Toys, przełączniki układu i szablony"
++  "89042485f92d2769": "Otwórz presety Power Toys, przełączniki układu i szablony",
++  "cc61c0e08d01bcfe": "All",
++  "497ad0f849ecc3b9": "Maintenance dashboard",
++  "ce96fc01807cae19": "Online",
++  "f13cb162e01a6509": "Reading storage…",
++  "4a9e45a2d7e44691": "Storage unavailable",
++  "e4afaced1829ae4a": "Review cleanup",
++  "1e0fd85b75cbb82f": "Status unknown",
++  "051c3afa287988b5": "No cleanup flags",
++  "fe5d9218bb6bc34b": "T3 Code reports low disk space.",
++  "36cf138a6c664ff4": "No cleanup report available.",
++  "49d2fb973ba81b46": "Service restart and host reboot status unknown.",
++  "79ce83fc5bf92cc0": "Could not run cleanup.",
++  "4e55ed5f6f81bb3a": "Running cleanup…",
++  "c3af7fc2b6ca652a": "Cleanup finished with failures.",
++  "4f1d4c3e3785fbde": "Cleanup finished.",
++  "48dc84e13278ba70": "Run cleanup",
++  "d537d16cdedc095c": "Run T3 cleanup",
++  "3770956c3b1b62ac": [["free"], " free / ", ["total"]],
++  "6d93d5e8f3282434": "T3 disk usage",
++  "925c1850ac053339": [["bytes"], " freed · ", ["time"]],
++  "c299982aab74e644": [["mount"], " · ", ["free"], " free of ", ["total"]],
++  "d709ac101f994236": [["removed"], " removed · ", ["kept"], " kept · ", ["failed"], " failed"],
++  "1fbcc29833315e21": [["bytes"], " reclaimable from the T3 database"],
++  "3983c4149aed911f": "Confirm T3 cleanup",
++  "4ca518f6fe322919": ["Run the configured cleanup rules on ", ["environment"], "? Eligible files may be deleted."],
++  "b8d5a41524be6957": "Maintenance",
++  "d7912039555f216c": "No environments match this filter.",
++  "b4ca50455b3e9beb": "0 tokens"
  }
 diff --git a/apps/web/src/i18n/translations/pt-BR.json b/apps/web/src/i18n/translations/pt-BR.json
-index a54c0be6a6bd7c9b1813f103cc4b6081071ac803..178c225eb732fc6246b73f4730fa1fb02302abf3 100644
+index a54c0be6a6bd7c9b1813f103cc4b6081071ac803..e8ab45d910cee6567d0c402d86d3fbef720ae550 100644
 --- a/apps/web/src/i18n/translations/pt-BR.json
 +++ b/apps/web/src/i18n/translations/pt-BR.json
-@@ -13231,4 +13231,30 @@
+@@ -13231,4 +13231,58 @@
    "48f84d1e9a268072": ["Misto · conectado em ", ["count"], " de ", ["total"]],
    "e093287cf174e3bb": "Sem permissão para alterar",
    "2b2a670d42a82cb0": "Desativado"
@@ -655,13 +851,41 @@ index a54c0be6a6bd7c9b1813f103cc4b6081071ac803..178c225eb732fc6246b73f4730fa1fb0
 +  "f510356291976f4f": "Desfazer",
 +  "5827c98e1702a6f8": "Esc",
 +  "b22124750f30d5f7": "Largura do chat",
-+  "89042485f92d2769": "Abrir predefinições, controles de layout e modelos do Power Toys"
++  "89042485f92d2769": "Abrir predefinições, controles de layout e modelos do Power Toys",
++  "cc61c0e08d01bcfe": "All",
++  "497ad0f849ecc3b9": "Maintenance dashboard",
++  "ce96fc01807cae19": "Online",
++  "f13cb162e01a6509": "Reading storage…",
++  "4a9e45a2d7e44691": "Storage unavailable",
++  "e4afaced1829ae4a": "Review cleanup",
++  "1e0fd85b75cbb82f": "Status unknown",
++  "051c3afa287988b5": "No cleanup flags",
++  "fe5d9218bb6bc34b": "T3 Code reports low disk space.",
++  "36cf138a6c664ff4": "No cleanup report available.",
++  "49d2fb973ba81b46": "Service restart and host reboot status unknown.",
++  "79ce83fc5bf92cc0": "Could not run cleanup.",
++  "4e55ed5f6f81bb3a": "Running cleanup…",
++  "c3af7fc2b6ca652a": "Cleanup finished with failures.",
++  "4f1d4c3e3785fbde": "Cleanup finished.",
++  "48dc84e13278ba70": "Run cleanup",
++  "d537d16cdedc095c": "Run T3 cleanup",
++  "3770956c3b1b62ac": [["free"], " free / ", ["total"]],
++  "6d93d5e8f3282434": "T3 disk usage",
++  "925c1850ac053339": [["bytes"], " freed · ", ["time"]],
++  "c299982aab74e644": [["mount"], " · ", ["free"], " free of ", ["total"]],
++  "d709ac101f994236": [["removed"], " removed · ", ["kept"], " kept · ", ["failed"], " failed"],
++  "1fbcc29833315e21": [["bytes"], " reclaimable from the T3 database"],
++  "3983c4149aed911f": "Confirm T3 cleanup",
++  "4ca518f6fe322919": ["Run the configured cleanup rules on ", ["environment"], "? Eligible files may be deleted."],
++  "b8d5a41524be6957": "Maintenance",
++  "d7912039555f216c": "No environments match this filter.",
++  "b4ca50455b3e9beb": "0 tokens"
  }
 diff --git a/apps/web/src/i18n/translations/ru.json b/apps/web/src/i18n/translations/ru.json
-index 083f147a981389a5e3250e3836c2a7cd59158f6c..f679aacd107088864cb9161fba36383588cd40b3 100644
+index 083f147a981389a5e3250e3836c2a7cd59158f6c..b4cfd083674c2fea49da3a24bceca8e9c910d04b 100644
 --- a/apps/web/src/i18n/translations/ru.json
 +++ b/apps/web/src/i18n/translations/ru.json
-@@ -14026,4 +14026,30 @@
+@@ -14026,4 +14026,58 @@
    "48f84d1e9a268072": ["Различается · вход выполнен на ", ["count"], " из ", ["total"]],
    "e093287cf174e3bb": "Нет прав на изменение",
    "2b2a670d42a82cb0": "Выключен"
@@ -690,13 +914,41 @@ index 083f147a981389a5e3250e3836c2a7cd59158f6c..f679aacd107088864cb9161fba363835
 +  "f510356291976f4f": "Отменить",
 +  "5827c98e1702a6f8": "Esc",
 +  "b22124750f30d5f7": "Ширина чата",
-+  "89042485f92d2769": "Открыть пресеты, настройки раскладки и шаблоны Power Toys"
++  "89042485f92d2769": "Открыть пресеты, настройки раскладки и шаблоны Power Toys",
++  "cc61c0e08d01bcfe": "All",
++  "497ad0f849ecc3b9": "Maintenance dashboard",
++  "ce96fc01807cae19": "Online",
++  "f13cb162e01a6509": "Reading storage…",
++  "4a9e45a2d7e44691": "Storage unavailable",
++  "e4afaced1829ae4a": "Review cleanup",
++  "1e0fd85b75cbb82f": "Status unknown",
++  "051c3afa287988b5": "No cleanup flags",
++  "fe5d9218bb6bc34b": "T3 Code reports low disk space.",
++  "36cf138a6c664ff4": "No cleanup report available.",
++  "49d2fb973ba81b46": "Service restart and host reboot status unknown.",
++  "79ce83fc5bf92cc0": "Could not run cleanup.",
++  "4e55ed5f6f81bb3a": "Running cleanup…",
++  "c3af7fc2b6ca652a": "Cleanup finished with failures.",
++  "4f1d4c3e3785fbde": "Cleanup finished.",
++  "48dc84e13278ba70": "Run cleanup",
++  "d537d16cdedc095c": "Run T3 cleanup",
++  "3770956c3b1b62ac": [["free"], " free / ", ["total"]],
++  "6d93d5e8f3282434": "T3 disk usage",
++  "925c1850ac053339": [["bytes"], " freed · ", ["time"]],
++  "c299982aab74e644": [["mount"], " · ", ["free"], " free of ", ["total"]],
++  "d709ac101f994236": [["removed"], " removed · ", ["kept"], " kept · ", ["failed"], " failed"],
++  "1fbcc29833315e21": [["bytes"], " reclaimable from the T3 database"],
++  "3983c4149aed911f": "Confirm T3 cleanup",
++  "4ca518f6fe322919": ["Run the configured cleanup rules on ", ["environment"], "? Eligible files may be deleted."],
++  "b8d5a41524be6957": "Maintenance",
++  "d7912039555f216c": "No environments match this filter.",
++  "b4ca50455b3e9beb": "0 tokens"
  }
 diff --git a/apps/web/src/i18n/translations/sv.json b/apps/web/src/i18n/translations/sv.json
-index f17041c25a8fa709f5a9ca03e669356343e38cae..ccc0a7888620d43afcfca091aa9c76bddee095dd 100644
+index f17041c25a8fa709f5a9ca03e669356343e38cae..bf0bf858444ab55fc496cf2113db61d8bffb951d 100644
 --- a/apps/web/src/i18n/translations/sv.json
 +++ b/apps/web/src/i18n/translations/sv.json
-@@ -13011,4 +13011,30 @@
+@@ -13011,4 +13011,58 @@
    "48f84d1e9a268072": ["Blandat · inloggad på ", ["count"], " av ", ["total"]],
    "e093287cf174e3bb": "Ingen behörighet att ändra",
    "2b2a670d42a82cb0": "Avstängd"
@@ -725,13 +977,41 @@ index f17041c25a8fa709f5a9ca03e669356343e38cae..ccc0a7888620d43afcfca091aa9c76bd
 +  "f510356291976f4f": "Ångra",
 +  "5827c98e1702a6f8": "Esc",
 +  "b22124750f30d5f7": "Chattbredd",
-+  "89042485f92d2769": "Öppna Power Toys-förinställningar, layoutreglage och mallar"
++  "89042485f92d2769": "Öppna Power Toys-förinställningar, layoutreglage och mallar",
++  "cc61c0e08d01bcfe": "All",
++  "497ad0f849ecc3b9": "Maintenance dashboard",
++  "ce96fc01807cae19": "Online",
++  "f13cb162e01a6509": "Reading storage…",
++  "4a9e45a2d7e44691": "Storage unavailable",
++  "e4afaced1829ae4a": "Review cleanup",
++  "1e0fd85b75cbb82f": "Status unknown",
++  "051c3afa287988b5": "No cleanup flags",
++  "fe5d9218bb6bc34b": "T3 Code reports low disk space.",
++  "36cf138a6c664ff4": "No cleanup report available.",
++  "49d2fb973ba81b46": "Service restart and host reboot status unknown.",
++  "79ce83fc5bf92cc0": "Could not run cleanup.",
++  "4e55ed5f6f81bb3a": "Running cleanup…",
++  "c3af7fc2b6ca652a": "Cleanup finished with failures.",
++  "4f1d4c3e3785fbde": "Cleanup finished.",
++  "48dc84e13278ba70": "Run cleanup",
++  "d537d16cdedc095c": "Run T3 cleanup",
++  "3770956c3b1b62ac": [["free"], " free / ", ["total"]],
++  "6d93d5e8f3282434": "T3 disk usage",
++  "925c1850ac053339": [["bytes"], " freed · ", ["time"]],
++  "c299982aab74e644": [["mount"], " · ", ["free"], " free of ", ["total"]],
++  "d709ac101f994236": [["removed"], " removed · ", ["kept"], " kept · ", ["failed"], " failed"],
++  "1fbcc29833315e21": [["bytes"], " reclaimable from the T3 database"],
++  "3983c4149aed911f": "Confirm T3 cleanup",
++  "4ca518f6fe322919": ["Run the configured cleanup rules on ", ["environment"], "? Eligible files may be deleted."],
++  "b8d5a41524be6957": "Maintenance",
++  "d7912039555f216c": "No environments match this filter.",
++  "b4ca50455b3e9beb": "0 tokens"
  }
 diff --git a/apps/web/src/i18n/translations/zh.json b/apps/web/src/i18n/translations/zh.json
-index f5fa110f6881576c6475dc63a1bba23e7aaf3478..25e5cb64e23e304b89eb09e90ef8cea374f1f4a7 100644
+index f5fa110f6881576c6475dc63a1bba23e7aaf3478..db680d303a8a2871d119292fa5b98bc593f7f483 100644
 --- a/apps/web/src/i18n/translations/zh.json
 +++ b/apps/web/src/i18n/translations/zh.json
-@@ -12298,4 +12298,30 @@
+@@ -12298,4 +12298,58 @@
    "48f84d1e9a268072": ["不一致 · 已登录 ", ["count"], " / ", ["total"]],
    "e093287cf174e3bb": "无权更改",
    "2b2a670d42a82cb0": "已关闭"
@@ -760,7 +1040,35 @@ index f5fa110f6881576c6475dc63a1bba23e7aaf3478..25e5cb64e23e304b89eb09e90ef8cea3
 +  "f510356291976f4f": "撤销",
 +  "5827c98e1702a6f8": "Esc",
 +  "b22124750f30d5f7": "聊天宽度",
-+  "89042485f92d2769": "打开 Power Toys 预设、布局开关和模板"
++  "89042485f92d2769": "打开 Power Toys 预设、布局开关和模板",
++  "cc61c0e08d01bcfe": "All",
++  "497ad0f849ecc3b9": "Maintenance dashboard",
++  "ce96fc01807cae19": "Online",
++  "f13cb162e01a6509": "Reading storage…",
++  "4a9e45a2d7e44691": "Storage unavailable",
++  "e4afaced1829ae4a": "Review cleanup",
++  "1e0fd85b75cbb82f": "Status unknown",
++  "051c3afa287988b5": "No cleanup flags",
++  "fe5d9218bb6bc34b": "T3 Code reports low disk space.",
++  "36cf138a6c664ff4": "No cleanup report available.",
++  "49d2fb973ba81b46": "Service restart and host reboot status unknown.",
++  "79ce83fc5bf92cc0": "Could not run cleanup.",
++  "4e55ed5f6f81bb3a": "Running cleanup…",
++  "c3af7fc2b6ca652a": "Cleanup finished with failures.",
++  "4f1d4c3e3785fbde": "Cleanup finished.",
++  "48dc84e13278ba70": "Run cleanup",
++  "d537d16cdedc095c": "Run T3 cleanup",
++  "3770956c3b1b62ac": [["free"], " free / ", ["total"]],
++  "6d93d5e8f3282434": "T3 disk usage",
++  "925c1850ac053339": [["bytes"], " freed · ", ["time"]],
++  "c299982aab74e644": [["mount"], " · ", ["free"], " free of ", ["total"]],
++  "d709ac101f994236": [["removed"], " removed · ", ["kept"], " kept · ", ["failed"], " failed"],
++  "1fbcc29833315e21": [["bytes"], " reclaimable from the T3 database"],
++  "3983c4149aed911f": "Confirm T3 cleanup",
++  "4ca518f6fe322919": ["Run the configured cleanup rules on ", ["environment"], "? Eligible files may be deleted."],
++  "b8d5a41524be6957": "Maintenance",
++  "d7912039555f216c": "No environments match this filter.",
++  "b4ca50455b3e9beb": "0 tokens"
  }
 diff --git a/packages/client-runtime/package.json b/packages/client-runtime/package.json
 index 546d8fac5c0aa338ca038c4d66fdb4d8961153fc..3ca39e28eac314535d5771277eca6c8cf62b9898 100644

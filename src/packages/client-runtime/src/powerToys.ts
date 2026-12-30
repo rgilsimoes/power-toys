@@ -27,7 +27,7 @@ export type PowerToysSettings = Pick<
 >;
 
 export type PowerToysSettingsPatch = Partial<PowerToysSettings>;
-export type PowerToysTab = "presets" | "layout" | "templates";
+export type PowerToysTab = "presets" | "layout" | "templates" | "maintenance";
 export type PowerToysPresetId = "review" | "focus" | "stream";
 
 export interface PowerToysPreset {
@@ -181,7 +181,7 @@ export function parsePowerToysCommand(text: string): PowerToysCommand | null {
   if (arg === "close" || arg === "hide") return { kind: "close" };
   if (arg === "undo" || arg === "revert") return { kind: "undo" };
   if (arg === "reset" || arg === "default") return { kind: "reset" };
-  if (arg === "presets" || arg === "layout" || arg === "templates") {
+  if (arg === "presets" || arg === "layout" || arg === "templates" || arg === "maintenance") {
     return { kind: "open", tab: arg };
   }
 

@@ -14,7 +14,7 @@ Test whether an on-demand panel inside a T3 Code thread is a useful place for wo
 
 | Command suffix | Action |
 | --- | --- |
-| `presets`, `layout`, `templates` | Open the specified tab |
+| `presets`, `layout`, `templates`, `maintenance` | Open the specified tab |
 | `review`, `focus`, `stream` | Apply the corresponding preset |
 | `undo`, `reset`, `close` | Undo, reset, or dismiss |
 
@@ -24,6 +24,10 @@ The shared parser and settings diff live in `packages/client-runtime/src/powerTo
 
 - The preset cards apply settings on click. Selection feedback is subtle and there is no separate Apply or Save action. Most changes are preferences that are visible only in certain thread states. For instance, PR Review enables grouping by project and the Working section, but the upstream sidebar suppresses that section while grouping by project.
 - The sample Templates tab overlaps with Skills as a place to reuse prompt instructions. It demonstrated composer integration, and the next design should prioritize controls that act on the workspace.
+
+## Maintenance dashboard
+
+The [maintenance dashboard spec](MAINTENANCE-DASHBOARD.md) covers disk usage, cleanup reporting and running existing cleanup rules on a selected environment.
 
 ## Follow-up exploration
 
