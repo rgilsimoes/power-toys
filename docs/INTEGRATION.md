@@ -1,4 +1,6 @@
-# Run the proof of concept
+# Develop and verify Power Toys
+
+Use the [installation guide](INSTALL.md) to load a distribution archive. Build the archive with `./scripts/build-frontend.sh` from the Power Toys repo. You can pass the absolute path to a local T3 Code Git repo that contains the pinned commit to reuse its Git objects.
 
 ## Integrate with T3 Code
 
@@ -25,7 +27,7 @@ vp run dev --home-dir .t3/power-toys-dev --no-seed
 
 Use the pairing URL printed by the dev runner. This launch uses a separate development database. The worktree preview was observed to load its HTML but return 502 for API requests when the backend crashed with `SyntaxError: Unexpected identifier 'input'` under Node 22. Check the Node version inherited by the dev runner if that symptom recurs.
 
-## Desktop custom frontend
+## Load a local development build in Desktop
 
 Build the patched web client:
 
