@@ -25,10 +25,8 @@ The shared parser and settings diff live in `packages/client-runtime/src/powerTo
 - The preset cards apply settings on click. Selection feedback is subtle and there is no separate Apply or Save action. Most changes are preferences that are visible only in certain thread states. For instance, PR Review enables grouping by project and the Working section, but the upstream sidebar suppresses that section while grouping by project.
 - The sample Templates tab overlaps with Skills as a place to reuse prompt instructions. It demonstrated composer integration, and the next design should prioritize controls that act on the workspace.
 
-## Proposed follow-up
+## Follow-up exploration
 
-Prototype **Arrange workspace** with one Review layout. Select **Review** inside `/power-toys`, then choose **Apply layout**. Keep the current conversation in view, collapse the sidebar, and open the current thread's Diff tab at a useful width. **Restore layout** should recover the previous sidebar and right-panel arrangement. Use existing shell and right-panel actions and keep the layout session scoped to the current workspace. Reserve **Save preset** for creating a reusable user-defined layout if that feature is added.
-
-Other ideas from the exploration include opening a second thread beside the current one, arranging composer controls, and inspecting theme selectors. These are candidates for evaluation after the Review flow.
+Explore built-in **Appearance Presets** and a read-only **Branch and Worktree Inventory** without setting an order. Keep **Review Layout** as a later candidate. See the [T3 Code integration findings and directions](T3-CODE-ADD-ONS.md) for the scope of each.
 
 Before a native upstream proposal, verify the web and Desktop paths, determine the equivalent mobile experience for both clients, and use the shared client runtime for behavior the clients have in common.
