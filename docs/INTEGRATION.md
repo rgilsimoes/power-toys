@@ -1,17 +1,19 @@
 # Run the proof of concept
 
-## Apply the patch
+## Integrate with T3 Code
 
-Install Vite+ and use Node **26.15.1**, the runtime pinned by the upstream baseline. Clone the upstream source or use a clean checkout with the baseline commit available. From that checkout, create an integration branch and apply the patch.
+Install Vite+ and use Node **26.15.1**, the runtime pinned by the upstream baseline. Clone the upstream source or use a clean checkout with the baseline commit available. From that checkout, create an integration branch, apply the patch, and copy the contents of the Power Toys `src/` directory into the checkout root. The source paths mirror the upstream directory structure.
 
 ```sh
 git switch -c power-toys-poc b5cff56b142c293773c1f131d432457871703b21
-git apply --check --whitespace=error-all /path/to/power-toys/patches/power-toys.patch
-git apply --whitespace=error-all /path/to/power-toys/patches/power-toys.patch
+power_toys_dir=/path/to/power-toys
+git apply --check --whitespace=error-all "$power_toys_dir/patches/power-toys.patch"
+git apply --whitespace=error-all "$power_toys_dir/patches/power-toys.patch"
+cp -R "$power_toys_dir/src/." .
 vp i
 ```
 
-The patch contains the integrated code and the composer hooks together. Keep the pinned baseline when evaluating this snapshot. To use a different upstream version, port the changes in that version's checkout and rerun verification.
+Keep the pinned baseline when evaluating this snapshot. To use a different upstream version, port the changes in that version's checkout and rerun verification.
 
 ## Browser preview
 
@@ -33,7 +35,7 @@ Build the patched web client:
 
 In a compatible Desktop version, go to **View → Use Custom Frontend…**, select the patched checkout's `apps/web/dist` directory, then choose **Trust and Use** if you trust the checkout. The installed app provides its own bridge and backend. To switch back, choose **View → Restore Bundled Frontend**.
 
-The custom frontend runs with the Desktop app's permissions. This repository distributes a source patch with upstream MIT attribution. Refer to `TRADEMARK.md` in the upstream checkout before distributing a branded build.
+The custom frontend runs with the Desktop app's permissions. This repository distributes source files and an integration patch with upstream MIT attribution. Refer to `TRADEMARK.md` in the upstream checkout before distributing a branded build.
 
 ## Verify
 
@@ -45,4 +47,4 @@ vp run i18n:check
 
 For a browser smoke test, open a draft, run `/power-toys`, select **Deep Focus**, and check that **Undo** restores the prior layout settings. Close the panel with Escape and check that the command created no conversation message.
 
-The baseline patch was replayed against a clean Git index and produced the same source tree as the tested integration. Nine focused tests, the targeted lint and type check, translation consistency, and the web build passed. The browser smoke check covered opening the panel, applying Deep Focus, and using Undo. Loading the build into the installed Desktop app remains to be verified.
+The original proof of concept passed focused tests, targeted lint and type checking, translation consistency, and the web build. The browser smoke check covered opening the panel, applying Deep Focus, and using Undo. Loading the build into the installed Desktop app remains to be verified.

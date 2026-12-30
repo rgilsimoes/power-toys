@@ -2,7 +2,7 @@
 
 ## Goal
 
-Test whether an on-demand panel inside a T3 Code thread is a useful place for workflow controls. Develop it as a standalone source patch that can run as a Desktop custom frontend against the existing server. A later proposal can bring the feature into the native clients if upstream approves it.
+Test whether an on-demand panel inside a T3 Code thread is a useful place for workflow controls. Package the prototype as source files and a T3 Code integration patch so it can run as a Desktop custom frontend against the existing server. A later proposal can bring the feature into the native clients if upstream approves it.
 
 ## Implemented behavior
 
