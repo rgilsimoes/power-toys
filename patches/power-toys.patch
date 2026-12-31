@@ -1130,3 +1130,78 @@ index 24088c47..62e4c098 100644
  const router = startAppServices();
 
  const cloudConfig = resolveCloudPublicConfig();
+diff --git a/apps/web/src/components/settings/ThemeSettings.tsx b/apps/web/src/components/settings/ThemeSettings.tsx
+index 192817c0..e3e70c62 100644
+--- a/apps/web/src/components/settings/ThemeSettings.tsx
++++ b/apps/web/src/components/settings/ThemeSettings.tsx
+@@ -13,6 +13,7 @@ import { useState, type ReactElement } from "react";
+ import { useEnvironmentThemeDefinitions } from "../../hooks/useEnvironmentTheme";
+ import { readThemeHalvesRaw } from "../../hooks/useTheme";
+ import { cn } from "../../lib/utils";
++import { POWER_TOYS_AGENTIC_THEME } from "../../powerToysAgenticTheme";
+ import { textDirection } from "../../textDirection";
+ import {
+   getThemeDefinition,
+@@ -62,6 +63,7 @@ const MAINTAINER_THEMES: ReadonlyArray<ThemeDefinition> = [
+   OCEAN_THEME,
+   EMBER_THEME,
+   IRIS_THEME,
++  POWER_TOYS_AGENTIC_THEME,
+ ];
+
+ function collectionVariantLabels(themes: ReadonlyArray<ThemeDefinition>): ReadonlyArray<string> {
+@@ -794,7 +796,9 @@ export function ThemeLibrary({
+           theme={standardTheme}
+         />
+       ))}
+-      {MAINTAINER_THEMES.map((maintainerTheme) => {
++      {MAINTAINER_THEMES.filter(
++        (maintainerTheme) => !customThemes.some((theme) => theme.id === maintainerTheme.id),
++      ).map((maintainerTheme) => {
+         const card = getThemeCardDefinition(maintainerTheme);
+         return (
+           <ThemeLibraryCard
+@@ -817,8 +821,9 @@ export function ThemeLibrary({
+       })}
+       {environmentThemes
+         .filter(
+-          // Saved themes win id resolution; show only their card to avoid duplicate keys.
+-          (environmentTheme) => !customThemes.some((theme) => theme.id === environmentTheme.id),
++          (environmentTheme) =>
++            environmentTheme.id !== POWER_TOYS_AGENTIC_THEME.id &&
++            !customThemes.some((theme) => theme.id === environmentTheme.id),
+         )
+         .map((environmentTheme) => (
+           <ThemeLibraryCard
+diff --git a/apps/web/src/themePalette.ts b/apps/web/src/themePalette.ts
+index 8439aeb9..30029a81 100644
+--- a/apps/web/src/themePalette.ts
++++ b/apps/web/src/themePalette.ts
+@@ -6,6 +6,7 @@ import * as Atom from "effect/reactivity/Atom";
+ import { msg } from "gt-react";
+
+ import type { MessageResolver } from "./i18n/messages";
++import { POWER_TOYS_AGENTIC_THEME } from "./powerToysAgenticTheme";
+ import {
+   canonicalizeThemeDefinition as canonicalizeSharedThemeDefinition,
+   createVividThemeColors,
+@@ -542,13 +543,17 @@ function applyContextChipVariables(root: HTMLElement, colors: ThemeColors): void
+   }
+ }
+
+-const BUILT_IN_THEME_DEFINITIONS: ReadonlyArray<ThemeDefinition> = BUILT_IN_THEMES;
++const BUILT_IN_THEME_DEFINITIONS: ReadonlyArray<ThemeDefinition> = [
++  ...BUILT_IN_THEMES,
++  POWER_TOYS_AGENTIC_THEME,
++];
+
+ export function getThemeDefinition(theme: ThemePreference): ThemeDefinition | null {
+   const themeId = themeIdFromPreference(theme);
+   return (
+-    BUILT_IN_THEME_DEFINITIONS.find((definition) => definition.id === themeId) ??
++    BUILT_IN_THEMES.find((definition) => definition.id === themeId) ??
+     getCustomThemes().find((definition) => definition.id === themeId) ??
++    (themeId === POWER_TOYS_AGENTIC_THEME.id ? POWER_TOYS_AGENTIC_THEME : undefined) ??
+     getEnvironmentThemes().find((definition) => definition.id === themeId) ??
+     null
+   );
