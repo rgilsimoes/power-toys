@@ -24,11 +24,12 @@ export type PowerToysSettings = Pick<
   | "effortDisplay"
   | "panelAnimationDurationMs"
   | "wordWrap"
+  | "sidebarRowLayout"
 >;
 
 export type PowerToysSettingsPatch = Partial<PowerToysSettings>;
 export type PowerToysTab = "presets" | "layout" | "templates" | "maintenance";
-export type PowerToysPresetId = "review" | "focus" | "stream";
+export type PowerToysPresetId = "review" | "focus" | "stream" | "compact-sidebar";
 
 export interface PowerToysPreset {
   readonly id: PowerToysPresetId;
@@ -126,6 +127,26 @@ export const BUILT_IN_POWER_TOYS_PRESETS: ReadonlyArray<PowerToysPreset> = [
       htmlPreviewWidth: "wide",
       foldBackgroundUpdates: true,
       broadcastMode: true,
+    },
+  },
+  {
+    id: "compact-sidebar",
+    name: msg("Compact Sidebar"),
+    description: msg("Fit thread rows onto single lines, truncate long titles, align provider marks on the right."),
+    aliases: ["compact", "sidebar-compact"],
+    patch: {
+      sidebarRowLayout: {
+        id: "compact-sidebar",
+        top: ["projectIcon", "projectName", "spacer", "time"],
+        middle: ["title:truncate"],
+        bottom: [
+          "environment:compact",
+          "spacer",
+          "agents",
+        ],
+        hidden: ["branch", "terminals", "pullRequest", "issues", "subagents"],
+        keep: ["middle", "bottom"],
+      },
     },
   },
 ];
