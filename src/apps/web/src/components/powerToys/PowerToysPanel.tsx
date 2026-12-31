@@ -213,6 +213,33 @@ export function PowerToysPanel(props: PowerToysPanelProps) {
             </div>
           </div>
 
+          <div className="rounded-md border border-border bg-muted/50 px-2.5 py-1.5 text-xs">
+            <div className="mb-1 font-semibold">
+              <T>Sidebar row layout</T>
+            </div>
+            <div className="text-2xs leading-relaxed text-muted-foreground">
+              <T>Arrange thread rows in the sidebar. Use the preset or edit manually.</T>
+            </div>
+          </div>
+
+          <div className="rounded-md border border-border bg-muted/50 px-2.5 py-2 text-xs">
+            <div className="mb-2 font-semibold">
+              <T>Compact Sidebar Preset</T>
+            </div>
+            <div className="text-2xs leading-relaxed text-muted-foreground mb-2">
+              <T>Fit thread rows onto single lines, truncate long titles, align provider marks on the right.</T>
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                void runPowerToysPreset("compact-sidebar", props.settings, props.updateSettings);
+              }}
+              className="rounded border border-ring bg-card px-2 py-1 font-mono text-3xs font-semibold hover:bg-card/80"
+            >
+              <T>Apply Compact Sidebar</T>
+            </button>
+          </div>
+
           <div className="grid gap-1.5 sm:grid-cols-2">
             {BOOLEAN_TOGGLES.map((toggle) => {
               const checked = props.settings[toggle.key];
