@@ -23,19 +23,31 @@ replace("apps/web/src/branding.ts", [
   ['injectedDesktopAppBranding?.baseName ?? "T3 Code"', '"Power Toys"'],
   ["  injectedDesktopAppBranding?.displayName ??\n", ""],
 ]);
+replace("apps/web/src/components/sidebar/SidebarChrome.tsx", [
+  ['import { T3Wordmark } from "../T3Wordmark";\n', ""],
+  [
+    'className="inline-flex min-w-0 items-baseline gap-1 text-sm font-medium tracking-tight"',
+    'className="inline-flex min-w-0 items-center gap-1 text-sm font-medium tracking-tight"',
+  ],
+  [
+    '<T3Wordmark aria-label="T3" className="h-[1cap] w-auto shrink-0" />',
+    '<img src="/power-toys-mark.png" alt="" className="size-5 shrink-0 rounded-sm" />',
+  ],
+  ['{"Code"}', '{"Power Toys"}'],
+]);
 replace("apps/web/index.html", [
-  ['<link rel="icon" href="/favicon.ico" sizes="48x48" />', '<link rel="icon" href="/power-toys.svg" type="image/svg+xml" />'],
+  ['<link rel="icon" href="/favicon.ico" sizes="48x48" />', '<link rel="icon" href="/power-toys-mark.png" type="image/png" />'],
   ['    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />\n', ""],
   ['    <link rel="manifest" href="/manifest.webmanifest" />\n', ""],
   ['    <script>\n      // Apply the desktop preload\'s branding before the browser parses the title below\n      // so Electron doesn\'t briefly show the web build\'s channel in the window title.\n      const desktopDisplayName = window.desktopBridge?.getAppBranding?.()?.displayName;\n      if (desktopDisplayName) document.title = desktopDisplayName;\n    </script>\n', ""],
   ["<title>T3 Code</title>", "<title>Power Toys</title>"],
   ['aria-label="T3 Code splash screen"', 'aria-label="Power Toys splash screen"'],
-  ['src="/apple-touch-icon.png" alt="T3 Code"', 'src="/power-toys.svg" alt="Power Toys"'],
+  ['src="/apple-touch-icon.png" alt="T3 Code"', 'src="/power-toys-splash.jpg" alt="Power Toys" width="1344" height="756" fetchpriority="high"'],
+  ['    </style>\n', '    </style>\n    <link rel="stylesheet" href="/power-toys-splash.css" />\n'],
   ["T3 Code opens when it's done.", "Power Toys opens when it's done."],
 ]);
 
 const publicDir = "apps/web/public";
-writeFileSync(`${publicDir}/power-toys.svg`, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="15.5309 15 94.3941 94.3941"><rect x="15.5309" y="15" width="94.3941" height="94.3941" rx="20" fill="#3349a4"/><path d="${mark}" fill="#f3f5ff"/></svg>\n`);
 for (const path of [
   ".well-known", "apple-touch-icon.png", "favicon-16x16.png", "favicon-32x32.png",
   "favicon.ico", "icon-192x192.png", "icon-512x512.png", "manifest.webmanifest",
