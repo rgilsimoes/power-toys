@@ -12,7 +12,7 @@ Extract `power-toys-frontend.zip` and select the extracted folder in T3 Code Des
 
 The dark theme uses the four colors from the [Power Toys Agentic style](docs/POWER-TOYS-AGENTIC.md). It uses deep navy for the workspace, cyan for primary controls and focus, electric blue for secondary controls, and lime for updates and active search matches.
 
-Import [power-toys-agentic.json](src/apps/web/public/themes/power-toys-agentic.json) in T3 Code under **Settings → Appearance → Add theme**. The theme works with the bundled T3 Code frontend and the Power Toys frontend.
+In the Power Toys frontend, select **Power Toys Agentic** under **Settings → Appearance**. In the bundled T3 Code frontend, use **Add theme** to import [power-toys-agentic.json](src/apps/web/public/themes/power-toys-agentic.json).
 
 ## Develop locally
 
