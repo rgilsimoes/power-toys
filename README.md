@@ -1,5 +1,7 @@
 # Power Toys
 
+<img src="src/apps/web/public/power-toys-mark.png" alt="Power Toys logo" width="128">
+
 Power Toys is an independent, unofficial prototype based on the T3 Code source code. It is unaffiliated with T3 Tools, Inc.
 
 Run `/power-toys` in a thread composer to open a local panel above it. The proof of concept applies client settings, offers Undo, and can insert a sample prompt into the draft. The slash command runs in the client without sending a message to an agent.
