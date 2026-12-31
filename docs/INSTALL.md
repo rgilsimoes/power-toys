@@ -9,4 +9,6 @@ Power Toys is an unofficial custom frontend for T3 Code Desktop, unaffiliated wi
 
 Keep the extracted folder in place while using the frontend. To switch back, choose **View → Restore Bundled Frontend**.
 
+To use the **Power Toys Agentic** dark theme, open **Settings → Appearance → Add theme** and select `themes/power-toys-agentic.json` from the extracted folder. Choose **Add theme** to import it.
+
 The build includes the upstream MIT license in `LICENSE.upstream` and dependency notices in `third-party-licenses.json`.

@@ -8,6 +8,12 @@ Run `/power-toys` in a thread composer to open a local panel above it. The proof
 
 Extract `power-toys-frontend.zip` and select the extracted folder in T3 Code Desktop under **View → Use Custom Frontend…**. The archive is ready to load and requires only a compatible Desktop app. [Installation and compatibility details](docs/INSTALL.md).
 
+## Power Toys Agentic theme
+
+The dark theme uses the four colors from the [Power Toys Agentic style](docs/POWER-TOYS-AGENTIC.md). It uses deep navy for the workspace, cyan for primary controls and focus, electric blue for secondary controls, and lime for updates and active search matches.
+
+Import [power-toys-agentic.json](src/apps/web/public/themes/power-toys-agentic.json) in T3 Code under **Settings → Appearance → Add theme**. The theme works with the bundled T3 Code frontend and the Power Toys frontend.
+
 ## Develop locally
 
 With Git and Node **26.15.1** installed, run:
