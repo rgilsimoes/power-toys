@@ -1,5 +1,6 @@
 import { msg, type Msg } from "gt-i18n";
 import type { ClientSettings } from "@t3tools/contracts/settings";
+import { resolveSidebarRowLayout, type SidebarRowLayout } from "./threadRowLayout.ts";
 
 /**
  * Framework-free core for the in-thread `/power-toys` MVP.
@@ -17,6 +18,7 @@ export type PowerToysSettings = Pick<
   | "chatWidth"
   | "htmlPreviewWidth"
   | "boringSidebarEnabled"
+  | "boringSidebarMultilineRows"
   | "sidebarWorkingShelfEnabled"
   | "proactivePanelsEnabled"
   | "foldBackgroundUpdates"
@@ -25,6 +27,7 @@ export type PowerToysSettings = Pick<
   | "panelAnimationDurationMs"
   | "wordWrap"
   | "sidebarRowLayout"
+  | "sidebarRowLayoutSetAt"
 >;
 
 export type PowerToysSettingsPatch = Partial<PowerToysSettings>;
@@ -55,6 +58,7 @@ export interface PowerToysTemplateContext {
 export interface PowerToysSnapshot {
   readonly label: string | Msg;
   readonly previous: PowerToysSettingsPatch;
+  readonly applied: PowerToysSettingsPatch;
   readonly previousPresetId: PowerToysPresetId | "custom" | null;
 }
 
@@ -79,6 +83,9 @@ export const DEFAULT_POWER_TOYS_SETTINGS: PowerToysSettings = {
   chatWidth: "comfortable",
   htmlPreviewWidth: "chat",
   boringSidebarEnabled: false,
+  boringSidebarMultilineRows: false,
+  sidebarRowLayout: {},
+  sidebarRowLayoutSetAt: "",
   sidebarWorkingShelfEnabled: true,
   proactivePanelsEnabled: false,
   foldBackgroundUpdates: false,
@@ -87,6 +94,36 @@ export const DEFAULT_POWER_TOYS_SETTINGS: PowerToysSettings = {
   panelAnimationDurationMs: 0,
   wordWrap: true,
 };
+
+export const COMPACT_SIDEBAR_LAYOUT = {
+  top: ["title:truncate", "time", "environment:compact", "agents"],
+  middle: [],
+  bottom: [],
+  keep: [],
+  hidden: [
+    "projectIcon",
+    "projectName",
+    "branch:wide",
+    "terminals",
+    "pullRequest",
+    "issues",
+    "subagents",
+  ],
+} as const;
+
+const compactTop = resolveSidebarRowLayout(COMPACT_SIDEBAR_LAYOUT).top;
+
+export function isCompactSidebarLayout(layout: SidebarRowLayout): boolean {
+  return (
+    layout.middle.length === 0 &&
+    layout.bottom.length === 0 &&
+    layout.top.length === compactTop.length &&
+    layout.top.every((token, index) => {
+      const expected = compactTop[index];
+      return token.id === expected?.id && token.form === expected.form;
+    })
+  );
+}
 
 export const BUILT_IN_POWER_TOYS_PRESETS: ReadonlyArray<PowerToysPreset> = [
   {
@@ -132,21 +169,11 @@ export const BUILT_IN_POWER_TOYS_PRESETS: ReadonlyArray<PowerToysPreset> = [
   {
     id: "compact-sidebar",
     name: msg("Compact Sidebar"),
-    description: msg("Fit thread rows onto single lines, truncate long titles, align provider marks on the right."),
+    description: msg("One line per thread with activity, environment, recording, and provider."),
     aliases: ["compact", "sidebar-compact"],
     patch: {
-      sidebarRowLayout: {
-        id: "compact-sidebar",
-        top: ["projectIcon", "projectName", "spacer", "time"],
-        middle: ["title:truncate"],
-        bottom: [
-          "environment:compact",
-          "spacer",
-          "agents",
-        ],
-        hidden: ["branch", "terminals", "pullRequest", "issues", "subagents"],
-        keep: ["middle", "bottom"],
-      },
+      sidebarRowLayout: COMPACT_SIDEBAR_LAYOUT,
+      boringSidebarMultilineRows: false,
     },
   },
 ];
@@ -225,8 +252,8 @@ export function computeSettingsDiff(
 
   for (const key of Object.keys(desired) as Array<keyof PowerToysSettings>) {
     const nextValue = desired[key];
-    if (nextValue === undefined) continue;
-    if (!Object.is(current[key], nextValue)) {
+    if (nextValue === undefined || key === "sidebarRowLayoutSetAt") continue;
+    if (!settingMatches(key, current[key], nextValue)) {
       apply[key] = nextValue;
       previous[key] = current[key];
     }
@@ -236,6 +263,24 @@ export function computeSettingsDiff(
     apply: apply as PowerToysSettingsPatch,
     previous: previous as PowerToysSettingsPatch,
   };
+}
+
+function settingMatches(
+  key: keyof PowerToysSettings,
+  current: PowerToysSettingsPatch[keyof PowerToysSettings],
+  expected: PowerToysSettingsPatch[keyof PowerToysSettings],
+): boolean {
+  if (key !== "sidebarRowLayout") return Object.is(current, expected);
+  if (typeof current !== "object" || typeof expected !== "object") return false;
+  const a = current;
+  const b = expected;
+  return (
+    Object.keys(a).length === Object.keys(b).length &&
+    Object.entries(a).every(([line, items]) => {
+      const other = b[line];
+      return other?.length === items.length && items.every((item, index) => item === other[index]);
+    })
+  );
 }
 
 export function isEmptyPatch(patch: PowerToysSettingsPatch): boolean {
@@ -277,34 +322,46 @@ export interface PowerToysApplyResult {
   readonly patch: PowerToysSettingsPatch;
 }
 
+function applySettings(
+  state: PowerToysState,
+  current: PowerToysSettings,
+  desired: PowerToysSettingsPatch,
+  activePresetId: PowerToysState["activePresetId"],
+  label: string | Msg,
+  layoutSetAt: string,
+): PowerToysApplyResult {
+  const { apply, previous } = computeSettingsDiff(current, desired);
+  if (isEmptyPatch(apply)) return { state: { ...state, activePresetId }, patch: {} };
+
+  // Layout and its edit time travel together so Undo can recognize subsequent native edits.
+  const patch = apply.sidebarRowLayout ? { ...apply, sidebarRowLayoutSetAt: layoutSetAt } : apply;
+  return {
+    state: {
+      ...state,
+      activePresetId,
+      undoStack: pushSnapshot(state.undoStack, {
+        label,
+        previous: apply.sidebarRowLayout
+          ? { ...previous, sidebarRowLayoutSetAt: current.sidebarRowLayoutSetAt }
+          : previous,
+        applied: patch,
+        previousPresetId: state.activePresetId,
+      }),
+    },
+    patch,
+  };
+}
+
 export function applyPowerToysPreset(
   state: PowerToysState,
   currentSettings: PowerToysSettings,
   presetId: PowerToysPresetId,
+  layoutSetAt: string,
 ): PowerToysApplyResult {
   const preset = findPowerToysPreset(presetId);
-  if (!preset) return { state, patch: {} };
-
-  const diff = computeSettingsDiff(currentSettings, preset.patch);
-  if (isEmptyPatch(diff.apply)) {
-    return {
-      state: { ...state, activePresetId: preset.id },
-      patch: {},
-    };
-  }
-
-  return {
-    state: {
-      ...state,
-      activePresetId: preset.id,
-      undoStack: pushSnapshot(state.undoStack, {
-        label: preset.name,
-        previous: diff.previous,
-        previousPresetId: state.activePresetId,
-      }),
-    },
-    patch: diff.apply,
-  };
+  return preset
+    ? applySettings(state, currentSettings, preset.patch, preset.id, preset.name, layoutSetAt)
+    : { state, patch: {} };
 }
 
 export function applyPowerToysPatch(
@@ -312,60 +369,76 @@ export function applyPowerToysPatch(
   currentSettings: PowerToysSettings,
   desired: PowerToysSettingsPatch,
   label: string | Msg = msg("Layout tweak"),
+  layoutSetAt: string,
 ): PowerToysApplyResult {
-  const diff = computeSettingsDiff(currentSettings, desired);
-  if (isEmptyPatch(diff.apply)) return { state, patch: {} };
-
-  return {
-    state: {
-      ...state,
-      activePresetId: "custom",
-      undoStack: pushSnapshot(state.undoStack, {
-        label,
-        previous: diff.previous,
-        previousPresetId: state.activePresetId,
-      }),
-    },
-    patch: diff.apply,
-  };
+  const result = applySettings(state, currentSettings, desired, "custom", label, layoutSetAt);
+  return isEmptyPatch(result.patch) ? { state, patch: {} } : result;
 }
 
 export function resetPowerToysSettings(
   state: PowerToysState,
   currentSettings: PowerToysSettings,
+  layoutSetAt: string,
 ): PowerToysApplyResult {
-  const diff = computeSettingsDiff(currentSettings, DEFAULT_POWER_TOYS_SETTINGS);
-  if (isEmptyPatch(diff.apply)) {
-    return {
-      state: { ...state, activePresetId: null },
-      patch: {},
-    };
+  return applySettings(
+    state,
+    currentSettings,
+    DEFAULT_POWER_TOYS_SETTINGS,
+    null,
+    msg("Reset defaults"),
+    layoutSetAt,
+  );
+}
+
+export function undoPowerToys(
+  state: PowerToysState,
+  current: PowerToysSettings,
+  layoutSetAt: string,
+): PowerToysApplyResult {
+  const last = state.undoStack.at(-1);
+  if (!last) return { state, patch: {} };
+
+  const previousEntries = Object.entries(last.previous).filter(
+    ([key]) => key !== "sidebarRowLayoutSetAt",
+  );
+  const entries = previousEntries.filter(([setting]) => {
+    const key = setting as keyof PowerToysSettings;
+    return (
+      settingMatches(key, current[key], last.applied[key]) &&
+      (key !== "sidebarRowLayout" ||
+        current.sidebarRowLayoutSetAt === last.applied.sidebarRowLayoutSetAt)
+    );
+  });
+  const patch: PowerToysSettingsPatch = Object.fromEntries(entries);
+  const undoStack = state.undoStack.slice(0, -1);
+  if (patch.sidebarRowLayout) {
+    // When Undo restores an earlier Power Toys layout, that entry now owns the fresh edit time.
+    const earlierIndex = undoStack.findLastIndex(
+      (snapshot) =>
+        snapshot.applied.sidebarRowLayout !== undefined &&
+        snapshot.applied.sidebarRowLayoutSetAt === last.previous.sidebarRowLayoutSetAt &&
+        settingMatches(
+          "sidebarRowLayout",
+          patch.sidebarRowLayout,
+          snapshot.applied.sidebarRowLayout,
+        ),
+    );
+    const earlier = undoStack[earlierIndex];
+    if (earlier) {
+      undoStack[earlierIndex] = {
+        ...earlier,
+        applied: { ...earlier.applied, sidebarRowLayoutSetAt: layoutSetAt },
+      };
+    }
   }
 
   return {
     state: {
       ...state,
-      activePresetId: null,
-      undoStack: pushSnapshot(state.undoStack, {
-        label: msg("Reset defaults"),
-        previous: diff.previous,
-        previousPresetId: state.activePresetId,
-      }),
+      activePresetId: entries.length === previousEntries.length ? last.previousPresetId : null,
+      undoStack,
     },
-    patch: diff.apply,
-  };
-}
-
-export function undoPowerToys(state: PowerToysState): PowerToysApplyResult {
-  if (state.undoStack.length === 0) return { state, patch: {} };
-  const last = state.undoStack[state.undoStack.length - 1]!;
-  return {
-    state: {
-      ...state,
-      activePresetId: last.previousPresetId,
-      undoStack: state.undoStack.slice(0, -1),
-    },
-    patch: last.previous,
+    patch: patch.sidebarRowLayout ? { ...patch, sidebarRowLayoutSetAt: layoutSetAt } : patch,
   };
 }
 

@@ -176,6 +176,7 @@ try {
           "run",
           "--project",
           "browser",
+          "src/components/powerToys/CompactSidebar.browser.test.tsx",
           "src/components/powerToys/DesktopCompatibility.browser.test.tsx",
           "src/components/powerToys/MaintenanceDashboard.browser.test.tsx",
         ],

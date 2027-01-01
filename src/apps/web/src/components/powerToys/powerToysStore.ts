@@ -1,4 +1,6 @@
 import { useSyncExternalStore } from "react";
+import { localSidebarRowLayoutSetAt } from "../../hooks/useDefaultTheme";
+import { getClientSettings } from "../../hooks/useSettings";
 
 import {
   applyPowerToysPatch,
@@ -67,7 +69,12 @@ export async function runPowerToysPreset(
   currentSettings: PowerToysSettings,
   updateSettings: (patch: PowerToysSettingsPatch) => Promise<void> | void,
 ): Promise<void> {
-  const result = applyPowerToysPreset(currentState, currentSettings, presetId);
+  const result = applyPowerToysPreset(
+    currentState,
+    currentSettings,
+    presetId,
+    localSidebarRowLayoutSetAt(),
+  );
   setState(result.state);
   if (Object.keys(result.patch).length > 0) await updateSettings(result.patch);
 }
@@ -78,7 +85,13 @@ export async function runPowerToysPatch(
   updateSettings: (patch: PowerToysSettingsPatch) => Promise<void> | void,
   label?: string,
 ): Promise<void> {
-  const result = applyPowerToysPatch(currentState, currentSettings, patch, label);
+  const result = applyPowerToysPatch(
+    currentState,
+    currentSettings,
+    patch,
+    label,
+    localSidebarRowLayoutSetAt(),
+  );
   setState(result.state);
   if (Object.keys(result.patch).length > 0) await updateSettings(result.patch);
 }
@@ -87,7 +100,11 @@ export async function runPowerToysReset(
   currentSettings: PowerToysSettings,
   updateSettings: (patch: PowerToysSettingsPatch) => Promise<void> | void,
 ): Promise<void> {
-  const result = resetPowerToysSettings(currentState, currentSettings);
+  const result = resetPowerToysSettings(
+    currentState,
+    currentSettings,
+    localSidebarRowLayoutSetAt(),
+  );
   setState(result.state);
   if (Object.keys(result.patch).length > 0) await updateSettings(result.patch);
 }
@@ -95,7 +112,7 @@ export async function runPowerToysReset(
 export async function runPowerToysUndo(
   updateSettings: (patch: PowerToysSettingsPatch) => Promise<void> | void,
 ): Promise<void> {
-  const result = undoPowerToys(currentState);
+  const result = undoPowerToys(currentState, getClientSettings(), localSidebarRowLayoutSetAt());
   setState(result.state);
   if (Object.keys(result.patch).length > 0) await updateSettings(result.patch);
 }

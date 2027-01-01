@@ -9,13 +9,13 @@ Test whether an on-demand panel inside a T3 Code thread is a useful place for wo
 - Type `/power-toys` and press Enter or select it from slash autocomplete. The panel appears above the composer in a new draft or existing thread. Escape closes it. The bare command toggles the panel.
 - The standalone command runs locally when the draft contains only the command. The direct-send handler checks for attachments and other draft content before intercepting it.
 - **Presets** applies PR Review, Deep Focus, or Pair / Stream immediately through the existing client settings API. **Layout** applies chat width and individual toggles immediately. These settings are client preferences and affect other threads using the same client.
-- **Undo** restores the previous values of the keys affected by the last Power Toys action. The prototype keeps up to 20 entries in client memory. **Reset** applies the prototype's own defaults for the fields it manages, with the same undo behavior.
+- **Undo** restores the previous values of the keys affected by the last Power Toys action, preserving newer edits. The prototype keeps up to 20 entries in client memory. **Reset** applies the prototype's own defaults for the fields it manages, with the same undo behavior.
 - **Templates** inserts sample text into the current draft and closes the panel. It substitutes the current branch and linked PR when available. Selecting a template replaces the draft text. The user must send the resulting draft separately.
 
 | Command suffix | Action |
 | --- | --- |
 | `presets`, `layout`, `templates`, `maintenance` | Open the specified tab |
-| `review`, `focus`, `stream` | Apply the corresponding preset |
+| `review`, `focus`, `stream`, `compact` | Apply the corresponding preset |
 | `undo`, `reset`, `close` | Undo, reset, or dismiss |
 
 The shared parser and settings diff live in `packages/client-runtime/src/powerToys.ts`. The web composer routes the command before provider dispatch and mounts `PowerToysHost` above the composer. The patch also updates the mobile catalogs because they scan shared strings. The panel is implemented on web and in the web frontend used by Desktop. There are no server changes or new RPCs. The open panel, active preset indicator, and undo stack are stored in client memory and excluded from thread transcripts.

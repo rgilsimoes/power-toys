@@ -1205,3 +1205,654 @@ index 8439aeb9..30029a81 100644
      getEnvironmentThemes().find((definition) => definition.id === themeId) ??
      null
    );
+diff --git a/apps/web/src/browser/browserRecording.ts b/apps/web/src/browser/browserRecording.ts
+--- a/apps/web/src/browser/browserRecording.ts
++++ b/apps/web/src/browser/browserRecording.ts
+@@ -1,3 +1,4 @@
+ import { PROVIDER_SEND_TURN_MAX_FILE_BYTES } from "@t3tools/contracts/chatAttachment";
++import { scopedThreadKey } from "@t3tools/client-runtime/environment";
+ import type { ScopedThreadRef } from "@t3tools/contracts/environment";
+ import {
+@@ -163,12 +164,21 @@
+ interface ActiveBrowserRecordingIndex {
+   readonly tabIds: ReadonlySet<string>;
++  readonly threadKeys: ReadonlySet<string>;
+ }
+
+ const activeBrowserRecordingTabIdsAtom = Atom.make<ActiveBrowserRecordingIndex>({
+   tabIds: new Set<string>(),
++  threadKeys: new Set<string>(),
+ }).pipe(Atom.keepAlive, Atom.withLabel("preview:active-browser-recording-tabs"));
+
+ export function useActiveBrowserRecordingTabIds(): ReadonlySet<string> {
+   return useAtomValue(activeBrowserRecordingTabIdsAtom).tabIds;
++}
++
++export function useThreadHasActiveBrowserRecording(threadKey: string | null): boolean {
++  return useAtomValue(
++    activeBrowserRecordingTabIdsAtom,
++    ({ threadKeys }) => threadKey !== null && threadKeys.has(threadKey),
++  );
+ }
+
+@@ -212,4 +222,9 @@
+   appAtomRegistry.set(activeBrowserRecordingTabIdsAtom, {
+     tabIds: new Set(activeRecordings.keys()),
++    threadKeys: new Set(
++      Array.from(activeRecordings.values()).flatMap(({ threadRef }) =>
++        threadRef ? [scopedThreadKey(threadRef)] : [],
++      ),
++    ),
+   });
+ };
+diff --git a/apps/web/src/components/settings/SidebarRowLayoutRow.tsx b/apps/web/src/components/settings/SidebarRowLayoutRow.tsx
+--- a/apps/web/src/components/settings/SidebarRowLayoutRow.tsx
++++ b/apps/web/src/components/settings/SidebarRowLayoutRow.tsx
+@@ -1,2 +1,3 @@
++import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+ import {
+   DndContext,
+@@ -34,5 +35,5 @@
+ import { createPortal } from "react-dom";
+ import { useAtomValue } from "@effect/atom-react";
+-import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
++import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+
+ import * as Schema from "effect/Schema";
+@@ -696,8 +697,9 @@
+
+ /** Sample threads drawn by the sidebar's own row, so the preview cannot drift from the sidebar. */
+-function PreviewSidebar(props: { layout: SidebarRowLayout }) {
++export function PreviewSidebar(props: { layout: SidebarRowLayout; compact?: boolean }) {
+   const gt = useGT();
+   const m = useMessages();
+-  const environmentId = usePrimaryEnvironmentId();
++  const environmentId =
++    usePrimaryEnvironmentId() ?? (props.compact ? EnvironmentId.make("power-toys-preview") : null);
+   const multiplePullRequestsSupported = useSupportsMultiplePullRequests(environmentId);
+   const environments = useEnvironmentIdentities();
+@@ -714,7 +716,23 @@
+   if (environmentId === null) return null;
+   const entries = providerEntries.get(environmentId) ?? EMPTY_PROVIDER_ENTRIES;
++  const providerInstanceId = ProviderInstanceId.make(entries.keys().next().value ?? "codex");
++  const sampleProviders =
++    props.compact && entries.size === 0
++      ? new Map([
++          [
++            providerInstanceId,
++            {
++              instanceId: providerInstanceId,
++              driverKind: ProviderDriverKind.make("codex"),
++              enabled: true,
++              displayName: "Codex",
++              models: [],
++            },
++          ],
++        ])
++      : entries;
+   const threads = previewThreads({
+     environmentId,
+-    providerInstanceId: ProviderInstanceId.make(entries.keys().next().value ?? "codex"),
++    providerInstanceId,
+     resolve: m,
+     now,
+@@ -722,5 +740,8 @@
+   });
+   // With several machines, some sample threads run on a second one.
+-  const showsEnvironments = several ?? spansEnvironments;
++  const samples = props.compact
++    ? threads.filter((_, index) => index === 0 || index === 1 || index === 6)
++    : threads;
++  const showsEnvironments = props.compact || (several ?? spansEnvironments);
+   const { layout } = props;
+   const localLabel =
+@@ -732,27 +753,29 @@
+           <T>Preview</T>
+         </span>
+-        <span className="flex flex-wrap items-center gap-1">
+-          {[false, true].map((value) => (
++        {props.compact ? null : (
++          <span className="flex flex-wrap items-center gap-1">
++            {[false, true].map((value) => (
++              <Button
++                key={String(value)}
++                type="button"
++                size="xs"
++                variant={showsEnvironments === value ? "secondary" : "ghost-muted"}
++                aria-pressed={showsEnvironments === value}
++                onClick={() => setSeveral(value)}
++              >
++                {value ? gt`Multiple environments` : gt`One environment`}
++              </Button>
++            ))}
+             <Button
+-              key={String(value)}
+               type="button"
+               size="xs"
+-              variant={showsEnvironments === value ? "secondary" : "ghost-muted"}
+-              aria-pressed={showsEnvironments === value}
+-              onClick={() => setSeveral(value)}
++              variant="ghost-muted"
++              onClick={() => setSeed(Math.floor(Math.random() * 2 ** 32))}
+             >
+-              {value ? gt`Multiple environments` : gt`One environment`}
++              <ShuffleIcon aria-hidden />
++              <T context="make a new random set of sample threads">Randomize</T>
+             </Button>
+-          ))}
+-          <Button
+-            type="button"
+-            size="xs"
+-            variant="ghost-muted"
+-            onClick={() => setSeed(Math.floor(Math.random() * 2 ** 32))}
+-          >
+-            <ShuffleIcon aria-hidden />
+-            <T context="make a new random set of sample threads">Randomize</T>
+-          </Button>
+-        </span>
++          </span>
++        )}
+       </div>
+       {/* The whole box scrolls, so the wheel works anywhere over the preview. */}
+@@ -783,8 +806,9 @@
+             }}
+           >
+-            {threads.map((sample) => (
++            {samples.map((sample, index) => (
+               <SidebarThreadRow
+                 key={sample.thread.id}
+                 preview
++                previewRecording={props.compact && index === 1}
+                 thread={sample.thread}
+                 variant="card"
+@@ -808,5 +832,7 @@
+                   showsEnvironments && sample.remote
+                     ? gt({ context: "sample computer name" })`Studio Mac`
+-                    : localLabel
++                    : props.compact
++                      ? null
++                      : localLabel
+                 }
+                 environmentMachine={
+@@ -817,5 +843,5 @@
+                 project={sample.project}
+                 projectDisplayName={sample.project.title}
+-                providerEntryByInstanceId={entries}
++                providerEntryByInstanceId={sampleProviders}
+                 timestampFormat={timestampFormat}
+                 onThreadClick={noop}
+@@ -838,9 +864,11 @@
+             ))}
+           </ul>
+-          <PreviewWidthHandle
+-            width={width}
+-            onWidthChange={(next) => setWidth(Math.max(PREVIEW_MIN_WIDTH, Math.round(next)))}
+-            onReset={() => setWidth(readSidebarWidth())}
+-          />
++          {props.compact ? null : (
++            <PreviewWidthHandle
++              width={width}
++              onWidthChange={(next) => setWidth(Math.max(PREVIEW_MIN_WIDTH, Math.round(next)))}
++              onReset={() => setWidth(readSidebarWidth())}
++            />
++          )}
+         </div>
+       </div>
+diff --git a/apps/web/src/components/sidebar/SidebarThreadRow.tsx b/apps/web/src/components/sidebar/SidebarThreadRow.tsx
+--- a/apps/web/src/components/sidebar/SidebarThreadRow.tsx
++++ b/apps/web/src/components/sidebar/SidebarThreadRow.tsx
+@@ -1,2 +1,5 @@
++import { isCompactSidebarLayout } from "@t3tools/client-runtime/power-toys";
++import { useThreadHasActiveBrowserRecording } from "~/browser/browserRecording";
++import { localEnvironmentIdAtom } from "~/state/primaryEnvironment";
+ import { formatModelSlugName } from "@t3tools/shared/model";
+ import { useSharedThreadPullRequestBadge } from "~/state/pullRequests";
+@@ -186,5 +189,13 @@
+   | "models"
+ >;
+-function PendingSyncLabel() {
++function PendingSyncLabel({ compact }: { compact?: boolean } = {}) {
++  const gt = useGT();
++  if (compact) {
++    return (
++      <span role="img" aria-label={gt`Pending`} title={gt`Pending`}>
++        <ClockIcon aria-hidden />
++      </span>
++    );
++  }
+   return (
+     <SharedTooltipTrigger
+@@ -848,4 +859,5 @@
+   status: ThreadListStatus;
+   thread: Pick<SidebarThreadSummary, "environmentId" | "latestRun" | "runtime">;
++  compact?: boolean;
+ }) {
+   const { topStatus, status, thread } = props;
+@@ -857,10 +869,13 @@
+         : null;
+   return (
+-    <span className={cn("inline-flex items-center gap-1 font-medium", topStatus.className)}>
++    <span
++      className={cn("inline-flex items-center gap-1 font-medium", topStatus.className)}
++      title={props.compact ? topStatus.label : undefined}
++    >
+       <TopStatusIcon icon={topStatus.icon} />
+       {/* Not a live region: a collapsed sidebar is inert, so
+           BackgroundThreadAnnouncer and the open thread's
+           timeline speak status changes instead. */}
+-      {topStatus.label}
++      <span className={props.compact ? "sr-only" : undefined}>{topStatus.label}</span>
+       {durationStart !== null ? (
+         <span aria-hidden>
+@@ -946,4 +961,5 @@
+   /** A sample row in the layout editor: no live git, pull request or issue lookups, no hover card. */
+   preview?: boolean | undefined;
++  previewRecording?: boolean | undefined;
+ };
+
+@@ -1040,4 +1056,15 @@
+   const threadRef = scopeThreadRef(thread.environmentId, thread.id);
+   const threadKey = scopedThreadKey(threadRef);
++  const compact = isCompactSidebarLayout(props.layout);
++  const local = useAtomValue(
++    localEnvironmentIdAtom,
++    (id) => compact && !props.preview && id === thread.environmentId,
++  );
++  const hasRecording = useThreadHasActiveBrowserRecording(
++    compact && !props.preview ? threadKey : null,
++  );
++  const recording = compact && (hasRecording || props.previewRecording);
++  const recordingLabel = recording ? gt`Recording preview` : null;
++  const compactEnvironmentLabel = compact && !local ? props.environmentLabel : null;
+   const canOperateThread = useEnvironmentScope(thread.environmentId, AuthOrchestrationOperateScope);
+   const canTriageThread = !useEnvironmentScopeDenied(
+@@ -1360,4 +1387,8 @@
+   });
+
++  const accessibleLabel = [accessibility.label, compactEnvironmentLabel, recordingLabel]
++    .filter(Boolean)
++    .join(" · ");
++
+   // A spacer on the title's line takes the free space, so the title keeps its natural width.
+   const titleStretches =
+@@ -1384,4 +1415,5 @@
+       className={cn(
+         sidebarRowItemFlexClassName({ id: "title", form: null, key: "title" }, true),
++        compact && "min-w-0",
+         variant !== "card" && "-mx-1",
+       )}
+@@ -1393,4 +1425,5 @@
+         "min-w-0 text-start text-sm transition-opacity motion-reduce:transition-none",
+         sidebarRowItemFlexClassName({ id: "title", form: null, key: "title" }, titleStretches),
++        compact && "min-w-0",
+         shouldRecede ? "font-normal" : "font-medium",
+         isRegeneratingTitle
+@@ -1421,4 +1454,5 @@
+       )}
+       dir={textDirection(thread.title)}
++      title={compact ? thread.title : undefined}
+     >
+       {thread.title}
+@@ -1565,5 +1599,5 @@
+   ) : null;
+   const compactEnvironment =
+-    props.environmentLabel === null ? null : (
++    props.environmentLabel === null || (compact && local) ? null : (
+       <SharedTooltipTrigger
+         render={
+@@ -1618,5 +1652,21 @@
+     />
+   );
+-  const activityTime = <RelativeTimeLabel timestamp={resolveThreadActivityTimestamp(thread)} />;
++  const activityTime = (
++    <RelativeTimeLabel
++      timestamp={
++        compact && variantAction === "unsettle"
++          ? resolveSettledThreadTimestamp(thread)
++          : resolveThreadActivityTimestamp(thread)
++      }
++    />
++  );
++  const recordingIndicator = recordingLabel ? (
++    <span
++      role="img"
++      aria-label={recordingLabel}
++      title={recordingLabel}
++      className="size-2 shrink-0 rounded-full bg-destructive motion-safe:animate-status-pulse"
++    />
++  ) : null;
+   const runningSubagents = thread.runningSubagentCount ?? 0;
+   const subagentsLabel = gt`${plural(
+@@ -1646,7 +1696,12 @@
+   // The status takes the time's place, wherever the layout puts the time.
+   const statusNode = pendingSync ? (
+-    <PendingSyncLabel />
++    <PendingSyncLabel compact={compact} />
++  ) : compact && variantAction === "unsnooze" && props.snoozedUntil !== null ? (
++    <span className="inline-flex items-center gap-1 text-info-foreground">
++      <AlarmClockIcon aria-hidden className="size-3" />
++      <SnoozeWakeLabel snoozedUntil={props.snoozedUntil} />
++    </span>
+   ) : topStatus ? (
+-    <ThreadTopStatusLabel topStatus={topStatus} status={status} thread={thread} />
++    <ThreadTopStatusLabel topStatus={topStatus} status={status} thread={thread} compact={compact} />
+   ) : null;
+   const itemNode = (token: SidebarRowToken): ReactNode => {
+@@ -1708,5 +1763,9 @@
+       case "agents":
+         return (
+-          <span aria-hidden className="pointer-events-none inline-flex shrink-0 items-center gap-1">
++          <span
++            aria-hidden
++            data-slot="sidebar-row-provider"
++            className="pointer-events-none inline-flex shrink-0 items-center gap-1"
++          >
+             {providerIcon}
+           </span>
+@@ -1848,5 +1907,10 @@
+   // A hidden time leaves the status in the corner, so a status never goes missing.
+   const statusInSlot = timeInStatusSlot || props.layout.hidden.some((token) => token.id === "time");
+-  const topTokens = tokensFor("top").filter((token) => token !== slotTime);
++  // Keep the provider at the end of the row, outside the action slot.
++  const compactProvider = compact ? props.layout.top.find((token) => token.id === "agents") : null;
++  const providerAtEnd = compactProvider ? nodeFor(compactProvider) : null;
++  const topTokens = (compact ? props.layout.top : tokensFor("top")).filter(
++    (token) => token !== slotTime && token !== compactProvider,
++  );
+   // The pin sits after a leading project icon, where it sat before the line could be arranged.
+   const leadingTopTokens = topTokens[0]?.id === "projectIcon" ? 1 : 0;
+@@ -1871,10 +1935,12 @@
+   // Summed in px at the 16px default, then set in rem so the card grows with the interface font
+   // size like its contents do.
+-  const cardHeight = `${sidebarCardHeightRem({
+-    middleFolds,
+-    bottomFolds,
+-    titleLine,
+-    reservesWrappedTitle: titleWraps && !titleGrows,
+-  })}rem`;
++  const cardHeight = compact
++    ? "1.75rem"
++    : `${sidebarCardHeightRem({
++        middleFolds,
++        bottomFolds,
++        titleLine,
++        reservesWrappedTitle: titleWraps && !titleGrows,
++      })}rem`;
+   const shows = (id: SidebarRowItemId) => !props.layout.hidden.some((token) => token.id === id);
+
+@@ -1888,5 +1954,5 @@
+     const skipOffscreenClassName = cn(
+       "[content-visibility:auto]",
+-      metaLine !== null && multiline
++      !compact && metaLine !== null && multiline
+         ? outline
+           ? "[contain-intrinsic-size:auto_--spacing(10.5)]"
+@@ -1894,5 +1960,7 @@
+         : outline
+           ? "[contain-intrinsic-size:auto_--spacing(6)]"
+-          : "[contain-intrinsic-size:auto_--spacing(9)]",
++          : compact && !multiline
++            ? "[contain-intrinsic-size:auto_--spacing(7)]"
++            : "[contain-intrinsic-size:auto_--spacing(9)]",
+     );
+     // Outline rows show no time, so the hover controls take their own room instead of covering
+@@ -1948,6 +2016,7 @@
+               data-sidebar-row={threadKey}
+               data-sidebar-parent={props.navigationParent}
+-              aria-label={accessibility.label}
++              aria-label={accessibleLabel}
+               aria-current={accessibility.current}
++              data-compact-sidebar={compact || undefined}
+               data-testid={
+                 outline
+@@ -1964,4 +2033,5 @@
+                   ? "flex flex-col justify-center px-2.5 py-1.5"
+                   : "flex h-9 items-center gap-2.5 px-2.5",
++                compact && !multiline && "h-7 gap-1",
+                 // Lines titles up with the folder name, past its chevron and icon.
+                 outline ? "ps-3" : inFolder && "ps-9",
+@@ -1978,5 +2048,11 @@
+         >
+           {/* `contents` keeps one-line rows a single flex row. */}
+-          <div className={multiline ? "flex h-6 min-w-0 items-center gap-2.5" : "contents"}>
++          <div
++            className={
++              multiline
++                ? cn("flex h-6 min-w-0 items-center gap-2.5", compact && "gap-1")
++                : "contents"
++            }
++          >
+             {inFolder || !shows("projectIcon") ? null : (
+               <span
+@@ -1999,5 +2075,10 @@
+             {draftIndicator}
+             {title}
+-            {outline ? (
++            {compact ? (
++              renderLine(
++                "top",
++                topTokens.filter((token) => token.id !== "title"),
++              )
++            ) : outline ? (
+               // The title keeps most of the line: a long machine name truncates first.
+               <span className="flex max-w-[40%] min-w-0 items-center gap-1.5">
+@@ -2009,4 +2090,5 @@
+             {pinIndicator}
+             {hostPressureIcon}
++            {recordingIndicator}
+             {multiline || !shows("terminals") ? null : terminalStatusIcon}
+             {multiline || !shows("issues") ? null : issueBadge}
+@@ -2022,56 +2104,58 @@
+                 className={cn(
+                   "relative flex h-6 shrink-0 items-center justify-end",
+-                  outline ? "-ml-2.5 *:not-empty:ml-2.5" : "ml-auto min-w-8",
++                  compact ? null : outline ? "-ml-2.5 *:not-empty:ml-2.5" : "ml-auto min-w-8",
+                   props.sweepAction !== null && "hidden",
+                   jumpHintLabel && JUMP_HINT_SLOT_CLASS_NAME,
+                 )}
+               >
+-                <span
+-                  className={cn(
+-                    "inline-flex justify-end tabular-nums text-secondary-label transition-opacity",
+-                    hoverControlRenders && "group-any-hover/sidebar-row:opacity-0",
+-                    // Snooze and Settle are wider than the time, so they take its place instead of
+-                    // covering the title. Hidden, it must not take their clicks.
+-                    hoverControlRenders &&
+-                      ((variantAction === "settle" && showSnoozeButton) || outline) &&
+-                      "group-any-hover/sidebar-row:pointer-events-none group-any-hover/sidebar-row:absolute group-any-hover/sidebar-row:right-0",
+-                    // The open menu takes the row's hover, so it holds the label where hover put it.
+-                    snoozeMenuOpen && "pointer-events-none absolute right-0 opacity-0",
+-                  )}
+-                >
+-                  {pendingSync ? (
+-                    <span className="text-xs">
+-                      <PendingSyncLabel />
+-                    </span>
+-                  ) : variantAction === "unsnooze" && props.snoozedUntil !== null ? (
+-                    <span className="inline-flex items-center gap-1 text-xs text-info-foreground tabular-nums">
+-                      {/* The clock tells a wake time from an age at a glance. */}
+-                      <AlarmClockIcon aria-hidden className="size-3" />
+-                      <SnoozeWakeLabel snoozedUntil={props.snoozedUntil} />
+-                    </span>
+-                  ) : (inFolder || isWokeStatus) && topStatus ? (
+-                    // Folder rows have no status line, so the status takes the time slot.
+-                    // Outline rows keep the room for the title and show the icon alone.
+-                    <span
+-                      className={cn(
+-                        "inline-flex items-center gap-1 text-xs font-medium",
+-                        topStatus.className,
+-                      )}
+-                    >
+-                      <TopStatusIcon icon={topStatus.icon} />
+-                      {outline ? null : topStatus.label}
+-                    </span>
+-                  ) : outline ? null : (
+-                    <span className="text-xs">
+-                      <RelativeTimeLabel
+-                        timestamp={
+-                          variantAction === "unsettle"
+-                            ? resolveSettledThreadTimestamp(thread)
+-                            : resolveThreadActivityTimestamp(thread)
+-                        }
+-                      />
+-                    </span>
+-                  )}
+-                </span>
++                {compact ? null : (
++                  <span
++                    className={cn(
++                      "inline-flex justify-end tabular-nums text-secondary-label transition-opacity",
++                      hoverControlRenders && "group-any-hover/sidebar-row:opacity-0",
++                      // Snooze and Settle are wider than the time, so they take its place instead of
++                      // covering the title. Hidden, it must not take their clicks.
++                      hoverControlRenders &&
++                        ((variantAction === "settle" && showSnoozeButton) || outline) &&
++                        "group-any-hover/sidebar-row:pointer-events-none group-any-hover/sidebar-row:absolute group-any-hover/sidebar-row:right-0",
++                      // The open menu takes the row's hover, so it holds the label where hover put it.
++                      snoozeMenuOpen && "pointer-events-none absolute right-0 opacity-0",
++                    )}
++                  >
++                    {pendingSync ? (
++                      <span className="text-xs">
++                        <PendingSyncLabel />
++                      </span>
++                    ) : variantAction === "unsnooze" && props.snoozedUntil !== null ? (
++                      <span className="inline-flex items-center gap-1 text-xs text-info-foreground tabular-nums">
++                        {/* The clock tells a wake time from an age at a glance. */}
++                        <AlarmClockIcon aria-hidden className="size-3" />
++                        <SnoozeWakeLabel snoozedUntil={props.snoozedUntil} />
++                      </span>
++                    ) : (inFolder || isWokeStatus) && topStatus ? (
++                      // Folder rows have no status line, so the status takes the time slot.
++                      // Outline rows keep the room for the title and show the icon alone.
++                      <span
++                        className={cn(
++                          "inline-flex items-center gap-1 text-xs font-medium",
++                          topStatus.className,
++                        )}
++                      >
++                        <TopStatusIcon icon={topStatus.icon} />
++                        {outline ? null : topStatus.label}
++                      </span>
++                    ) : outline ? null : (
++                      <span className="text-xs">
++                        <RelativeTimeLabel
++                          timestamp={
++                            variantAction === "unsettle"
++                              ? resolveSettledThreadTimestamp(thread)
++                              : resolveThreadActivityTimestamp(thread)
++                          }
++                        />
++                      </span>
++                    )}
++                  </span>
++                )}
+                 {!hoverControlRenders ? null : variantAction === "unsnooze" ? (
+                   <button
+@@ -2083,4 +2167,5 @@
+                       "pointer-events-none absolute inset-y-0 right-0 -mr-1 inline-flex cursor-pointer items-center gap-1 rounded-md bg-transparent px-1.5 text-xs text-muted-foreground opacity-0 transition-opacity hover:text-foreground focus-visible:pointer-events-auto focus-visible:opacity-100 group-any-hover/sidebar-row:pointer-events-auto group-any-hover/sidebar-row:opacity-100",
+                       controlsTakeRoom,
++                      compact && "static mr-0",
+                     )}
+                   >
+@@ -2099,4 +2184,5 @@
+                           "pointer-events-none absolute inset-y-0 right-0 -mr-1 inline-flex cursor-pointer items-center gap-1 rounded-md bg-transparent px-1.5 text-xs text-muted-foreground opacity-0 transition-opacity hover:text-foreground focus-visible:pointer-events-auto focus-visible:opacity-100 group-any-hover/sidebar-row:pointer-events-auto group-any-hover/sidebar-row:opacity-100",
+                           controlsTakeRoom,
++                          compact && "static mr-0",
+                         )}
+                       />
+@@ -2118,4 +2204,5 @@
+                       showSnoozeButton && "has-[:focus-visible]:static",
+                       snoozeMenuOpen && "pointer-events-auto static opacity-100",
++                      compact && "static mr-0",
+                     )}
+                   >
+@@ -2156,7 +2243,8 @@
+               </span>
+             )}
++            {providerAtEnd}
+             {props.sweepAction !== null ? dragDestination : null}
+           </div>
+-          {multiline ? metaLine : null}
++          {multiline && !compact ? metaLine : null}
+         </ThreadHoverCardTrigger>
+       </li>
+@@ -2189,6 +2277,7 @@
+             data-sidebar-row={threadKey}
+             data-sidebar-parent={props.navigationParent}
+-            aria-label={accessibility.label}
++            aria-label={accessibleLabel}
+             aria-current={accessibility.current}
++            data-compact-sidebar={compact || undefined}
+             data-testid="sidebar-row-card"
+             aria-busy={isRegeneratingTitle || undefined}
+@@ -2209,4 +2298,5 @@
+           className={cn(
+             "relative z-10 px-(--sidebar-row-content-inset) py-(--sidebar-content-inset)",
++            compact && "py-1",
+             titleGrows ? "min-h-(--sidebar-card-height)" : "h-(--sidebar-card-height)",
+           )}
+@@ -2216,4 +2306,5 @@
+             className={cn(
+               "flex min-w-0 gap-1.5",
++              compact && "gap-1",
+               titleWraps && titleLine === "top" ? "h-10 items-start" : "h-5 items-center",
+             )}
+@@ -2224,5 +2315,5 @@
+               className={cn(
+                 "flex min-w-0 flex-1 items-center gap-1.5 overflow-x-clip",
+-                LINE_BADGE_ROOM_CLASS_NAME,
++                compact ? "gap-1" : LINE_BADGE_ROOM_CLASS_NAME,
+               )}
+             >
+@@ -2234,4 +2325,5 @@
+               {hostPressureIcon}
+               {renderLine("top", topTokens.slice(leadingTopTokens))}
++              {recordingIndicator}
+             </div>
+             {sortable?.isDragging ? (
+@@ -2241,4 +2333,5 @@
+                 className={cn(
+                   "group/sidebar-status-slot relative ml-auto flex h-5 shrink-0 items-stretch justify-end text-xs",
++                  compact && !hasStatusSlotControls && !jumpHintLabel && "hidden",
+                   props.sweepAction !== null && "hidden",
+                   jumpHintLabel && JUMP_HINT_SLOT_CLASS_NAME,
+@@ -2272,4 +2365,5 @@
+                       "pointer-events-none absolute inset-y-0 right-0 flex items-stretch opacity-0 has-[:focus-visible]:pointer-events-auto has-[:focus-visible]:static has-[:focus-visible]:opacity-100 group-any-hover/sidebar-row:pointer-events-auto group-any-hover/sidebar-row:static group-any-hover/sidebar-row:opacity-100",
+                       snoozeMenuOpen && "pointer-events-auto static opacity-100",
++                      compact && "static",
+                     )}
+                   >
+@@ -2322,5 +2416,5 @@
+                       >
+                         <CheckIcon className="size-3.5" />
+-                        <T>Settle</T>
++                        {compact ? null : <T>Settle</T>}
+                       </SharedTooltipTrigger>
+                     ) : null}
+@@ -2330,4 +2424,5 @@
+               </span>
+             )}
++            {providerAtEnd}
+             {props.sweepAction !== null ? dragDestination : null}
+           </div>
+diff --git a/apps/web/src/hooks/useDefaultTheme.ts b/apps/web/src/hooks/useDefaultTheme.ts
+--- a/apps/web/src/hooks/useDefaultTheme.ts
++++ b/apps/web/src/hooks/useDefaultTheme.ts
+@@ -140,10 +140,12 @@
+
+ /** The time to store with a layout edited or reset in this client's Settings. */
+ export function localSidebarRowLayoutSetAt(): string {
+-  return sidebarRowLayoutEditedAt(
+-    getClientSettings().sidebarRowLayoutSetAt,
+-    new Date().toISOString(),
+-  );
++  const previous = getClientSettings().sidebarRowLayoutSetAt;
++  const now = new Date();
++  const previousMs = Date.parse(previous);
++  // Distinguish two writes in the same millisecond, including when a server was ahead.
++  const next = new Date(Math.max(now.getTime(), Number.isFinite(previousMs) ? previousMs + 1 : 0));
++  return sidebarRowLayoutEditedAt(previous, next.toISOString());
+ }
+
+ function adoptDefaults(): void {
