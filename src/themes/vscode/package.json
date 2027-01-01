@@ -1,0 +1,26 @@
+{
+  "name": "power-toys-agentic",
+  "displayName": "Power Toys Agentic",
+  "description": "A dark color theme with a deep navy canvas, cyan focus, and lime search highlights.",
+  "version": "0.1.0",
+  "publisher": "rgilsimoes",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Themes"],
+  "files": ["themes/"],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rgilsimoes/power-toys.git",
+    "directory": "src/themes/vscode"
+  },
+  "contributes": {
+    "themes": [
+      {
+        "label": "Power Toys Agentic",
+        "uiTheme": "vs-dark",
+        "path": "./themes/power-toys-agentic-color-theme.json"
+      }
+    ]
+  }
+}
