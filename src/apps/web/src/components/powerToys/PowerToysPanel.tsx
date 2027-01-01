@@ -3,6 +3,8 @@ import { msg, T, useGT, useMessages, type Msg } from "gt-react";
 import {
   BUILT_IN_POWER_TOYS_PRESETS,
   BUILT_IN_POWER_TOYS_TEMPLATES,
+  COMPACT_SIDEBAR_LAYOUT,
+  isCompactSidebarLayout,
   resolvePowerToysTemplate,
   type PowerToysSettings,
   type PowerToysSettingsPatch,
@@ -21,6 +23,8 @@ import {
 } from "./powerToysStore";
 
 import { MaintenanceDashboard } from "./MaintenanceDashboard";
+import { PreviewSidebar } from "../settings/SidebarRowLayoutRow";
+import { resolveSidebarRowLayout } from "../sidebar/sidebarRowLayout";
 
 export interface PowerToysPanelProps {
   readonly settings: PowerToysSettings;
@@ -28,6 +32,8 @@ export interface PowerToysPanelProps {
   readonly onInsertTemplate: (prompt: string) => void;
   readonly context?: PowerToysTemplateContext;
 }
+
+const COMPACT_PREVIEW_LAYOUT = resolveSidebarRowLayout(COMPACT_SIDEBAR_LAYOUT);
 
 const TABS: ReadonlyArray<{ readonly id: PowerToysTab; readonly label: string | Msg }> = [
   { id: "presets", label: msg("Presets") },
@@ -81,6 +87,9 @@ export function PowerToysPanel(props: PowerToysPanelProps) {
   if (!state.open) return null;
 
   const canUndo = state.undoStack.length > 0;
+  const compactApplied =
+    !props.settings.boringSidebarMultilineRows &&
+    isCompactSidebarLayout(resolveSidebarRowLayout(props.settings.sidebarRowLayout));
 
   return (
     <section
@@ -94,7 +103,7 @@ export function PowerToysPanel(props: PowerToysPanelProps) {
           <span className="rounded-full border border-border bg-muted px-2 py-0.5 text-3xs font-medium text-muted-foreground">
             {state.tab === "maintenance" ? <T>0 tokens</T> : <T>Local only · 0 tokens</T>}
           </span>
-          {state.activePresetId ? (
+          {state.activePresetId && state.activePresetId !== "compact-sidebar" ? (
             <span className="font-mono text-3xs text-muted-foreground">{state.activePresetId}</span>
           ) : null}
         </div>
@@ -156,6 +165,38 @@ export function PowerToysPanel(props: PowerToysPanelProps) {
       {state.tab === "presets" ? (
         <div className="grid gap-2 sm:grid-cols-3">
           {BUILT_IN_POWER_TOYS_PRESETS.map((preset) => {
+            if (preset.id === "compact-sidebar") {
+              return (
+                <div
+                  key={preset.id}
+                  className="col-span-full grid gap-2 rounded-lg border border-border bg-muted/50 p-2.5 sm:grid-cols-2"
+                >
+                  <div className="flex flex-col items-start gap-1">
+                    <h3 className="text-xs font-semibold">{messages(preset.name)}</h3>
+                    <p className="text-2xs leading-snug text-muted-foreground">
+                      {messages(preset.description)}
+                    </p>
+                    <div className="mt-1 flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          void runPowerToysPreset(preset.id, props.settings, props.updateSettings)
+                        }
+                        className="rounded border border-border bg-card px-2 py-1 text-xs font-medium hover:bg-muted"
+                      >
+                        <T>Apply Compact Sidebar</T>
+                      </button>
+                      <span role="status" className="text-2xs text-muted-foreground">
+                        {compactApplied ? <T>Compact Sidebar applied</T> : null}
+                      </span>
+                    </div>
+                  </div>
+                  <div className="grid min-w-0 gap-1">
+                    <PreviewSidebar compact layout={COMPACT_PREVIEW_LAYOUT} />
+                  </div>
+                </div>
+              );
+            }
             const active = state.activePresetId === preset.id;
             return (
               <button
@@ -211,33 +252,6 @@ export function PowerToysPanel(props: PowerToysPanelProps) {
                 </button>
               ))}
             </div>
-          </div>
-
-          <div className="rounded-md border border-border bg-muted/50 px-2.5 py-1.5 text-xs">
-            <div className="mb-1 font-semibold">
-              <T>Sidebar row layout</T>
-            </div>
-            <div className="text-2xs leading-relaxed text-muted-foreground">
-              <T>Arrange thread rows in the sidebar. Use the preset or edit manually.</T>
-            </div>
-          </div>
-
-          <div className="rounded-md border border-border bg-muted/50 px-2.5 py-2 text-xs">
-            <div className="mb-2 font-semibold">
-              <T>Compact Sidebar Preset</T>
-            </div>
-            <div className="text-2xs leading-relaxed text-muted-foreground mb-2">
-              <T>Fit thread rows onto single lines, truncate long titles, align provider marks on the right.</T>
-            </div>
-            <button
-              type="button"
-              onClick={() => {
-                void runPowerToysPreset("compact-sidebar", props.settings, props.updateSettings);
-              }}
-              className="rounded border border-ring bg-card px-2 py-1 font-mono text-3xs font-semibold hover:bg-card/80"
-            >
-              <T>Apply Compact Sidebar</T>
-            </button>
           </div>
 
           <div className="grid gap-1.5 sm:grid-cols-2">
