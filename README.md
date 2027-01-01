@@ -16,6 +16,18 @@ The dark theme uses the four colors from the [Power Toys Agentic style](docs/POW
 
 In the Power Toys frontend, select **Power Toys Agentic** under **Settings → Appearance**. In the bundled T3 Code frontend, use **Add theme** to import [power-toys-agentic.json](src/apps/web/public/themes/power-toys-agentic.json).
 
+### Codex Desktop and VS Code
+
+- **Codex Desktop** — Copy the entire [theme string](src/themes/codex/power-toys-agentic.theme.txt). In Codex, open **Settings → Appearance → Dark theme → Import**, paste the string, and select **Import theme**. The port uses Codex's built-in syntax palette and keeps its default fonts. Codex derives the surrounding surfaces from the navy base color.
+- **VS Code** — In the Extensions view, select **… → Install from VSIX…** and choose the packaged extension. Run **Preferences: Color Theme** and select **Power Toys Agentic**. The theme covers the workbench, syntax highlighting, diffs, and integrated terminal.
+
+To package the VS Code extension locally, run the following from the repository root.
+
+```sh
+mkdir -p dist
+(cd src/themes/vscode && npx --yes @vscode/vsce package --out ../../../dist/power-toys-agentic-0.1.0.vsix)
+```
+
 ## Develop locally
 
 With Git and Node **26.15.1** installed, run:
