@@ -1856,3 +1856,301 @@ diff --git a/apps/web/src/hooks/useDefaultTheme.ts b/apps/web/src/hooks/useDefau
  }
 
  function adoptDefaults(): void {
+diff --git a/apps/web/src/components/Sidebar.browser.test.tsx b/apps/web/src/components/Sidebar.browser.test.tsx
+index 0066877..8798ba8 100644
+--- a/apps/web/src/components/Sidebar.browser.test.tsx
++++ b/apps/web/src/components/Sidebar.browser.test.tsx
+@@ -55,4 +55,7 @@ import { useUiStateStore } from "../uiStateStore";
+ import type { Project } from "../types";
+ import Sidebar from "./Sidebar";
++import { PowerToysHost } from "./powerToys/PowerToysHost";
++import { closePowerToysPanel, openPowerToysPanel } from "./powerToys/powerToysStore";
++import { HIDE_EMPTY_PROJECTS_KEY } from "./powerToys/useHideEmptyProjects";
+ import { THREAD_JUMP_HINT_SHOW_DELAY_MS } from "./Sidebar.logic";
+ import { SortableThreadRow } from "./sidebar/SidebarThreadRow";
+@@ -159,4 +162,95 @@ describe("sidebar header new thread", () => {
+ });
+
++it("hides empty Power Toys project folders without removing their new-thread targets", async () => {
++  using stack = new DisposableStack();
++  const ui = useUiStateStore.getState();
++  const previousSettings = getClientSettings();
++  stack.defer(() => useUiStateStore.setState(ui, true));
++  stack.defer(() => __setClientSettingsForTests(previousSettings));
++  stack.defer(() => localStorage.removeItem(HIDE_EMPTY_PROJECTS_KEY));
++  stack.defer(closePowerToysPanel);
++  stack.defer(() => vi.mocked(useProjects).mockRestore());
++  stack.defer(() => vi.mocked(useQuietThreadShells).mockRestore());
++  stack.defer(() => vi.mocked(useHandleNewThread).mockRestore());
++  const web = project("web");
++  const api = project("api");
++  const refs = [web, api].map((project) => `local:${project.workspaceRoot}`);
++  useUiStateStore.setState({
++    sidebarProjectScopeKeys: refs,
++    sidebarExcludedEnvironmentIds: [],
++    projectExpandedById: {},
++  });
++  __setClientSettingsForTests({ ...DEFAULT_CLIENT_SETTINGS, boringSidebarEnabled: true });
++  const startThread = vi.fn().mockResolvedValue(null);
++  vi.mocked(useHandleNewThread).mockReturnValue({
++    activeDraftThread: null,
++    activeThread: null,
++    defaultProjectRef: scopeProjectRef(web.environmentId, web.id),
++    defaultProjectFallbackReady: true,
++    handleNewThread: startThread,
++    routeDraftId: null,
++    routeThreadRef: null,
++  });
++  vi.mocked(useProjects).mockReturnValue([web, api]);
++  const webThread = threadShell(web.id, 0);
++  vi.mocked(useQuietThreadShells).mockReturnValue([webThread]);
++  openPowerToysPanel("layout");
++
++  const sidebar = () => (
++    <SidebarProvider>
++      <Sidebar routeReveal={{ observedKey: null, pendingKey: null }} />
++      <PowerToysHost onInsertTemplate={() => {}} />
++    </SidebarProvider>
++  );
++  await using screen = await render(sidebar());
++  const folder = (title: string) => screen.getByRole("button", { name: new RegExp(`^${title}`) });
++  const newThread = screen.getByRole("button", { name: "New thread", exact: true });
++  const toggle = screen.getByRole("switch", { name: "Hide Empty Projects" });
++  await expect.element(toggle).not.toBeChecked();
++  await expect.element(folder("api")).toBeInTheDocument();
++
++  await toggle.click();
++  await expect.element(toggle).toBeChecked();
++  expect(localStorage.getItem(HIDE_EMPTY_PROJECTS_KEY)).toBe("true");
++  await expect.element(folder("api")).not.toBeInTheDocument();
++  await expect.element(folder("web")).toBeInTheDocument();
++  const webFolder = folder("web");
++  if (webFolder.element().getAttribute("aria-expanded") === "true") await webFolder.click();
++  await expect.element(webFolder).toHaveAttribute("aria-expanded", "false");
++  await expect.element(webFolder).toBeInTheDocument();
++  await screen.getByRole("combobox", { name: /^Projects/ }).click();
++  await expect.element(page.getByText("api", { exact: true })).toBeVisible();
++  await userEvent.keyboard("{Escape}");
++  await act(() => openPowerToysPanel("layout"));
++
++  await act(() => useUiStateStore.setState({ sidebarProjectScopeKeys: [refs[1]!] }));
++  await expect.element(folder("web")).not.toBeInTheDocument();
++  await expect.element(folder("api")).not.toBeInTheDocument();
++  await expect.element(newThread).toBeEnabled();
++
++  vi.mocked(useQuietThreadShells).mockReturnValue([webThread, threadShell(api.id, 1)]);
++  await screen.rerender(sidebar());
++  await expect.element(folder("api")).toBeInTheDocument();
++  await act(() => useUiStateStore.setState({ sidebarProjectScopeKeys: refs }));
++  await expect.element(folder("web")).toBeInTheDocument();
++  await expect.element(folder("api")).toBeInTheDocument();
++
++  vi.mocked(useProjects).mockReturnValue([web]);
++  vi.mocked(useQuietThreadShells).mockReturnValue([webThread]);
++  await screen.rerender(sidebar());
++  await expect.element(folder("web")).toBeInTheDocument();
++  await expect
++    .element(screen.getByRole("button", { name: "New thread in web" }))
++    .not.toBeInTheDocument();
++  await newThread.click();
++  expect(startThread).toHaveBeenLastCalledWith(scopeProjectRef(web.environmentId, web.id));
++
++  vi.mocked(useProjects).mockReturnValue([web, api]);
++  await screen.rerender(sidebar());
++  await expect.element(folder("api")).not.toBeInTheDocument();
++  await toggle.click();
++  await expect.element(folder("api")).toBeInTheDocument();
++});
++
+ it("hides and restores an environment's threads and drafts from the project picker", async () => {
+   using stack = new DisposableStack();
+diff --git a/apps/web/src/components/Sidebar.tsx b/apps/web/src/components/Sidebar.tsx
+index c2d2be3..ba256b9 100644
+--- a/apps/web/src/components/Sidebar.tsx
++++ b/apps/web/src/components/Sidebar.tsx
+@@ -197,4 +197,5 @@ import {
+ } from "../threadRoutes";
+ import type { SidebarThreadSummary } from "../types";
++import { useHideEmptyProjects } from "./powerToys/useHideEmptyProjects";
+ import { resolveSidebarRowLayout } from "./sidebar/sidebarRowLayout";
+ import { cn } from "~/lib/utils";
+@@ -1027,4 +1028,5 @@ function readRouteThreadKey(router: AnyRouter): string | null {
+
+ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReveal }) {
++  const [hideEmptyProjects] = useHideEmptyProjects();
+   const gt = useGT();
+   const messages = useMessages();
+@@ -1433,15 +1435,19 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
+     setDraggedProjectKey(null);
+   });
+-  const startThreadInProjectFolder = useStableCallback((group: SidebarProjectSnapshot) => {
+-    if (isMobile) setOpenMobile(false);
++  const projectActionContext = {
++    ...newThreadContext,
++    activeThread: newThreadContext.activeThread ?? undefined,
++  };
++  const folderNewThreadTarget = (group: SidebarProjectSnapshot) => {
+     const [entry] = buildSidebarProjectPickerEntries({
+       groups: [group],
+-      preferredProjectRef: resolveThreadActionProjectRef({
+-        ...newThreadContext,
+-        activeThread: newThreadContext.activeThread ?? undefined,
+-      }),
++      preferredProjectRef: resolveThreadActionProjectRef(projectActionContext),
+     });
+     const target = entry?.targetProject ?? group;
+-    void handleNewThread(readNewThreadProjectRef(scopeProjectRef(target.environmentId, target.id)));
++    return scopeProjectRef(target.environmentId, target.id);
++  };
++  const startThreadInProjectFolder = useStableCallback((group: SidebarProjectSnapshot) => {
++    if (isMobile) setOpenMobile(false);
++    void handleNewThread(readNewThreadProjectRef(folderNewThreadTarget(group)));
+   });
+   const handleProjectFolderContextMenu = useStableCallback(
+@@ -1548,5 +1554,5 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
+       : null,
+     keepEmptyFolders: (group) =>
+-      scopedProjectGroups.length > 0 || (group.pinned && !group.archived),
++      !hideEmptyProjects && (scopedProjectGroups.length > 0 || (group.pinned && !group.archived)),
+   });
+
+@@ -3799,15 +3805,26 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
+     projectGroups.length,
+   );
++  const scopedNewThreadTarget = resolveScopedNewThreadProjectRef({
++    shiftKey: false,
++    scopedProjectGroups:
++      hasEnvironmentFilter && scopeGroups.length === 1
++        ? scopeGroups
++        : boringSidebarEnabled
++          ? []
++          : scopedProjectGroups,
++    viewed,
++  });
++  const soleVisibleFolder =
++    hideEmptyProjects && projectFolders?.length === 1 ? projectFolders[0] : undefined;
++  const headerNewThreadTarget =
++    scopedNewThreadTarget ??
++    (canReuseCurrentProject ? resolveThreadActionProjectRef(projectActionContext) : null);
++  const soleFolderTarget = soleVisibleFolder && folderNewThreadTarget(soleVisibleFolder.group);
++  const hideFolderNewThreadAction =
++    soleFolderTarget &&
++    headerNewThreadTarget?.environmentId === soleFolderTarget.environmentId &&
++    headerNewThreadTarget.projectId === soleFolderTarget.projectId;
+   const handleNewThreadClick = (event?: ReactMouseEvent) => {
+-    const scopedProjectRef = resolveScopedNewThreadProjectRef({
+-      shiftKey: event?.shiftKey ?? false,
+-      scopedProjectGroups:
+-        hasEnvironmentFilter && scopeGroups.length === 1
+-          ? scopeGroups
+-          : boringSidebarEnabled
+-            ? []
+-            : scopedProjectGroups,
+-      viewed,
+-    });
++    const scopedProjectRef = event?.shiftKey ? null : scopedNewThreadTarget;
+     if (scopedProjectRef) {
+       if (isMobile) setOpenMobile(false);
+@@ -4368,5 +4385,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
+                               onDropProject={dropProject}
+                               onToggle={toggleProjectFolder}
+-                              onNewThread={startThreadInProjectFolder}
++                              onNewThread={
++                                hideFolderNewThreadAction ? undefined : startThreadInProjectFolder
++                              }
+                               onContextMenu={handleProjectFolderContextMenu}
+                             />,
+diff --git a/apps/web/src/components/sidebar/SidebarProjectFolderHeader.tsx b/apps/web/src/components/sidebar/SidebarProjectFolderHeader.tsx
+index f6456a7..7220431 100644
+--- a/apps/web/src/components/sidebar/SidebarProjectFolderHeader.tsx
++++ b/apps/web/src/components/sidebar/SidebarProjectFolderHeader.tsx
+@@ -56,5 +56,5 @@ export const SidebarProjectFolderHeader = memo(function SidebarProjectFolderHead
+   onDropProject: (group: SidebarProjectSnapshot) => void;
+   onToggle: (group: SidebarProjectSnapshot) => void;
+-  onNewThread: (group: SidebarProjectSnapshot) => void;
++  onNewThread: ((group: SidebarProjectSnapshot) => void) | undefined;
+   onContextMenu: (
+     group: SidebarProjectSnapshot,
+@@ -65,5 +65,5 @@ export const SidebarProjectFolderHeader = memo(function SidebarProjectFolderHead
+   const gt = useGT();
+   const m = useMessages();
+-  const { group, collapsed, hiddenThreads } = props;
++  const { group, collapsed, hiddenThreads, onNewThread } = props;
+   const [dragOver, setDragOver] = useState(false);
+   const [cutOffName, setCutOffName] = useState<string | null>(null);
+@@ -179,11 +179,21 @@ export const SidebarProjectFolderHeader = memo(function SidebarProjectFolderHead
+         <span
+           className={cn(
+-            "flex min-w-0 shrink-0 justify-end group-hover/project-folder:min-w-4 group-has-[[data-sidebar-action-for]:focus]/project-folder:min-w-4 pointer-coarse:min-w-4",
++            "flex min-w-0 shrink-0 justify-end",
++            onNewThread &&
++              "group-hover/project-folder:min-w-4 group-has-[[data-sidebar-action-for]:focus]/project-folder:min-w-4 pointer-coarse:min-w-4",
++            !hasCount && "-ml-2.5",
+             !hasCount &&
+-              "-ml-2.5 group-hover/project-folder:ml-0 group-has-[[data-sidebar-action-for]:focus]/project-folder:ml-0 pointer-coarse:ml-0",
++              onNewThread &&
++              "group-hover/project-folder:ml-0 group-has-[[data-sidebar-action-for]:focus]/project-folder:ml-0 pointer-coarse:ml-0",
+           )}
+         >
+           {hasCount ? (
+-            <span className="text-xs tabular-nums text-sidebar-muted-foreground group-hover/project-folder:invisible group-has-[[data-sidebar-action-for]:focus]/project-folder:invisible pointer-coarse:invisible">
++            <span
++              className={cn(
++                "text-xs tabular-nums text-sidebar-muted-foreground",
++                onNewThread &&
++                  "group-hover/project-folder:invisible group-has-[[data-sidebar-action-for]:focus]/project-folder:invisible pointer-coarse:invisible",
++              )}
++            >
+               {hiddenThreads.length}
+             </span>
+@@ -199,26 +209,28 @@ export const SidebarProjectFolderHeader = memo(function SidebarProjectFolderHead
+       </button>
+       {/* Sits over the count, which hides on hover or focus, and left of the chevron. */}
+-      <span className="absolute inset-y-0 right-6 flex items-center opacity-0 focus-within:opacity-100 group-hover/project-folder:opacity-100 pointer-coarse:opacity-100">
+-        <SharedTooltipTrigger
+-          render={
+-            <Button
+-              data-sidebar-action-for={rowId}
+-              size="icon-xs"
+-              variant="ghost-muted"
+-              aria-label={gt`New thread in ${{ project: group.displayName }}`}
+-              onClick={() => props.onNewThread(group)}
+-            />
+-          }
+-          label={
+-            <>
+-              <T>
+-                New thread in <Var>{group.displayName}</Var>
+-              </T>
+-            </>
+-          }
+-        >
+-          <PlusIcon aria-hidden />
+-        </SharedTooltipTrigger>
+-      </span>
++      {onNewThread && (
++        <span className="absolute inset-y-0 right-6 flex items-center opacity-0 focus-within:opacity-100 group-hover/project-folder:opacity-100 pointer-coarse:opacity-100">
++          <SharedTooltipTrigger
++            render={
++              <Button
++                data-sidebar-action-for={rowId}
++                size="icon-xs"
++                variant="ghost-muted"
++                aria-label={gt`New thread in ${{ project: group.displayName }}`}
++                onClick={() => onNewThread(group)}
++              />
++            }
++            label={
++              <>
++                <T>
++                  New thread in <Var>{group.displayName}</Var>
++                </T>
++              </>
++            }
++          >
++            <PlusIcon aria-hidden />
++          </SharedTooltipTrigger>
++        </span>
++      )}
+     </li>
+   );

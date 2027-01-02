@@ -22,6 +22,7 @@ import {
   usePowerToysState,
 } from "./powerToysStore";
 
+import { useHideEmptyProjects } from "./useHideEmptyProjects";
 import { MaintenanceDashboard } from "./MaintenanceDashboard";
 import { PreviewSidebar } from "../settings/SidebarRowLayoutRow";
 import { resolveSidebarRowLayout } from "../sidebar/sidebarRowLayout";
@@ -68,6 +69,7 @@ const BOOLEAN_TOGGLES: ReadonlyArray<{
  */
 export function PowerToysPanel(props: PowerToysPanelProps) {
   const state = usePowerToysState();
+  const [hideEmptyProjects, setHideEmptyProjects] = useHideEmptyProjects();
   const gt = useGT();
   const messages = useMessages();
 
@@ -255,6 +257,18 @@ export function PowerToysPanel(props: PowerToysPanelProps) {
           </div>
 
           <div className="grid gap-1.5 sm:grid-cols-2">
+            <button
+              type="button"
+              role="switch"
+              aria-checked={hideEmptyProjects}
+              onClick={() => setHideEmptyProjects((current) => !current)}
+              className="flex items-center justify-between gap-2 rounded-md border border-border bg-muted/50 px-2.5 py-1.5 text-left text-xs hover:bg-muted"
+            >
+              <T>Hide Empty Projects</T>
+              <span aria-hidden className="font-mono text-3xs font-semibold">
+                {hideEmptyProjects ? "ON" : "OFF"}
+              </span>
+            </button>
             {BOOLEAN_TOGGLES.map((toggle) => {
               const checked = props.settings[toggle.key];
               return (
